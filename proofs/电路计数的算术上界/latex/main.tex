@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{etoolbox}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\newtheorem{theorem}{定理}
+\renewcommand{\proofname}{证明}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考文献}
+
+\title[电路计数的算术上界]{电路计数的算术上界}
+\author{EthyleneC2H4}
+\date{2026 年 12 月 12 日}
+\hypersetup{
+  pdftitle={电路计数的算术上界},
+  pdfauthor={EthyleneC2H4},
+  pdfsubject={OpenGoat P vs NP eda06aea6692}
+}
+
+\begin{document}
+
+\begin{abstract}
+给定固定参数 \(c>1\)，证明当输入规模 \(n\) 足够大时，
+电路计数中出现的幂次表达式严格小于 \(s!\,2^{2^n}\)。
+证明取显式阈值 \(N=8c+4\)，用阶乘吸收 \(s^s\)，并保留指数中的严格余量。
+\end{abstract}
+\maketitle
+
+\section{命题}
+
+OpenGoat 的题面给出电路计数中的一项自然数估计 \cite{task}。
+下文约定 \(\mathbb N\) 包含 \(0\)，空积和零次幂均为 \(1\)。
+
+\begin{theorem}
+对任意 \(c\in\mathbb N\) 且 \(c>1\)，存在 \(N\in\mathbb N\)，
+使得对所有 \(n\ge N\) 与 \(s\in\mathbb N\)，有
+\[
+ cns\le(c-1)2^n
+ \quad\Longrightarrow\quad
+ \bigl(16(n+s)^2\bigr)^s<s!\,2^{2^n}.
+\]
+可取 \(N=8c+4\)。
+\end{theorem}
+
+\begin{proof}
+先建立两个估计。对 \(n\ge4\)，有 \(n^2\le 2^n\)。
+基例 \(4^2=2^4\)。若 \(n=k+4\)，则
+\(2n^2-(n+1)^2=k^2+6k+7\ge0\)，给出归纳步。
+其次，对 \(s\ge 0\) 有
+\begin{equation}\label{eq:factorial}
+ s^s \le (s+1)^s \le \prod_{i=1}^s(s+i)
+ =s!\binom{2s}{s}\le s!\binom{2s+1}{s}\le s!\,4^s.
+\end{equation}
+在 \((1+1)^{2s+1}\) 的展开中，第 \(s\) 项和第 \(s+1\) 项
+（从 \(0\) 起编号）的二项式系数相等，两项之和至多为 \(2^{2s+1}\)。
+
+取 \(n\ge 8c+4\)。若 \(s=0\)，所求为 \(1<2^{2^n}\)。
+以下设 \(s\ge1\)。由 \(8(c-1)<n\) 得
+\((c-1)(n+8)<cn\)。于是
+\(cn(n+8)s\le (c-1)(n+8)2^n<cn\,2^n\)。
+除去正因子 \(cn\)，得到
+\begin{equation}\label{eq:strict}
+ (n+8)s<2^n.
+\end{equation}
+由此 \(s\le2^n\)。结合 \(n^2\le2^n\) 与 \(s\ge1\)，有
+\(n^2\le 2^n s\) 和 \(s^2\le 2^n s\)。因此
+\[
+ 16(n+s)^2\le 32(n^2+s^2)\le 2^{n+6}s.
+\]
+将此式取 \(s\) 次幂，再用 \eqref{eq:factorial}，可得
+\[
+ \bigl(16(n+s)^2\bigr)^s
+ \le 2^{(n+6)s}s^s
+ \le s!\,2^{(n+8)s}
+ < s!\,2^{2^n}.
+\]
+末步用 \eqref{eq:strict} 和 \(s!>0\)。
+\end{proof}
+
+\section{Lean 形式化}
+
+归纳估计与二项式估计分别封装于
+\nolinkurl{square_le_power_of_two} 和
+\nolinkurl{power_le_factorial_mul_four_power}。
+主证明用自然数乘法的单调性取得 \eqref{eq:strict}，
+并借助整数上平方非负性证明 \((n+s)^2\le2(n^2+s^2)\)。
+
+Lean 声明 \nolinkurl{OG.S74dc9849a6d9ef36574064cf066405ef} 位于 \texttt{Main.lean}。\par
+平台裁决为 \texttt{proved} \cite{task}。Lean 形式化和本文撰写使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+
+\bibitem{task}
+ OpenGoat，\href{https://opengoat.com/c/pnp/t/eda06aea669295c3cf4a243913643efb2dd936990d4644a3201f0ed902e8320f.json}{PNP 任务 \texttt{eda06aea6692} 的题面与裁决}。
+ \href{https://opengoat.com/blob/093597e0974b268fc8766a8b013c676bece0d3281d693ea1b24a2affff803261}{公开 Lean 证明}。
+
+\end{thebibliography}
+
+\end{document}

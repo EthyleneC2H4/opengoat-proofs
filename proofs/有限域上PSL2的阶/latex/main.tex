@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{etoolbox}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\newtheorem{theorem}{定理}
+\renewcommand{\proofname}{证明}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考文献}
+
+\title[有限域上 PSL2 的阶]{有限域上 \texorpdfstring{$\operatorname{PSL}_{2}$}{PSL2} 的阶}
+\author{EthyleneC2H4}
+\date{2026 年 12 月 12 日}
+\hypersetup{
+  pdftitle={有限域上 PSL2 的阶},
+  pdfauthor={EthyleneC2H4},
+  pdfsubject={OpenGoat P vs NP 1bc999c9c2ce}
+}
+
+\begin{document}
+
+\begin{abstract}
+设 \(K\) 为有限域，\(q=|K|\)，且 \(2\ne0\) 在 \(K\) 中成立。
+通过计算 \(\operatorname{SL}_2(K)\) 的阶及其中心的阶，得到
+\(\lvert\operatorname{PSL}_2(K)\rvert=(q^3-q)/2\)。
+\end{abstract}
+\maketitle
+
+\section{命题}
+
+记 \(\operatorname{SL}_2(K)\) 为行列式等于 \(1\) 的 \(2\times2\) 矩阵群，
+记 \(Z(G)\) 为群 \(G\) 的中心。本文取
+\(\operatorname{PSL}_2(K)=\operatorname{SL}_2(K)/Z(\operatorname{SL}_2(K))\)，
+与题面的 Mathlib 定义一致 \cite{task}。
+
+\begin{theorem}
+设 \(K\) 为有限域，\(q=|K|\)，且 \(2\ne 0\) 在 \(K\) 中成立。则
+\[
+ \bigl|\operatorname{PSL}_2(K)\bigr|=\frac{q^3-q}{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+可逆矩阵的第一列可取任意非零向量，共 \(q^2-1\) 种。
+第二列须避开第一列张成的 \(q\) 个向量，共 \(q^2-q\) 种。
+行列式映射 \(\operatorname{GL}_2(K)\to K^\times\) 满射，
+因为 \(\operatorname{diag}(t,1)\) 的行列式为 \(t\)。
+各纤维都是核 \(\operatorname{SL}_2(K)\) 的陪集，故
+\begin{equation}\label{eq:sl}
+ |\operatorname{SL}_2(K)|
+ = \frac{(q^2-1)(q^2-q)}{q-1}
+ = q(q-1)(q+1)=q^3-q.
+\end{equation}
+约去 \(q-1\) 合法，因为有限域有 \(q>1\)。
+
+中心与二次单位根群同构，标量 \(\lambda\) 对应矩阵 \(\lambda I\)。
+任取中心元素。它必须与
+\(\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\) 交换，故左下项为零
+且两对角项相等。它也与
+\(\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)\) 交换，故右上项为零。
+标量矩阵的行列式为 \(\lambda^2\)，所以中心元素对应 \(\lambda^2=1\)。
+因 \(K\) 为域，由 \((\lambda-1)(\lambda+1)=0\) 得 \(\lambda=\pm1\)。
+\(2\ne0\) 保证这两个根互异。故中心有两个元素，商群的阶为
+\eqref{eq:sl} 的一半。
+\end{proof}
+
+\section{Lean 形式化}
+
+\texttt{Matrix.card\_SL\_field} 给出计算 \eqref{eq:sl} 所用的有限积。
+Lean 令 \(q=k+1\) 且 \(k>0\)，把分子写成含因子 \(k\) 的乘积后做自然数整除。
+\nolinkurl{center_equiv_rootsOfUnity'} 将中心基数化为二次单位根基数。
+上界来自 \nolinkurl{card_rootsOfUnity}，下界通过把 \texttt{Bool} 的两个元素
+单射到 \(1,-1\) 得到。最后用子群指数等于商的基数完成计算。
+
+Lean 声明 \nolinkurl{OG.Sf8e171ca9974620f12d52aa0c6c34279} 位于 \texttt{Main.lean}。\par
+平台裁决为 \texttt{proved} \cite{task}。Lean 形式化和本文撰写使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+
+\bibitem{task}
+ OpenGoat，\href{https://opengoat.com/c/pnp/t/1bc999c9c2ce2e16eee9c96356230434e05e1e0ca2daf0a29fe7a8c63558748c.json}{PNP 任务 \texttt{1bc999c9c2ce} 的题面与裁决}。
+ \href{https://opengoat.com/blob/ae4709379eb8dcf59347e8797e1d2b9b6e1135fe3c339d30980f31ec6e4cb88f}{公开 Lean 证明}。
+
+\end{thebibliography}
+
+\end{document}

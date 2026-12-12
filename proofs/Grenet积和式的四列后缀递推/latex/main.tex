@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{etoolbox}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\newtheorem{theorem}{定理}
+\renewcommand{\proofname}{证明}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考文献}
+
+\title[Grenet 四列后缀递推]{Grenet 积和式的四列后缀递推}
+\author{EthyleneC2H4}
+\date{2026 年 12 月 12 日}
+\hypersetup{
+  pdftitle={Grenet 积和式的四列后缀递推},
+  pdfauthor={EthyleneC2H4},
+  pdfsubject={OpenGoat P vs NP e52842e5b3e3}
+}
+
+\begin{document}
+
+\begin{abstract}
+给定 \(8\times8\) 有理矩阵，对剩余列 \(2,3,4,7\) 的四步后缀权重和建立递推。
+按照第 \(4\) 行选用的列给排列分类，将每一类的和化为首步权重与三步后缀权重和的乘积。
+\end{abstract}
+\maketitle
+
+\section{后缀权重与命题}
+
+Grenet 的积和式构造使用以列子集为状态的加权路径 \cite{grenet}。
+在第 \(i\) 行选取一个尚未使用的列 \(j\)，给该步赋权 \(A_{i,j}\)，
+路径的权重为各步权重之积。本题固定剩余四列，求取后缀权重和的分解 \cite{task}。
+行、列和排列位置均从 \(0\) 起编号。记 \(\mathfrak S_m\)
+为 \(\{0,\dots,m-1\}\) 上的对称群。对 \(A\in\mathbb Q^{8\times8}\)，设
+\[
+ \begin{aligned}
+ W(c_0,c_1,c_2,c_3)
+   &=\sum_{\sigma\in\mathfrak S_4}\prod_{i=0}^{3} A_{4+i,c_{\sigma(i)}},\\
+ T(d_0,d_1,d_2)
+   &=\sum_{\tau\in\mathfrak S_3}\prod_{i=0}^{2} A_{5+i,d_{\tau(i)}}.
+ \end{aligned}
+\]
+
+\begin{theorem}
+对任意 \(A\in\mathbb Q^{8\times8}\)，有
+\[
+ \begin{aligned}
+ W(2,3,4,7)
+   ={}& A_{4,2}T(3,4,7)+A_{4,3}T(2,4,7)\\
+      &+A_{4,4}T(2,3,7)+A_{4,7}T(2,3,4).
+ \end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+对每个 \(k\in\{0,1,2,3\}\)，取满足 \(\sigma(0)=k\) 的排列。
+令 \(\iota_k\) 为从 \(\{0,1,2\}\) 到
+\(\{0,1,2,3\}\setminus\{k\}\) 的保序双射。对每个 \(\tau\in\mathfrak S_3\)，
+令 \(\sigma(0)=k\)、\(\sigma(i+1)=\iota_k(\tau(i))\)。
+反之，利用 \(\iota_k^{-1}\) 重编号尾部的三个值，可唯一恢复 \(\tau\)。
+因此该类排列与 \(\mathfrak S_3\) 双射。
+
+在这组配对下，权重的第一个因子为 \(A_{4,c_k}\)，其余三个因子恰为
+尾部排列的权重。对 \(\tau\) 求和得到
+\(A_{4,c_k}T(c_{\iota_k(0)},c_{\iota_k(1)},c_{\iota_k(2)})\)。
+再对 \(k\) 求和，代入 \(c=(2,3,4,7)\) 即得所述等式。
+\end{proof}
+
+\section{Lean 形式化}
+
+\nolinkurl{Equiv.Perm.decomposeFin'} 实现
+\(\mathfrak S_4\simeq \{0,1,2,3\}\times\mathfrak S_3\)。
+\texttt{Fin.succAbove} 实现跳过选定位置的映射 \(\iota_k\)。
+证明沿该双射换元，再用 \nolinkurl{Fintype.sum_prod_type}
+写为两层求和。末步将四个删列后的三元组逐个化简为题面列出的向量。
+
+Lean 声明 \nolinkurl{OG.S4fde1ab5d461ba590d54adc86db57fc4} 位于 \texttt{Main.lean}。\par
+平台裁决为 \texttt{proved} \cite{task}。Lean 形式化和本文撰写使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+
+\bibitem{grenet}
+ B.~Grenet, \emph{An upper bound for the permanent versus determinant problem}.
+ \href{https://www-verimag.imag.fr/~grenetb/publis/Gre11.pdf}{作者稿}。
+
+\bibitem{task}
+ OpenGoat，\href{https://opengoat.com/c/pnp/t/e52842e5b3e3ab0a1c18a4e9cb25ae58bf410976f7fba6f59ad69ac99bca0d2b.json}{PNP 任务 \texttt{e52842e5b3e3} 的题面与裁决}。
+ \href{https://opengoat.com/blob/5bd0a8e50eabecaefd025833861ac3eda3396ea9003bd44929bb79da1534e898}{公开 Lean 证明}。
+
+\end{thebibliography}
+
+\end{document}

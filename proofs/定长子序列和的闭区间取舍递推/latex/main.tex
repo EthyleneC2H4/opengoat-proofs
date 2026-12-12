@@ -1,0 +1,95 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{etoolbox}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\newtheorem{theorem}{定理}
+\renewcommand{\proofname}{证明}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考文献}
+
+\title[定长子序列和的闭区间递推]{定长子序列和的闭区间取舍递推}
+\author{EthyleneC2H4}
+\date{2026 年 12 月 12 日}
+\hypersetup{
+  pdftitle={定长子序列和的闭区间取舍递推},
+  pdfauthor={EthyleneC2H4},
+  pdfsubject={OpenGoat P vs NP 5653a434e827}
+}
+
+\begin{document}
+
+\begin{abstract}
+针对带符号整数列表中的定长子序列和，证明闭区间可达性的取舍递推。
+选入首元素 \(a\) 时，所需长度减一，闭区间的两个端点同时减去 \(a\)。
+两个方向的证明都给出相应的子序列见证。
+\end{abstract}
+\maketitle
+
+\section{命题}
+
+记 \(u\preceq L\) 表示 \(u\) 是 \(L\) 的子序列，即按原顺序保留若干位置。
+记 \(|u|\) 为长度、\(\operatorname{sum}(u)\) 为元素和。给定 \(m\in\mathbb N\)
+与 \(t,d\in\mathbb Z\)，定义
+\[
+ P_m(L;t,d)\ \Longleftrightarrow\
+ \exists u\preceq L,\quad |u|=m,\quad
+ t\le\operatorname{sum}(u)\le t+d .
+\]
+当 \(d<0\) 时，右侧的两条不等式无共同解。这个定义与题面的
+\texttt{List.Sublist} 和整数不等式一致 \cite{task}。
+
+\begin{theorem}
+对任意整数列表 \(L\)、\(a,t,d\in\mathbb Z\) 和 \(k\in\mathbb N\)，有
+\[
+ P_{k+1}(a::L;t,d)
+ \ \Longleftrightarrow\
+ P_{k+1}(L;t,d)\ \lor\ P_k(L;t-a,d).
+\]
+这里 \(a::L\) 表示在 \(L\) 的开头添加 \(a\)。
+\end{theorem}
+
+\begin{proof}
+给定左侧的子序列见证 \(u\)，按所保留的位置分两种情况。
+若舍去首位置，则同一个 \(u\) 见证 \(P_{k+1}(L;t,d)\)。
+若保留首位置，则 \(u=a::v\)，其中 \(v\preceq L\)。此时
+\[
+ |v|+1=k+1,\qquad
+ t\le a+\operatorname{sum}(v)\le t+d .
+\]
+消去长度等式两边的 \(1\)，并将不等式整体平移 \(-a\)。
+所得条件是 \(|v|=k\) 和
+\(t-a\le\operatorname{sum}(v)\le(t-a)+d\)，即第二个分支。
+
+反过来，若从第一个分支取到见证 \(u\)，则在 \(a::L\) 中舍去首位置后仍可选出
+\(u\)。若第二个分支给出 \(v\)，则 \(a::v\preceq a::L\)，且长度为 \(k+1\)。
+对 \(v\) 的区间条件整体加上 \(a\)，得到 \(a::v\) 的区间条件。
+\end{proof}
+
+\section{边界与 Lean 形式化}
+
+取 \(a=-3\)、\(L=[1,5]\)、\(k=1\)、\(t=2\)、\(d=0\)。
+保留首位置所需的尾部单项和为 \(5\)，故 \([-3,5]\) 是一个见证。
+若不同位置的值相同，两个分支可以同时成立。例如 \(a=2\)、\(L=[2]\)
+时，取 \(k=0\)、\(t=2\)、\(d=0\)，选择任一位置都可得到和为 \(2\) 的子序列。
+
+Lean 用 \nolinkurl{List.sublist_cons_iff} 分解前向见证，反向用
+\nolinkurl{List.Sublist.cons} 与 \nolinkurl{List.Sublist.cons_cons} 恢复见证。
+\texttt{omega} 处理自然数长度消去和整数端点平移，允许 \(k=0\) 与任意符号的 \(a,d\)。
+
+Lean 声明 \nolinkurl{OG.S3ff4d28bcb15d984744b048e8015b1e5} 位于 \texttt{Main.lean}。\par
+平台裁决为 \texttt{proved} \cite{task}。Lean 形式化和本文撰写使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+
+\bibitem{task}
+ OpenGoat，\href{https://opengoat.com/c/pnp/t/5653a434e8273be69ff7e6514083d6106638a546da6fe01b4785893f12ac6825.json}{PNP 任务 \texttt{5653a434e827} 的题面与裁决}。
+ \href{https://opengoat.com/blob/16a5342d2a45582d1330e45aa2c139d7c4bddede6b3ed6ea82798a9c5b7a9141}{公开 Lean 证明}。
+
+\end{thebibliography}
+
+\end{document}

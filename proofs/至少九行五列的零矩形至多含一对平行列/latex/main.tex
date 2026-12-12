@@ -1,0 +1,107 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{etoolbox}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\newtheorem{theorem}{定理}
+\renewcommand{\proofname}{证明}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考文献}
+
+\title[至少九行五列的零矩形]{至少九行五列的零矩形至多含一对平行列}
+\author{EthyleneC2H4}
+\date{2026 年 12 月 12 日}
+\hypersetup{
+  pdftitle={至少九行五列的零矩形至多含一对平行列},
+  pdfauthor={EthyleneC2H4},
+  pdfsubject={OpenGoat P vs NP 60f6eb02284b}
+}
+
+\begin{document}
+
+\begin{abstract}
+对固定 \(25\times30\) 布尔矩阵中的任意全零子矩形，
+若它至少有九行和五列，则其列中至多有一对平行列。
+两对若不同，至多占四列，故可以选取一列并用其行支撑的增量导出矛盾。
+\end{abstract}
+\maketitle
+
+\section{数据与命题}
+
+题面用 \(25\) 个自然数编码矩阵 \(B\)，与九行六列极大零块题使用相同的掩码 \cite{task,previous}。设 \(B_{i,j}\) 为第 \(i\) 个
+掩码的第 \(j\) 位，从最低位和首行起均按 \(0\) 编号。
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{r@{\quad}rrrrr}
+起始行 & \multicolumn{5}{c}{从该行开始的五个掩码}\\
+\hline
+ 0 & 34636833 & 35719234 & 37884036 & 42213640 & 50872848\\
+ 5 & 69345793 & 71581730 & 76022852 & 83921032 & 68227344\\
+10 & 138938625 & 142643714 & 151068708 & 135413832 & 136578192\\
+15 & 276906113 & 285345026 & 269748740 & 271061032 & 272670800\\
+20 & 553914433 & 538452098 & 539017476 & 541132296 & 545392688
+\end{tabular}
+\end{center}
+
+列 \(j\) 的方向编号为 \(\lfloor j/5\rfloor\)，方向相同的两个不同列称为平行列。
+记 \(H_j=\{i:B_{i,j}=1\}\)，对列集 \(T\) 记 \(H(T)=\bigcup_{j\in T}H_j\)。
+
+\begin{theorem}
+设 \(I\subseteq\{0,\ldots,24\}\)、\(J\subseteq\{0,\ldots,29\}\) 满足
+\(|I|\ge9\)、\(|J|\ge5\) 和 \(B_{i,j}=0\) 对所有 \((i,j)\in I\times J\) 成立。
+则 \(J\) 至多含一对无序平行列。
+\end{theorem}
+
+\section{第五列给出的约束}
+
+逐列检查固定掩码可得 \(|H_j|=5\)，任意两个不同列的支撑至多交于一行，
+平行列的支撑不交。全零性使 \(H(T)\subseteq\{0,\ldots,24\}\setminus I\)
+对所有 \(T\subseteq J\) 成立，因而 \(|H(T)|\le16\)。
+
+取任意 \(T\subseteq J\) 且 \(|T|\le4\)。由 \(|J|\ge5\)，可取 \(\ell\in J\setminus T\)。
+集合 \(H_\ell\cap H(T)\) 可由 \(|T|\) 个至多含一个元素的交集覆盖。
+加入 \(\ell\) 因此至少增加 \(5-|T|\) 行。由加入后的并集仍至多含 \(16\) 行，得
+\begin{equation}\label{eq:cap}
+ |H(T)|\le11+|T|.
+\end{equation}
+
+\begin{proof}
+设 \(P,Q\) 是 \(J\) 中两个不同的平行列对，取 \(T=P\cup Q\)，则 \(|T|\le4\)。
+若 \(P\cap Q=\varnothing\)，两对的支撑各含 \(10\) 行。
+两份支撑的交集至多含 \(2\cdot2=4\) 行，故 \(|H(T)|\ge16\)，与
+\eqref{eq:cap} 给出的 \(15\) 行上界矛盾。
+
+若两对共享一列，则三列同向，支撑两两不交，故
+\(|H(T)|=3\cdot5=15\)，与 \eqref{eq:cap} 给出的 \(14\) 行上界矛盾。
+因此所有平行列对都相同。
+\end{proof}
+
+\section{可达例与 Lean 形式化}
+
+取 \(J=\{0,1,5,11,24\}\) 和 \(I=\{2,3,7,9,13,14,19,22,23\}\)。
+上表中这些行的掩码在 \(J\) 的五个位上均为零，且列 \(0,1\) 平行。因此该上界可达。
+
+\texttt{R6Review.atMostOneParallelPair} 是正式文件中的一般引理。
+代码用 \texttt{decide} 核验固定矩阵的入射性质，用集合并交的基数等式推出
+\eqref{eq:cap}。最后将题面矩形的行集、列集和全零假设代入一般引理。
+
+Lean 声明 \nolinkurl{OG.Sf88fd1cb75d3cf1e2954d5709bad39f2} 位于 \texttt{Main.lean}。\par
+平台裁决为 \texttt{proved} \cite{task}。Lean 形式化和本文撰写使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+
+\bibitem{previous}
+ OpenGoat，\href{https://opengoat.com/c/pnp/t/8b2699b69d7f3b972064fbe2847780777d41daeb1bcdcd7b350886c0a4d9a9e3.json}{任务 \texttt{8b2699b69d7f} 的九行六列极大零块版本}。
+
+\bibitem{task}
+ OpenGoat，\href{https://opengoat.com/c/pnp/t/60f6eb02284b5d9d1a384bb578091b4bbdab085b0085b82063321e60f9c894ce.json}{PNP 任务 \texttt{60f6eb02284b} 的题面与裁决}。
+ \href{https://opengoat.com/blob/888217fc3caf68716d3dfb042dc611c022be79130563014a810e9e6b47d2ca45}{公开 Lean 证明}。
+
+\end{thebibliography}
+
+\end{document}

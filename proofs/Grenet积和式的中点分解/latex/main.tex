@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{etoolbox}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\newtheorem{theorem}{定理}
+\renewcommand{\proofname}{证明}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考文献}
+
+\title[Grenet 中点分解]{Grenet 积和式的中点分解}
+\author{EthyleneC2H4}
+\date{2026 年 12 月 12 日}
+\hypersetup{
+  pdftitle={Grenet 积和式的中点分解},
+  pdfauthor={EthyleneC2H4},
+  pdfsubject={OpenGoat P vs NP 7bab675ce4ab}
+}
+
+\begin{document}
+
+\begin{abstract}
+考虑 \(8\times8\) 整数矩阵中前四行恰好用列 \(\{0,1,5,6\}\) 的排列。
+将这些排列与两个四元排列的有序对建立双射。
+每项权重沿第四步后的中点分解，由有限和的分配律得到两个分段权重和的乘积。
+\end{abstract}
+\maketitle
+
+\section{命题}
+
+在 Grenet 的积和式路径表示中，经过四步时的状态记录前四行已经使用的列
+\cite{grenet}。题面固定这一状态为 \(\{0,1,5,6\}\) \cite{task}。
+以下索引均从 \(0\) 起，\(\mathfrak S_m\) 表示 \(\{0,\dots,m-1\}\) 上的对称群。
+设
+\[
+ \begin{gathered}
+ u=(0,1,5,6),\qquad v=(2,3,4,7),\\
+ E=\{\sigma\in\mathfrak S_8\mid \sigma(i)\in\operatorname{im}(u)
+       \text{ 对每个 }0\le i<4\}.
+ \end{gathered}
+\]
+
+\begin{theorem}
+对任意 \(A\in\mathbb Z^{8\times8}\)，有
+\[
+ \begin{aligned}
+ \sum_{\sigma\in E}\prod_{i=0}^7 A_{i,\sigma(i)}
+  &=
+ \left(\sum_{\pi\in\mathfrak S_4}\prod_{i=0}^3 A_{i,u_{\pi(i)}}\right) \\
+ &\qquad\times\left(\sum_{\tau\in\mathfrak S_4}\prod_{i=0}^3 A_{4+i,v_{\tau(i)}}\right).
+ \end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+给定 \(\pi,\tau\in\mathfrak S_4\)，定义
+\[
+ \sigma(i)=u_{\pi(i)},\qquad
+ \sigma(4+i)=v_{\tau(i)}\qquad (0\le i<4).
+\]
+两个列集互不相交，且并为全部八列，所以拼接所得 \(\sigma\) 属于 \(E\)。
+反过来，若 \(\sigma\in E\)，前四行的像互异，必须用尽 \(u\) 中的四列。
+后四行的像随之用尽 \(v\) 中的四列。按 \(u\) 和 \(v\) 分别重编号，得到唯一的
+\(\pi\) 与 \(\tau\)，故拼接映射为双射。
+
+记 \(w_1(\pi)\) 与 \(w_2(\tau)\) 为两段的权重积。沿双射改写左式，再用分配律得到
+\[
+ \sum_{\pi,\tau\in\mathfrak S_4} w_1(\pi)w_2(\tau)
+ =
+ \left(\sum_{\pi\in\mathfrak S_4} w_1(\pi)\right)
+ \left(\sum_{\tau\in\mathfrak S_4} w_2(\tau)\right).
+\]
+\end{proof}
+
+\section{Lean 形式化}
+
+\texttt{midpointFactor} 通过 \texttt{finSumFinEquiv} 把行指标拆成两个
+\texttt{Fin 4}，并用显式列重排把两份 \texttt{Fin 4} 分别送入 \(u\) 与 \(v\)。
+\nolinkurl{Equiv.Perm.sumCongrHom} 实现两段排列的拼接。
+将满足前缀约束的排列重编号后，所得排列保持左侧分支，因而可由两个分段排列组装。
+正式文件用 \nolinkurl{Fin.prod_univ_add} 拆分八因子积，再用有限和的分配律整理结果。
+
+Lean 声明 \nolinkurl{OG.S4b25c477f57c18b9961b172f871f7e35} 位于 \texttt{Main.lean}。\par
+平台裁决为 \texttt{proved} \cite{task}。Lean 形式化和本文撰写使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+
+\bibitem{grenet}
+ B.~Grenet, \emph{An upper bound for the permanent versus determinant problem}.
+ \href{https://www-verimag.imag.fr/~grenetb/publis/Gre11.pdf}{作者稿}。
+
+\bibitem{task}
+ OpenGoat，\href{https://opengoat.com/c/pnp/t/7bab675ce4ab7f7d4dcb86ef8d97205f807017f0345847165153b8d26a9ee52e.json}{PNP 任务 \texttt{7bab675ce4ab} 的题面与裁决}。
+ \href{https://opengoat.com/blob/c733d5bb95a52792ce89d14fcba31a151523eeed07010587035b08f8f1bd65f0}{公开 Lean 证明}。
+
+\end{thebibliography}
+
+\end{document}

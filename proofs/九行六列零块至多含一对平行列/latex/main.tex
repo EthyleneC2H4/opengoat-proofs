@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{etoolbox}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\newtheorem{theorem}{定理}
+\renewcommand{\proofname}{证明}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考文献}
+
+\title[九行六列零块的平行列对]{九行六列零块至多含一对平行列}
+\author{EthyleneC2H4}
+\date{2026 年 12 月 12 日}
+\hypersetup{
+  pdftitle={九行六列零块至多含一对平行列},
+  pdfauthor={EthyleneC2H4},
+  pdfsubject={OpenGoat P vs NP 8b2699b69d7f}
+}
+
+\begin{document}
+
+\begin{abstract}
+在一个固定的 \(25\times30\) 布尔矩阵中，证明每个九行六列的极大全零子矩形
+至多含一对平行列。证明估计平行列对的行支撑并集，再利用额外一列限制其可能大小。
+\end{abstract}
+\maketitle
+
+\section{固定矩阵与命题}
+
+行 \(i\) 的掩码为 \(m_i\)。矩阵第 \(i\) 行、第 \(j\) 列的元素取 \(m_i\)
+从最低位开始编号的第 \(j\) 位。行、列及位的编号均从 \(0\) 起。掩码来自题面 \cite{task}。
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{r@{\quad}rrrrr}
+起始行 & \multicolumn{5}{c}{从该行开始的五个掩码}\\
+\hline
+ 0 & 34636833 & 35719234 & 37884036 & 42213640 & 50872848\\
+ 5 & 69345793 & 71581730 & 76022852 & 83921032 & 68227344\\
+10 & 138938625 & 142643714 & 151068708 & 135413832 & 136578192\\
+15 & 276906113 & 285345026 & 269748740 & 271061032 & 272670800\\
+20 & 553914433 & 538452098 & 539017476 & 541132296 & 545392688
+\end{tabular}
+\end{center}
+
+称不同列 \(a,b\) 平行，若 \(\lfloor a/5\rfloor=\lfloor b/5\rfloor\)。
+一个零块是非空极大全零子矩形 \(I\times J\)，其中 \(I\) 收录所有在 \(J\) 上为零的行，
+\(J\) 收录所有在 \(I\) 上为零的列。
+
+\begin{theorem}
+若 \(I\times J\) 是满足 \(|I|=9\)、\(|J|=6\) 的零块，则 \(J\) 至多含一对平行列。
+具体而言，若 \(\{a,b\}\) 与 \(\{c,d\}\) 均为 \(J\) 中的平行列对，则
+\(\{a,b\}=\{c,d\}\)。
+\end{theorem}
+
+\section{行支撑计数}
+
+记 \(H(j)=\{i\mid m_i\text{ 的第 }j\text{ 位为 }1\}\)，
+\(H(T)=\bigcup_{j\in T}H(j)\)。
+由掩码得到三条入射性质
+\begin{equation}\label{eq:incidence}
+ |H(j)|=5,\quad
+ |H(j)\cap H(k)|\le1\ (j\ne k),\quad
+ H(j)\cap H(k)=\varnothing\ (j,k\text{ 平行}).
+\end{equation}
+对任意 \(T\subseteq J\)，全零性给出 \(H(T)\cap I=\varnothing\)，所以
+\(|H(T)|\le25-9=16\)。若 \(|T|<6\)，取 \(\ell\in J\setminus T\)。
+由 \eqref{eq:incidence}，\(H(\ell)\) 与 \(H(T)\) 交于至多 \(|T|\) 行。
+比较加入 \(\ell\) 前后的并集基数，得到
+\begin{equation}\label{eq:extra}
+ |H(T)|+5\le |H(T\cup\{\ell\})|+|T|\le 16+|T|.
+\end{equation}
+
+\begin{proof}
+设 \(P,Q\subseteq J\) 为两个不同的平行列对，令 \(T=P\cup Q\)。
+若 \(P,Q\) 不相交，则 \(|T|=4\)，且 \(|H(P)|=|H(Q)|=10\)。
+两个支撑并集的交集包含在四个跨对列支撑交集的并中，
+由 \eqref{eq:incidence} 得 \(|H(P)\cap H(Q)|\le4\)，故 \(|H(T)|\ge16\)。
+但 \eqref{eq:extra} 给出 \(|H(T)|\le15\)。
+
+若两对共享一列，则 \(|T|=3\)，三列因共享列而有相同的方向编号，
+故三个行支撑两两不交。于是 \(|H(T)|=15\)，而 \eqref{eq:extra} 给出
+\(|H(T)|\le14\)。两种情形均矛盾。
+\end{proof}
+
+\section{Lean 形式化}
+
+\texttt{hit} 实现 \(H\)。\texttt{hit\_card}、\texttt{hit\_inter} 和
+\texttt{parallel\_disjoint} 分别用 \texttt{decide} 对固定掩码核验
+\eqref{eq:incidence}。任意矩形的论证使用 \texttt{cap} 的并集上界、
+\texttt{overlap\_bound} 的交集估计，以及 \texttt{addLine} 实现的 \eqref{eq:extra}。
+
+Lean 声明 \nolinkurl{OG.Sb015edadbfa3ca5a2a0be9eaf3adec2a} 位于 \texttt{Main.lean}。\par
+平台裁决为 \texttt{proved} \cite{task}。Lean 形式化和本文撰写使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+
+\bibitem{task}
+ OpenGoat，\href{https://opengoat.com/c/pnp/t/8b2699b69d7f3b972064fbe2847780777d41daeb1bcdcd7b350886c0a4d9a9e3.json}{PNP 任务 \texttt{8b2699b69d7f} 的题面与裁决}。
+ \href{https://opengoat.com/blob/659170c41f3818fe5e4fd5db2ff1d2be0d71c060f90f724f222eec355e36006a}{公开 Lean 证明}。
+
+\end{thebibliography}
+
+\end{document}
