@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title[A Recurrence for Fixed-Length Subsequence Sums]{The Include-or-Skip Recurrence for Fixed-Length Subsequence Sums}
+\author{EthyleneC2H4}
+\date{December 12, 2026}
+\hypersetup{
+  pdftitle={The Include-or-Skip Recurrence for Fixed-Length Subsequence Sums},
+  pdfauthor={EthyleneC2H4},
+  pdfsubject={OpenGoat P vs NP task 5653a434e827}
+}
+
+\begin{document}
+
+\begin{abstract}
+We derive a recurrence for the existence of a fixed-length subsequence with
+sum in a closed interval. Including the first entry reduces the required
+length by one and subtracts that entry from both endpoints.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Write \(u\preceq L\) if \(u\) is a subsequence of \(L\), obtained by retaining
+some positions in their original order. For \(m\in\mathbb N\) and \(t,d\in\mathbb Z\),
+set
+\[
+ P_m(L;t,d)\quad\Longleftrightarrow\quad
+ \exists u\preceq L,\quad |u|=m,\quad
+ t\le\operatorname{sum}(u)\le t+d .
+\]
+This is the predicate in the task, with \texttt{List.Sublist} for
+\(\preceq\) \cite{task}. If \(d<0\), the interval has no elements.
+
+\begin{theorem}
+For every integer list \(L\), \(a,t,d\in\mathbb Z\), and \(k\in\mathbb N\),
+\[
+ P_{k+1}(a\mathbin{::}L;t,d)
+ \quad\Longleftrightarrow\quad
+ P_{k+1}(L;t,d)\ \lor\ P_k(L;t-a,d),
+\]
+where \(a\mathbin{::}L\) is \(L\) with \(a\) prepended.
+\end{theorem}
+
+\begin{proof}
+Take a witness on the left and consider the positions retained in
+\(a\mathbin{::}L\). If the first position is skipped, the same subsequence
+witnesses \(P_{k+1}(L;t,d)\). If it is retained, the witness is
+\(a\mathbin{::}v\) for some \(v\preceq L\), with
+\[
+ |v|+1=k+1,\qquad t\le a+\operatorname{sum}(v)\le t+d.
+\]
+Cancelling \(1\) gives \(|v|=k\), and subtracting \(a\) from both endpoints
+gives the interval for \(P_k(L;t-a,d)\).
+
+Conversely, a witness for the first disjunct gives a subsequence of
+\(a\mathbin{::}L\) by skipping its first position.
+From a witness \(v\) for the second disjunct, prepend \(a\). The resulting
+subsequence has length \(k+1\), and adding \(a\) restores the original interval.
+\end{proof}
+
+\section{Boundary cases and Lean formalization}
+
+For \(a=-3\), \(L=[1,5]\), \(k=1\), \(t=2\), and \(d=0\), the include branch
+requires a tail sum of \(5\), so \([-3,5]\) is a witness.
+Both branches can hold when values repeat. With \(a=2\), \(L=[2]\), \(k=0\),
+\(t=2\), and \(d=0\), retaining either position gives a witness.
+
+Lean uses \nolinkurl{List.sublist_cons_iff} to split the forward witness and
+\nolinkurl{List.Sublist.cons} and \nolinkurl{List.Sublist.cons_cons} to
+reconstruct witnesses. The tactic \texttt{omega} cancels the length increment
+and translates the integer endpoints, covering \(k=0\) and signed \(a,d\).
+
+The declaration \nolinkurl{OG.S3ff4d28bcb15d984744b048e8015b1e5} appears in \texttt{Main.lean}.
+OpenGoat recorded \texttt{proved} \cite{task}.
+Codex assisted with formalization and drafting.
+
+\begin{thebibliography}{9}
+
+\bibitem{task}
+ OpenGoat, \href{https://opengoat.com/c/pnp/t/5653a434e8273be69ff7e6514083d6106638a546da6fe01b4785893f12ac6825.json}{Task \texttt{5653a434e827} and verdict}.
+ \href{https://opengoat.com/blob/16a5342d2a45582d1330e45aa2c139d7c4bddede6b3ed6ea82798a9c5b7a9141}{Public Lean proof}.
+
+\end{thebibliography}
+
+\end{document}

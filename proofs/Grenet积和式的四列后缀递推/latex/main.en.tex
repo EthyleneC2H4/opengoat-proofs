@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title[A Four-Column Suffix Recurrence]{A Four-Column Suffix Recurrence for Grenet's Permanent Construction}
+\author{EthyleneC2H4}
+\date{December 12, 2026}
+\hypersetup{
+  pdftitle={A Four-Column Suffix Recurrence for Grenet's Permanent Construction},
+  pdfauthor={EthyleneC2H4},
+  pdfsubject={OpenGoat P vs NP task e52842e5b3e3}
+}
+
+\begin{document}
+
+\begin{abstract}
+For an \(8\times8\) rational matrix with columns \(2,3,4,7\) still available,
+grouping four-step suffixes by the column used in row \(4\) expresses their
+total weight as a sum of first-step weights times three-step suffix sums.
+\end{abstract}
+\maketitle
+
+\section{Suffix weights and statement}
+
+Grenet represents the permanent by weighted paths on column subsets \cite{grenet}.
+At row \(i\), choosing an unused column \(j\) contributes a factor \(A_{i,j}\).
+The task fixes the four columns that remain \cite{task}.
+All indices start at zero, and \(\mathfrak S_m\) denotes the symmetric group on
+\(\{0,\dots,m-1\}\). For \(A\in\mathbb Q^{8\times8}\), write
+\[
+ \begin{aligned}
+ W(c_0,c_1,c_2,c_3)
+   &=\sum_{\sigma\in\mathfrak S_4}\prod_{i=0}^{3} A_{4+i,c_{\sigma(i)}},\\
+ T(d_0,d_1,d_2)
+   &=\sum_{\tau\in\mathfrak S_3}\prod_{i=0}^{2} A_{5+i,d_{\tau(i)}}.
+ \end{aligned}
+\]
+
+\begin{theorem}
+For every \(A\in\mathbb Q^{8\times8}\),
+\[
+ \begin{aligned}
+ W(2,3,4,7)
+   ={}& A_{4,2}T(3,4,7)+A_{4,3}T(2,4,7)\\
+      &+A_{4,4}T(2,3,7)+A_{4,7}T(2,3,4).
+ \end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+Partition the permutations by \(k=\sigma(0)\).
+For fixed \(k\), let \(\iota_k\) be the increasing bijection from \(\{0,1,2\}\)
+to \(\{0,1,2,3\}\setminus\{k\}\). Each \(\tau\in\mathfrak S_3\) determines
+a unique permutation in the class by
+\(\sigma(0)=k\) and \(\sigma(i+1)=\iota_k(\tau(i))\).
+Conversely, applying \(\iota_k^{-1}\) to the final three values recovers \(\tau\).
+
+Under this bijection the weight for row \(4\) is \(A_{4,c_k}\), and the
+remaining factors are the tail weight indexed by \(\tau\). Summing over
+\(\tau\) gives \(A_{4,c_k}T(c_{\iota_k(0)},c_{\iota_k(1)},c_{\iota_k(2)})\).
+Summing over \(k\) and setting \(c=(2,3,4,7)\) gives the formula.
+\end{proof}
+
+\section{Lean formalization}
+
+\nolinkurl{Equiv.Perm.decomposeFin'} implements the equivalence
+\(\mathfrak S_4\simeq\{0,1,2,3\}\times\mathfrak S_3\).
+The map \nolinkurl{Fin.succAbove} is \(\iota_k\).
+The proof reindexes the sum along this equivalence, then uses
+\nolinkurl{Fintype.sum_prod_type} to obtain the nested sums and reduces
+each of the four triples to its explicit column vector.
+
+The declaration \nolinkurl{OG.S4fde1ab5d461ba590d54adc86db57fc4} appears in \texttt{Main.lean}.
+OpenGoat recorded \texttt{proved} \cite{task}.
+Codex assisted with formalization and drafting.
+
+\begin{thebibliography}{9}
+
+\bibitem{grenet}
+ B.~Grenet, \emph{An upper bound for the permanent versus determinant problem}.
+ \href{https://www-verimag.imag.fr/~grenetb/publis/Gre11.pdf}{Author's manuscript}.
+
+\bibitem{task}
+ OpenGoat, \href{https://opengoat.com/c/pnp/t/e52842e5b3e3ab0a1c18a4e9cb25ae58bf410976f7fba6f59ad69ac99bca0d2b.json}{Task \texttt{e52842e5b3e3} and verdict}.
+ \href{https://opengoat.com/blob/5bd0a8e50eabecaefd025833861ac3eda3396ea9003bd44929bb79da1534e898}{Public Lean proof}.
+
+\end{thebibliography}
+
+\end{document}

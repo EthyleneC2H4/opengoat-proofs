@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title[Parallel Pairs in a Nine-by-Six Zero Block]{At Most One Parallel Pair in a Nine-by-Six Maximal Zero Rectangle}
+\author{EthyleneC2H4}
+\date{December 12, 2026}
+\hypersetup{
+  pdftitle={At Most One Parallel Pair in a Nine-by-Six Maximal Zero Rectangle},
+  pdfauthor={EthyleneC2H4},
+  pdfsubject={OpenGoat P vs NP task 8b2699b69d7f}
+}
+
+\begin{document}
+
+\begin{abstract}
+In a fixed \(25\times30\) binary matrix, a maximal all-zero rectangle with
+nine rows and six columns has at most one unordered pair of parallel columns.
+The proof bounds the union of the row supports of two candidate pairs and
+uses an additional column to rule out two distinct pairs.
+\end{abstract}
+\maketitle
+
+\section{Matrix and statement}
+
+The task specifies the row masks \(m_i\) below \cite{task}. Entry \((i,j)\) is
+bit \(j\) of mask \(m_i\), where rows, columns, and bits start at zero and bit
+zero is least significant.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{r@{\quad}rrrrr}
+First row & \multicolumn{5}{c}{Masks in row order}\\
+\hline
+ 0 & 34636833 & 35719234 & 37884036 & 42213640 & 50872848\\
+ 5 & 69345793 & 71581730 & 76022852 & 83921032 & 68227344\\
+10 & 138938625 & 142643714 & 151068708 & 135413832 & 136578192\\
+15 & 276906113 & 285345026 & 269748740 & 271061032 & 272670800\\
+20 & 553914433 & 538452098 & 539017476 & 541132296 & 545392688
+\end{tabular}
+\end{center}
+
+Call two distinct columns \(a,b\) parallel when
+\(\lfloor a/5\rfloor=\lfloor b/5\rfloor\).
+A zero block is a nonempty all-zero rectangle \(I\times J\) maximal under
+extension by rows or columns.
+
+\begin{theorem}
+If \(I\times J\) is a zero block with \(|I|=9\) and \(|J|=6\), then \(J\)
+contains at most one unordered parallel pair.
+\end{theorem}
+
+\section{Row-support counts}
+
+Let \(H_j=\{i\mid\text{bit }j\text{ of }m_i\text{ is }1\}\) and
+\(H(T)=\bigcup_{j\in T}H_j\). From the masks,
+\begin{equation}\label{eq:incidence}
+ |H_j|=5,\quad |H_j\cap H_k|\le1\ (j\ne k),\quad
+ H_j\cap H_k=\varnothing\ (j,k\text{ parallel}).
+\end{equation}
+For \(T\subseteq J\), the all-zero condition gives \(H(T)\cap I=\varnothing\),
+so \(|H(T)|\le16\). If \(|T|<6\), take \(\ell\in J\setminus T\).
+By \eqref{eq:incidence}, \(H_\ell\) meets \(H(T)\) in at most \(|T|\) rows.
+Adding \(H_\ell\) therefore gives
+\begin{equation}\label{eq:extra}
+ |H(T)|+5\le |H(T\cup\{\ell\})|+|T|\le16+|T|.
+\end{equation}
+
+\begin{proof}
+Let \(P,Q\) be distinct parallel pairs in \(J\), with \(T=P\cup Q\).
+If they are disjoint, \(|T|=4\), and \(H(P)\) and \(H(Q)\) each have size \(10\).
+Their overlap is covered by four cross-pair intersections of size at most \(1\).
+Thus \(|H(T)|\ge16\), contradicting the bound of \(15\) in \eqref{eq:extra}.
+
+If they share a column, all three columns have the same direction index,
+so their supports are disjoint. This gives \(|H(T)|=15\), contradicting the
+bound of \(14\) in \eqref{eq:extra}.
+\end{proof}
+
+\section{Lean formalization}
+
+The function \texttt{hit} represents \(H_j\). The three parts of
+\eqref{eq:incidence} are checked by \texttt{decide} on the fixed masks.
+The proof uses \texttt{cap} to bound the union, \nolinkurl{overlap_bound}
+to control intersections, and \texttt{addLine} to establish \eqref{eq:extra}.
+
+The declaration \nolinkurl{OG.Sb015edadbfa3ca5a2a0be9eaf3adec2a} appears in \texttt{Main.lean}.
+OpenGoat recorded \texttt{proved} \cite{task}.
+Codex assisted with formalization and drafting.
+
+\begin{thebibliography}{9}
+
+\bibitem{task}
+ OpenGoat, \href{https://opengoat.com/c/pnp/t/8b2699b69d7f3b972064fbe2847780777d41daeb1bcdcd7b350886c0a4d9a9e3.json}{Task \texttt{8b2699b69d7f} and verdict}.
+ \href{https://opengoat.com/blob/659170c41f3818fe5e4fd5db2ff1d2be0d71c060f90f724f222eec355e36006a}{Public Lean proof}.
+
+\end{thebibliography}
+
+\end{document}

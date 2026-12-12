@@ -1,0 +1,100 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title[Parallel Pairs with at Least Nine Rows and Five Columns]{At Most One Parallel Pair in Zero Rectangles with at Least Nine Rows and Five Columns}
+\author{EthyleneC2H4}
+\date{December 12, 2026}
+\hypersetup{
+  pdftitle={At Most One Parallel Pair in Zero Rectangles with at Least Nine Rows and Five Columns},
+  pdfauthor={EthyleneC2H4},
+  pdfsubject={OpenGoat P vs NP task 60f6eb02284b}
+}
+
+\begin{document}
+
+\begin{abstract}
+For a fixed \(25\times30\) binary matrix, the columns of any all-zero rectangle
+with at least nine rows and five columns contain at most one parallel pair.
+Two distinct pairs would occupy at most four columns, leaving a column whose
+support supplies the decisive counting constraint.
+\end{abstract}
+\maketitle
+
+\section{Matrix and statement}
+
+Use the \(25\) row masks \(m_i\) below, the same data as in the nine-by-six
+zero-block task \cite{task,previous}. Let \(B_{i,j}\) be bit \(j\) of mask
+\(m_i\), with zero-based indices and bit zero least significant.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{r@{\quad}rrrrr}
+First row & \multicolumn{5}{c}{Masks in row order}\\
+\hline
+ 0 & 34636833 & 35719234 & 37884036 & 42213640 & 50872848\\
+ 5 & 69345793 & 71581730 & 76022852 & 83921032 & 68227344\\
+10 & 138938625 & 142643714 & 151068708 & 135413832 & 136578192\\
+15 & 276906113 & 285345026 & 269748740 & 271061032 & 272670800\\
+20 & 553914433 & 538452098 & 539017476 & 541132296 & 545392688
+\end{tabular}
+\end{center}
+
+Columns \(a\ne b\) are parallel if \(\lfloor a/5\rfloor=\lfloor b/5\rfloor\).
+Let \(H_j=\{i:B_{i,j}=1\}\) and \(H(T)=\bigcup_{j\in T}H_j\).
+
+\begin{theorem}
+Let \(I\subseteq\{0,\ldots,24\}\) and \(J\subseteq\{0,\ldots,29\}\) satisfy
+\(|I|\ge9\), \(|J|\ge5\), and \(B_{i,j}=0\) for every \((i,j)\in I\times J\).
+Then \(J\) contains at most one unordered parallel pair.
+\end{theorem}
+
+\begin{proof}
+From the masks, every \(H_j\) has size \(5\), the supports of distinct columns
+meet in at most one row, and parallel columns have disjoint supports.
+Every \(H(T)\) with \(T\subseteq J\) avoids \(I\), so \(|H(T)|\le16\).
+For \(|T|\le4\), choose \(\ell\in J\setminus T\), possible since \(|J|\ge5\).
+The sets \(H_\ell\cap H_j\), one for each \(j\in T\), cover \(H_\ell\cap H(T)\)
+and each have size at most \(1\). Adding \(\ell\) adds at least \(5-|T|\) rows,
+and the enlarged union has size at most \(16\), so \(|H(T)|\le11+|T|\).
+
+Let \(P,Q\) be distinct parallel pairs in \(J\) and put \(T=P\cup Q\).
+If the pairs are disjoint, the two support unions have \(10\) rows each and
+overlap in at most four. Thus \(|H(T)|\ge16\), contradicting the bound of \(15\).
+If the pairs share a column, all three columns have the same direction and
+disjoint supports. Then \(|H(T)|=15\), contradicting the bound of \(14\).
+\end{proof}
+
+\section{Attainment and Lean formalization}
+
+Take \(J=\{0,1,5,11,24\}\) and \(I=\{2,3,7,9,13,14,19,22,23\}\).
+The masks give zeros throughout \(I\times J\), and columns \(0,1\) are
+parallel. Thus the upper bound is attained.
+
+\nolinkurl{R6Review.atMostOneParallelPair} formalizes the argument.
+It checks the incidence properties with \texttt{decide} and proves the bound
+via cardinalities of unions and intersections. The task theorem applies
+this lemma to the given row and column sets.
+
+The declaration \nolinkurl{OG.Sf88fd1cb75d3cf1e2954d5709bad39f2} appears in \texttt{Main.lean}.
+OpenGoat recorded \texttt{proved} \cite{task}.
+Codex assisted with formalization and drafting.
+
+\begin{thebibliography}{9}
+
+\bibitem{task}
+ OpenGoat, \href{https://opengoat.com/c/pnp/t/60f6eb02284b5d9d1a384bb578091b4bbdab085b0085b82063321e60f9c894ce.json}{Task \texttt{60f6eb02284b} and verdict}.
+ \href{https://opengoat.com/blob/888217fc3caf68716d3dfb042dc611c022be79130563014a810e9e6b47d2ca45}{Public Lean proof}.
+
+\bibitem{previous}
+ OpenGoat, \href{https://opengoat.com/c/pnp/t/8b2699b69d7f3b972064fbe2847780777d41daeb1bcdcd7b350886c0a4d9a9e3.json}{Task \texttt{8b2699b69d7f}},
+ the nine-by-six maximal zero rectangle.
+
+\end{thebibliography}
+
+\end{document}

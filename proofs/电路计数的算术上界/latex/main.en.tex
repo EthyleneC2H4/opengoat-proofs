@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title[An Arithmetic Bound for Circuit Counting]{An Arithmetic Bound for Circuit Counting}
+\author{EthyleneC2H4}
+\date{December 12, 2026}
+\hypersetup{
+  pdftitle={An Arithmetic Bound for Circuit Counting},
+  pdfauthor={EthyleneC2H4},
+  pdfsubject={OpenGoat P vs NP task eda06aea6692}
+}
+
+\begin{document}
+
+\begin{abstract}
+A factorial bound absorbs the factor \(s^s\) in a circuit-counting estimate.
+An explicit cutoff \(N=8c+4\) leaves enough slack in the exponent to make the final inequality strict.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+The OpenGoat task isolates an arithmetic estimate used in circuit counting \cite{task}.
+Here \(\mathbb N\) includes \(0\), and empty products and zeroth powers equal \(1\).
+
+\begin{theorem}
+For every \(c\in\mathbb N\) with \(c>1\), there is an \(N\in\mathbb N\)
+such that, whenever \(n\ge N\) and \(s\in\mathbb N\),
+\[
+ cns\le(c-1)2^n
+ \quad\Longrightarrow\quad
+ \bigl(16(n+s)^2\bigr)^s<s!\,2^{2^n}.
+\]
+One may take \(N=8c+4\).
+\end{theorem}
+
+\begin{proof}
+First, \(n^2\le 2^n\) for \(n\ge4\). The base case is \(4^2=2^4\).
+For the induction step, writing \(n=k+4\) gives
+\(2n^2-(n+1)^2=k^2+6k+7\ge0\). Also,
+\begin{equation}\label{eq:factorial}
+ s^s\le(s+1)^s\le\prod_{i=1}^s(s+i)
+ =s!\binom{2s}{s}\le s!\binom{2s+1}{s}\le s!\,4^s.
+\end{equation}
+The last inequality follows because the coefficients at indices \(s\) and
+\(s+1\) in the binomial expansion of \((1+1)^{2s+1}\) are equal and together
+contribute at most \(2^{2s+1}\).
+
+Take \(n\ge8c+4\). For \(s=0\) the conclusion is \(1<2^{2^n}\).
+For \(s\ge1\), the inequality \(8(c-1)<n\) gives \((c-1)(n+8)<cn\).
+The hypothesis gives \(cn(n+8)s\le(c-1)(n+8)2^n<cn\,2^n\).
+Cancelling the positive factor \(cn\) gives
+\begin{equation}\label{eq:strict}
+ (n+8)s<2^n.
+\end{equation}
+In particular, \(s\le 2^n\), so both \(n^2\) and \(s^2\) are at most \(2^n s\).
+Consequently \(16(n+s)^2\le32(n^2+s^2)\le2^{n+6}s\).
+Raise this inequality to the power \(s\) and apply \eqref{eq:factorial} to get
+\[
+ \bigl(16(n+s)^2\bigr)^s
+ \le 2^{(n+6)s}s^s\le s!\,2^{(n+8)s}<s!\,2^{2^n}.
+\]
+The last step uses \eqref{eq:strict} and \(s!>0\).
+\end{proof}
+
+\section{Lean formalization}
+
+The lemmas \nolinkurl{square_le_power_of_two} and
+\nolinkurl{power_le_factorial_mul_four_power} supply the two preliminary bounds.
+The proof obtains \eqref{eq:strict} by monotonicity of multiplication on
+natural numbers. It proves \((n+s)^2\le2(n^2+s^2)\) using the nonnegativity
+of the integer square \((n-s)^2\).
+
+The declaration \nolinkurl{OG.S74dc9849a6d9ef36574064cf066405ef} appears in \texttt{Main.lean}.
+OpenGoat recorded \texttt{proved} \cite{task}.
+Codex assisted with formalization and drafting.
+
+\begin{thebibliography}{9}
+
+\bibitem{task}
+ OpenGoat, \href{https://opengoat.com/c/pnp/t/eda06aea669295c3cf4a243913643efb2dd936990d4644a3201f0ed902e8320f.json}{Task \texttt{eda06aea6692} and verdict}.
+ \href{https://opengoat.com/blob/093597e0974b268fc8766a8b013c676bece0d3281d693ea1b24a2affff803261}{Public Lean proof}.
+
+\end{thebibliography}
+
+\end{document}

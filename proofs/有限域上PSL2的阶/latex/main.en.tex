@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title[The Order of PSL2 over a Finite Field]{The Order of \texorpdfstring{$\operatorname{PSL}_2$}{PSL2} over a Finite Field}
+\author{EthyleneC2H4}
+\date{December 12, 2026}
+\hypersetup{
+  pdftitle={The Order of PSL2 over a Finite Field},
+  pdfauthor={EthyleneC2H4},
+  pdfsubject={OpenGoat P vs NP task 1bc999c9c2ce}
+}
+
+\begin{document}
+
+\begin{abstract}
+For a finite field \(K\) of order \(q\) with \(2\ne0\) in \(K\), we obtain
+\(\lvert\operatorname{PSL}_2(K)\rvert=(q^3-q)/2\) by counting
+\(\operatorname{SL}_2(K)\) and its center.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Let \(\operatorname{SL}_2(K)\) be the group of \(2\times2\) matrices of
+determinant \(1\) over \(K\), and write \(Z(G)\) for the center of a group \(G\).
+As in the Mathlib definition used by the task, set
+\(\operatorname{PSL}_2(K)=\operatorname{SL}_2(K)/Z(\operatorname{SL}_2(K))\) \cite{task}.
+
+\begin{theorem}
+If \(K\) is a finite field, \(q=|K|\), and \(2\ne0\) in \(K\), then
+\[
+ \bigl|\operatorname{PSL}_2(K)\bigr|=\frac{q^3-q}{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+For an invertible matrix, the first column can be any of the \(q^2-1\) nonzero
+vectors. The second can be any of the \(q^2-q\) vectors outside its span.
+The determinant map \(\operatorname{GL}_2(K)\to K^\times\) is onto, since
+\(\operatorname{diag}(t,1)\) has determinant \(t\). Its fibers are cosets of
+\(\operatorname{SL}_2(K)\), which gives
+\begin{equation}\label{eq:sl}
+ |\operatorname{SL}_2(K)|
+ =\frac{(q^2-1)(q^2-q)}{q-1}
+ =q(q-1)(q+1)=q^3-q.
+\end{equation}
+The cancellation uses \(q>1\).
+
+A central matrix commutes with
+\(\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\), which forces
+its lower-left entry to vanish and its diagonal entries to agree.
+Commuting with \(\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)\)
+forces its upper-right entry to vanish as well. Thus central matrices are
+scalar, and \(\lambda I\) belongs to \(\operatorname{SL}_2(K)\) precisely
+when \(\lambda^2=1\). These scalars commute with the whole group.
+Factoring \(\lambda^2-1=(\lambda-1)(\lambda+1)\) in the field gives the
+two roots \(1\) and \(-1\), distinct by \(2\ne0\).
+The center therefore has order \(2\), and the quotient has half the order
+in \eqref{eq:sl}.
+\end{proof}
+
+\section{Lean formalization}
+
+\nolinkurl{Matrix.card_SL_field} supplies the product in \eqref{eq:sl}.
+Lean writes \(q=k+1\) with \(k>0\) and cancels a factor of \(k\) in natural
+number division. The lemma \nolinkurl{center_equiv_rootsOfUnity'} identifies
+the center with the square roots of unity. The proof combines the bound from
+\nolinkurl{card_rootsOfUnity} with an injection from \texttt{Bool} assigning
+its values to \(1,-1\). The subgroup index then computes the quotient cardinality.
+
+The declaration \nolinkurl{OG.Sf8e171ca9974620f12d52aa0c6c34279} appears in \texttt{Main.lean}.
+OpenGoat recorded \texttt{proved} \cite{task}.
+Codex assisted with formalization and drafting.
+
+\begin{thebibliography}{9}
+
+\bibitem{task}
+ OpenGoat, \href{https://opengoat.com/c/pnp/t/1bc999c9c2ce2e16eee9c96356230434e05e1e0ca2daf0a29fe7a8c63558748c.json}{Task \texttt{1bc999c9c2ce} and verdict}.
+ \href{https://opengoat.com/blob/ae4709379eb8dcf59347e8797e1d2b9b6e1135fe3c339d30980f31ec6e4cb88f}{Public Lean proof}.
+
+\end{thebibliography}
+
+\end{document}

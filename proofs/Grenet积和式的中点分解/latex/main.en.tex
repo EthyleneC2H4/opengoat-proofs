@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+
+\title[A Midpoint Factorization for Grenet's Construction]{A Midpoint Factorization for Grenet's Permanent Construction}
+\author{EthyleneC2H4}
+\date{December 12, 2026}
+\hypersetup{
+  pdftitle={A Midpoint Factorization for Grenet's Permanent Construction},
+  pdfauthor={EthyleneC2H4},
+  pdfsubject={OpenGoat P vs NP task 7bab675ce4ab}
+}
+
+\begin{document}
+
+\begin{abstract}
+For an \(8\times8\) integer matrix, consider the permutations whose first four
+rows use the columns \(\{0,1,5,6\}\). Restricting each permutation to its two
+halves gives a bijection that factors the total weight at the midpoint.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+In Grenet's weighted-path representation, the midpoint records the four
+columns used so far \cite{grenet}. Here that set is \(\{0,1,5,6\}\) \cite{task}.
+With zero-based indices and \(\mathfrak S_m\) the symmetric group on
+\(\{0,\dots,m-1\}\), define
+\[
+ \begin{gathered}
+ u=(0,1,5,6),\qquad v=(2,3,4,7),\\
+ E=\{\sigma\in\mathfrak S_8\mid \sigma(i)\in\operatorname{im}(u)
+       \text{ for each } i=0,1,2,3\}.
+ \end{gathered}
+\]
+
+For \(\pi,\tau\in\mathfrak S_4\), write
+\(w_1(\pi)=\prod_{i=0}^3 A_{i,u_{\pi(i)}}\) and
+\(w_2(\tau)=\prod_{i=0}^3 A_{4+i,v_{\tau(i)}}\).
+
+\begin{theorem}
+For every \(A\in\mathbb Z^{8\times8}\),
+\[
+ \sum_{\sigma\in E}\prod_{i=0}^7 A_{i,\sigma(i)}
+ =
+ \left(\sum_{\pi\in\mathfrak S_4} w_1(\pi)\right)
+ \left(\sum_{\tau\in\mathfrak S_4} w_2(\tau)\right).
+\]
+\end{theorem}
+
+\begin{proof}
+For \(\pi,\tau\in\mathfrak S_4\), set
+\[
+ \sigma(i)=u_{\pi(i)},\qquad \sigma(4+i)=v_{\tau(i)}
+ \qquad (0\le i<4).
+\]
+The two column sets are disjoint and together contain all eight columns, so
+concatenation gives a permutation in \(E\). Conversely, the first four images
+of a permutation in \(E\) exhaust the range of \(u\) by injectivity.
+The last four images exhaust the range of \(v\). Reindexing each half recovers
+a unique pair \((\pi,\tau)\).
+
+Under this bijection, the eight-factor product is \(w_1(\pi)w_2(\tau)\).
+Summing over \((\pi,\tau)\) and distributing gives the factorization.
+\end{proof}
+
+\section{Lean formalization}
+
+\texttt{midpointFactor} uses \texttt{finSumFinEquiv} to split the rows and an
+explicit permutation to put the columns in \(u,v\) order.
+\nolinkurl{Equiv.Perm.sumCongrHom} joins the two permutations. After reindexing,
+an eligible permutation preserves the left summand and therefore comes from
+this construction. The proof uses \nolinkurl{Fin.prod_univ_add} to split the
+eight-factor product and distributes the sums over the two halves.
+
+The declaration \nolinkurl{OG.S4b25c477f57c18b9961b172f871f7e35} appears in \texttt{Main.lean}.
+OpenGoat recorded \texttt{proved} \cite{task}.
+Codex assisted with formalization and drafting.
+
+\begin{thebibliography}{9}
+
+\bibitem{grenet}
+ B.~Grenet, \emph{An upper bound for the permanent versus determinant problem}.
+ \href{https://www-verimag.imag.fr/~grenetb/publis/Gre11.pdf}{Author's manuscript}.
+
+\bibitem{task}
+ OpenGoat, \href{https://opengoat.com/c/pnp/t/7bab675ce4ab7f7d4dcb86ef8d97205f807017f0345847165153b8d26a9ee52e.json}{Task \texttt{7bab675ce4ab} and verdict}.
+ \href{https://opengoat.com/blob/c733d5bb95a52792ce89d14fcba31a151523eeed07010587035b08f8f1bd65f0}{Public Lean proof}.
+
+\end{thebibliography}
+
+\end{document}
