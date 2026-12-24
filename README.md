@@ -1,8 +1,12 @@
-# OpenGoat Proof Archive
+# Lean proofs for seven OpenGoat propositions
 
 **English** · [简体中文](README.zh-CN.md)
 
 This archive contains seven Lean proofs submitted by EthyleneC2H4 and accepted as `proved` by the OpenGoat P vs NP project. Each proposition has a directory with its accepted Lean proof and standalone proof notes in English and Simplified Chinese.
+
+**Start with an arithmetic bound for circuit counting** · [Lean source](proofs/电路计数的算术上界/Main.lean) · [English PDF](proofs/电路计数的算术上界/circuit-counting-arithmetic-bound.en.pdf) · [中文 PDF](proofs/电路计数的算术上界/电路计数的算术上界.pdf)
+
+## All propositions
 
 | Proposition | Lean | English note | Chinese note | OpenGoat verdict |
 | --- | --- | --- | --- | --- |

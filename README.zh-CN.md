@@ -1,8 +1,12 @@
-# OpenGoat 证明归档
+# OpenGoat · 七个命题的 Lean 证明
 
 [English](README.md) · **简体中文**
 
 这里收录 EthyleneC2H4 在 OpenGoat P vs NP 项目提交并获判 `proved` 的七个命题。每题目录包含原版 Lean 证明，以及可独立编译的中英文 LaTeX 源码和对应 PDF。
+
+**从电路计数的算术上界开始** · [Lean 源码](proofs/电路计数的算术上界/Main.lean) · [中文 PDF](proofs/电路计数的算术上界/电路计数的算术上界.pdf) · [English PDF](proofs/电路计数的算术上界/circuit-counting-arithmetic-bound.en.pdf)
+
+## 全部命题
 
 | 命题 | Lean | 英文短文 | 中文短文 | OpenGoat 裁决 |
 | --- | --- | --- | --- | --- |
