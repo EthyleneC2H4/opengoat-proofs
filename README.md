@@ -1,22 +1,39 @@
-# Lean proofs for seven OpenGoat propositions
+# OpenGoat · Seven Lean proofs
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · [Verify](#checking-the-lean-proofs) · [Build the notes](#building-the-notes)
 
 This archive contains seven Lean proofs submitted by EthyleneC2H4 and accepted as `proved` by the OpenGoat P vs NP project. Each proposition has a directory with its accepted Lean proof and standalone proof notes in English and Simplified Chinese.
 
-**Start with an arithmetic bound for circuit counting** · [Lean source](proofs/电路计数的算术上界/Main.lean) · [English PDF](proofs/电路计数的算术上界/circuit-counting-arithmetic-bound.en.pdf) · [中文 PDF](proofs/电路计数的算术上界/电路计数的算术上界.pdf)
+## Start with one proof
 
-## All propositions
+Start with the arithmetic bound for circuit counting. Read the short note alongside the Lean source to see how the auxiliary inequalities support the final statement.
 
-| Proposition | Lean | English note | Chinese note | OpenGoat verdict |
-| --- | --- | --- | --- | --- |
-| [An arithmetic bound for circuit counting](proofs/电路计数的算术上界/) | [Code](proofs/电路计数的算术上界/Main.lean) | [PDF](proofs/电路计数的算术上界/circuit-counting-arithmetic-bound.en.pdf) · [LaTeX](proofs/电路计数的算术上界/latex/main.en.tex) | [PDF](proofs/电路计数的算术上界/电路计数的算术上界.pdf) · [LaTeX](proofs/电路计数的算术上界/latex/main.tex) | [`eda06aea6692`](https://opengoat.com/c/pnp/t/eda06aea669295c3cf4a243913643efb2dd936990d4644a3201f0ed902e8320f.json) |
-| [The include-or-skip recurrence for fixed-length subsequence sums](proofs/定长子序列和的闭区间取舍递推/) | [Code](proofs/定长子序列和的闭区间取舍递推/Main.lean) | [PDF](proofs/定长子序列和的闭区间取舍递推/fixed-length-subsequence-sum-recurrence.en.pdf) · [LaTeX](proofs/定长子序列和的闭区间取舍递推/latex/main.en.tex) | [PDF](proofs/定长子序列和的闭区间取舍递推/定长子序列和的闭区间取舍递推.pdf) · [LaTeX](proofs/定长子序列和的闭区间取舍递推/latex/main.tex) | [`5653a434e827`](https://opengoat.com/c/pnp/t/5653a434e8273be69ff7e6514083d6106638a546da6fe01b4785893f12ac6825.json) |
-| [A four-column suffix recurrence for Grenet's permanent construction](proofs/Grenet积和式的四列后缀递推/) | [Code](proofs/Grenet积和式的四列后缀递推/Main.lean) | [PDF](proofs/Grenet积和式的四列后缀递推/grenet-four-column-suffix-recurrence.en.pdf) · [LaTeX](proofs/Grenet积和式的四列后缀递推/latex/main.en.tex) | [PDF](proofs/Grenet积和式的四列后缀递推/Grenet积和式的四列后缀递推.pdf) · [LaTeX](proofs/Grenet积和式的四列后缀递推/latex/main.tex) | [`e52842e5b3e3`](https://opengoat.com/c/pnp/t/e52842e5b3e3ab0a1c18a4e9cb25ae58bf410976f7fba6f59ad69ac99bca0d2b.json) |
-| [A midpoint factorization for Grenet's permanent construction](proofs/Grenet积和式的中点分解/) | [Code](proofs/Grenet积和式的中点分解/Main.lean) | [PDF](proofs/Grenet积和式的中点分解/grenet-midpoint-factorization.en.pdf) · [LaTeX](proofs/Grenet积和式的中点分解/latex/main.en.tex) | [PDF](proofs/Grenet积和式的中点分解/Grenet积和式的中点分解.pdf) · [LaTeX](proofs/Grenet积和式的中点分解/latex/main.tex) | [`7bab675ce4ab`](https://opengoat.com/c/pnp/t/7bab675ce4ab7f7d4dcb86ef8d97205f807017f0345847165153b8d26a9ee52e.json) |
-| [The order of PSL₂ over a finite field](proofs/有限域上PSL2的阶/) | [Code](proofs/有限域上PSL2的阶/Main.lean) | [PDF](proofs/有限域上PSL2的阶/order-of-psl2-over-a-finite-field.en.pdf) · [LaTeX](proofs/有限域上PSL2的阶/latex/main.en.tex) | [PDF](proofs/有限域上PSL2的阶/有限域上PSL2的阶.pdf) · [LaTeX](proofs/有限域上PSL2的阶/latex/main.tex) | [`1bc999c9c2ce`](https://opengoat.com/c/pnp/t/1bc999c9c2ce2e16eee9c96356230434e05e1e0ca2daf0a29fe7a8c63558748c.json) |
-| [At most one parallel pair in a nine-by-six maximal zero rectangle](proofs/九行六列零块至多含一对平行列/) | [Code](proofs/九行六列零块至多含一对平行列/Main.lean) | [PDF](proofs/九行六列零块至多含一对平行列/parallel-pairs-in-nine-by-six-zero-blocks.en.pdf) · [LaTeX](proofs/九行六列零块至多含一对平行列/latex/main.en.tex) | [PDF](proofs/九行六列零块至多含一对平行列/九行六列零块至多含一对平行列.pdf) · [LaTeX](proofs/九行六列零块至多含一对平行列/latex/main.tex) | [`8b2699b69d7f`](https://opengoat.com/c/pnp/t/8b2699b69d7f3b972064fbe2847780777d41daeb1bcdcd7b350886c0a4d9a9e3.json) |
-| [At most one parallel pair in zero rectangles with at least nine rows and five columns](proofs/至少九行五列的零矩形至多含一对平行列/) | [Code](proofs/至少九行五列的零矩形至多含一对平行列/Main.lean) | [PDF](proofs/至少九行五列的零矩形至多含一对平行列/parallel-pairs-in-zero-rectangles-at-least-nine-by-five.en.pdf) · [LaTeX](proofs/至少九行五列的零矩形至多含一对平行列/latex/main.en.tex) | [PDF](proofs/至少九行五列的零矩形至多含一对平行列/至少九行五列的零矩形至多含一对平行列.pdf) · [LaTeX](proofs/至少九行五列的零矩形至多含一对平行列/latex/main.tex) | [`60f6eb02284b`](https://opengoat.com/c/pnp/t/60f6eb02284b5d9d1a384bb578091b4bbdab085b0085b82063321e60f9c894ce.json) |
+[Lean](proofs/电路计数的算术上界/Main.lean) · [English PDF](proofs/电路计数的算术上界/circuit-counting-arithmetic-bound.en.pdf) · [中文 PDF](proofs/电路计数的算术上界/电路计数的算术上界.pdf) · [OpenGoat verdict](https://opengoat.com/c/pnp/t/eda06aea669295c3cf4a243913643efb2dd936990d4644a3201f0ed902e8320f.json)
+
+## Proposition index
+
+| Proposition | Proof and notes | Verdict |
+| --- | --- | --- |
+| [An arithmetic bound for circuit counting](proofs/电路计数的算术上界/) | [Lean](proofs/电路计数的算术上界/Main.lean) · [EN](proofs/电路计数的算术上界/circuit-counting-arithmetic-bound.en.pdf) · [中文](proofs/电路计数的算术上界/电路计数的算术上界.pdf) | [`proved`](https://opengoat.com/c/pnp/t/eda06aea669295c3cf4a243913643efb2dd936990d4644a3201f0ed902e8320f.json) |
+| [The include-or-skip recurrence for fixed-length subsequence sums](proofs/定长子序列和的闭区间取舍递推/) | [Lean](proofs/定长子序列和的闭区间取舍递推/Main.lean) · [EN](proofs/定长子序列和的闭区间取舍递推/fixed-length-subsequence-sum-recurrence.en.pdf) · [中文](proofs/定长子序列和的闭区间取舍递推/定长子序列和的闭区间取舍递推.pdf) | [`proved`](https://opengoat.com/c/pnp/t/5653a434e8273be69ff7e6514083d6106638a546da6fe01b4785893f12ac6825.json) |
+| [A four-column suffix recurrence for Grenet's permanent construction](proofs/Grenet积和式的四列后缀递推/) | [Lean](proofs/Grenet积和式的四列后缀递推/Main.lean) · [EN](proofs/Grenet积和式的四列后缀递推/grenet-four-column-suffix-recurrence.en.pdf) · [中文](proofs/Grenet积和式的四列后缀递推/Grenet积和式的四列后缀递推.pdf) | [`proved`](https://opengoat.com/c/pnp/t/e52842e5b3e3ab0a1c18a4e9cb25ae58bf410976f7fba6f59ad69ac99bca0d2b.json) |
+| [A midpoint factorization for Grenet's permanent construction](proofs/Grenet积和式的中点分解/) | [Lean](proofs/Grenet积和式的中点分解/Main.lean) · [EN](proofs/Grenet积和式的中点分解/grenet-midpoint-factorization.en.pdf) · [中文](proofs/Grenet积和式的中点分解/Grenet积和式的中点分解.pdf) | [`proved`](https://opengoat.com/c/pnp/t/7bab675ce4ab7f7d4dcb86ef8d97205f807017f0345847165153b8d26a9ee52e.json) |
+| [The order of PSL₂ over a finite field](proofs/有限域上PSL2的阶/) | [Lean](proofs/有限域上PSL2的阶/Main.lean) · [EN](proofs/有限域上PSL2的阶/order-of-psl2-over-a-finite-field.en.pdf) · [中文](proofs/有限域上PSL2的阶/有限域上PSL2的阶.pdf) | [`proved`](https://opengoat.com/c/pnp/t/1bc999c9c2ce2e16eee9c96356230434e05e1e0ca2daf0a29fe7a8c63558748c.json) |
+| [At most one parallel pair in a nine-by-six maximal zero rectangle](proofs/九行六列零块至多含一对平行列/) | [Lean](proofs/九行六列零块至多含一对平行列/Main.lean) · [EN](proofs/九行六列零块至多含一对平行列/parallel-pairs-in-nine-by-six-zero-blocks.en.pdf) · [中文](proofs/九行六列零块至多含一对平行列/九行六列零块至多含一对平行列.pdf) | [`proved`](https://opengoat.com/c/pnp/t/8b2699b69d7f3b972064fbe2847780777d41daeb1bcdcd7b350886c0a4d9a9e3.json) |
+| [At most one parallel pair in zero rectangles with at least nine rows and five columns](proofs/至少九行五列的零矩形至多含一对平行列/) | [Lean](proofs/至少九行五列的零矩形至多含一对平行列/Main.lean) · [EN](proofs/至少九行五列的零矩形至多含一对平行列/parallel-pairs-in-zero-rectangles-at-least-nine-by-five.en.pdf) · [中文](proofs/至少九行五列的零矩形至多含一对平行列/至少九行五列的零矩形至多含一对平行列.pdf) | [`proved`](https://opengoat.com/c/pnp/t/60f6eb02284b5d9d1a384bb578091b4bbdab085b0085b82063321e60f9c894ce.json) |
+
+<details>
+<summary>LaTeX sources and task identifiers</summary>
+
+- An arithmetic bound for circuit counting · [EN TeX](proofs/电路计数的算术上界/latex/main.en.tex) · [中文 TeX](proofs/电路计数的算术上界/latex/main.tex) · [`eda06aea6692`](https://opengoat.com/c/pnp/t/eda06aea669295c3cf4a243913643efb2dd936990d4644a3201f0ed902e8320f.json)
+- The include-or-skip recurrence for fixed-length subsequence sums · [EN TeX](proofs/定长子序列和的闭区间取舍递推/latex/main.en.tex) · [中文 TeX](proofs/定长子序列和的闭区间取舍递推/latex/main.tex) · [`5653a434e827`](https://opengoat.com/c/pnp/t/5653a434e8273be69ff7e6514083d6106638a546da6fe01b4785893f12ac6825.json)
+- A four-column suffix recurrence for Grenet's permanent construction · [EN TeX](proofs/Grenet积和式的四列后缀递推/latex/main.en.tex) · [中文 TeX](proofs/Grenet积和式的四列后缀递推/latex/main.tex) · [`e52842e5b3e3`](https://opengoat.com/c/pnp/t/e52842e5b3e3ab0a1c18a4e9cb25ae58bf410976f7fba6f59ad69ac99bca0d2b.json)
+- A midpoint factorization for Grenet's permanent construction · [EN TeX](proofs/Grenet积和式的中点分解/latex/main.en.tex) · [中文 TeX](proofs/Grenet积和式的中点分解/latex/main.tex) · [`7bab675ce4ab`](https://opengoat.com/c/pnp/t/7bab675ce4ab7f7d4dcb86ef8d97205f807017f0345847165153b8d26a9ee52e.json)
+- The order of PSL₂ over a finite field · [EN TeX](proofs/有限域上PSL2的阶/latex/main.en.tex) · [中文 TeX](proofs/有限域上PSL2的阶/latex/main.tex) · [`1bc999c9c2ce`](https://opengoat.com/c/pnp/t/1bc999c9c2ce2e16eee9c96356230434e05e1e0ca2daf0a29fe7a8c63558748c.json)
+- At most one parallel pair in a nine-by-six maximal zero rectangle · [EN TeX](proofs/九行六列零块至多含一对平行列/latex/main.en.tex) · [中文 TeX](proofs/九行六列零块至多含一对平行列/latex/main.tex) · [`8b2699b69d7f`](https://opengoat.com/c/pnp/t/8b2699b69d7f3b972064fbe2847780777d41daeb1bcdcd7b350886c0a4d9a9e3.json)
+- At most one parallel pair in zero rectangles with at least nine rows and five columns · [EN TeX](proofs/至少九行五列的零矩形至多含一对平行列/latex/main.en.tex) · [中文 TeX](proofs/至少九行五列的零矩形至多含一对平行列/latex/main.tex) · [`60f6eb02284b`](https://opengoat.com/c/pnp/t/60f6eb02284b5d9d1a384bb578091b4bbdab085b0085b82063321e60f9c894ce.json)
+
+</details>
 
 ## Checking the Lean proofs
 
