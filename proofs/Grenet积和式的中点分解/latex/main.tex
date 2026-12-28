@@ -87,6 +87,14 @@
 Lean 声明 \nolinkurl{OG.S4b25c477f57c18b9961b172f871f7e35} 位于 \texttt{Main.lean}。\par
 平台裁决为 \texttt{proved} \cite{task}。Lean 形式化和本文撰写使用了 Codex 辅助。
 
+\section{Lean 证明过程详解}
+
+\subsection{构造筛选置换与两段置换的双射}
+\nolinkurl{assemble} 把两段置换拼接为满足前缀约束的八位置换。由重排行列等价的单射性可以逐点还原两段。反向将给定置换重编号，对左侧的像条件作 \nolinkurl{MapsTo} 证明，并用有限和类型上的分支置换引理保证它确由两个分支组成。
+
+\subsection{从有限集和转到子类型和}
+\nolinkurl{Finset.sum_subtype} 将原筛选和改写为子类型上的总和。沿上述双射换元后，用 \nolinkurl{Fin.prod_univ_add} 在前后四行之间切分乘积，再按和的分配律分离两段。
+
 \begin{thebibliography}{9}
 
 \bibitem{grenet}

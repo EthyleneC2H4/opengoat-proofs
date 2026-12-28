@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{坐标偏序矩阵的分离秩下界}
+\hypersetup{pdftitle={坐标偏序矩阵的分离秩下界},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+设 $X=[k]^m$，整数矩阵 $T$ 对角非零，若某坐标 $y_i<x_i$ 则 $T_{xy}=0$。任何表示 $T_{xy}=\sum_{j<n}A_j(x)B_j(y)$ 都满足 $n\ge k^m$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{despotak}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{把右因子看成线性映射}
+将 $B_j$ 作为矩阵的行，系数转到 $\mathbb Q$。若 $Bz=0$，把分离表示代入 $Tz$ 并交换求和，得到 $Tz=0$。
+
+\subsection{沿坐标偏序取支撑极大元}
+若 $z\ne0$，以 \nolinkurl{Finset.exists_maximal} 从非零支撑取坐标偏序的极大元 $x$。与 $x$ 不同的支撑点 $y$ 无法逐坐标支配 $x$，故 $T_{xy}=0$。第 $x$ 行和只剩 $T_{xx}z_x\ne0$，产生矛盾。
+
+\subsection{从单射读出维数}
+由核为零得 \nolinkurl{Matrix.mulVecLin} 单射，有限维空间维数比较给 $|X|\le n$，而 $|X|=k^m$。该论证不要求为偏序另选线性序。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S1b76e89ed38c54bdba336abf813ba611}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S1b76e89ed38c54bdba336abf813ba611 :
+    forall  (k m : Nat) (T : (Fin m  ->  Fin k)  ->  (Fin m  ->  Fin k)  ->  Int), (forall  x, T x x  !=  0)  ->  (forall  x y, (exists  i, y i < x i)  ->  T x y = 0)  ->  forall  (n : Nat) (A B : Fin n  ->  (Fin m  ->  Fin k)  ->  Int), (forall  x y, T x y = sum  j : Fin n, A j x * B j y)  ->  k ^ m  <=  n
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{5e92840de6c69bae6d4b1db0d07336762707574cf76f3c720f9a1ca9ac8e8399}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/5cf9e920525b8bf561090f56eac523d930df8f0813d5f405416aaa6e5979cd6a.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

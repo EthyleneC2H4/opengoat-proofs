@@ -1,0 +1,62 @@
+[
+  {
+    "pairs": 0,
+    "singles": 1,
+    "bipartitions": 2,
+    "maximum": 2
+  },
+  {
+    "pairs": 0,
+    "singles": 2,
+    "bipartitions": 4,
+    "maximum": 2
+  },
+  {
+    "pairs": 1,
+    "singles": 1,
+    "bipartitions": 8,
+    "maximum": 3
+  },
+  {
+    "pairs": 1,
+    "singles": 2,
+    "bipartitions": 16,
+    "maximum": 3
+  },
+  {
+    "pairs": 2,
+    "singles": 1,
+    "bipartitions": 32,
+    "maximum": 5
+  },
+  {
+    "pairs": 2,
+    "singles": 2,
+    "bipartitions": 64,
+    "maximum": 5
+  },
+  {
+    "pairs": 3,
+    "singles": 1,
+    "bipartitions": 128,
+    "maximum": 9
+  },
+  {
+    "pairs": 3,
+    "singles": 2,
+    "bipartitions": 256,
+    "maximum": 9
+  },
+  {
+    "pairs": 4,
+    "singles": 1,
+    "bipartitions": 512,
+    "maximum": 17
+  },
+  {
+    "pairs": 4,
+    "singles": 2,
+    "bipartitions": 1024,
+    "maximum": 17
+  }
+]

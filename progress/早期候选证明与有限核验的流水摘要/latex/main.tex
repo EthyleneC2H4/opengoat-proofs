@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{早期候选证明与有限核验的流水摘要}
+\hypersetup{pdftitle={早期候选证明与有限核验的流水摘要},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+这一记录汇总工作流水中已写明推导、反例或本地核验的早期候选。依据为题卡、当时的局部记录和已归档的相关引理。
+\end{abstract}
+\maketitle
+\section{归档状态}
+部分进展。
+
+这些候选的可用证据为流水与所列题面链接。收录日期、局部推导和状态的范围均以当前仓库材料为准。
+
+\section{命题推导与形式化步骤}
+
+\subsection{有限几何的并集和矩估计}
+\nolinkurl{a5a3253529cf} 将三重并集写成 $(A\cup B)\cup(A\cup C)$，用基数次可加性收尾。\nolinkurl{ec6721f07e9c} 交换格、行和矩形三重和，每个矩形贡献 $|G\cap R_i||C_i|$。\nolinkurl{dc940ed0bcc1} 对每个点的覆盖重数 $u$ 先求 $\sum u=6s$、$\sum u^2=s^2+5s$，在容器补集之外用 Cauchy--Schwarz，约去 $s>0$。\nolinkurl{37527602c525} 核验关联表，并利用指定竖线的余量排除三点共线。
+
+\subsection{平行对与两色坐标}
+\nolinkurl{90920db58af3} 的两个不交平行对已经命中至少十六行，第五列至少再命中一行。\nolinkurl{0c1410112f88} 的共享列使三列同向，十五行之外至少增加两行。\nolinkurl{4c283234029b} 将两格族向覆盖的两行投影，通过重复的附加列得到冲突，转置处理两列。\nolinkurl{5c64d0f2edfc} 把每列送到同色行对与颜色的六种标签之一，七列迫使两个标签相等。
+
+\subsection{排列、加权和与覆盖}
+\nolinkurl{9b38f76a0473} 用只改变第 $j$ 个置换的换位给碰撞纤维等势。\nolinkurl{9d041dfa5ccf} 把逐标签限制识别成独立有限积。\nolinkurl{98d1bdc251ed} 利用逆平移使任意两个相交的块平移相等，继而由传递性覆盖。\nolinkurl{b9f3cc1bf763} 以非负权重和换序推出平均误差上界。\nolinkurl{47d6d487ba4d} 以可选的单点翻转给近邻计数。
+
+\subsection{计数预算与小型见证}
+\nolinkurl{056d2bcdcef6} 将字的非强制位固定以生成柱集，最早不同位见证柱集两两不交。\nolinkurl{2d10c18e428a} 将每块大小界按 $2^D$ 同倍放大，得到并集严格小于全体。\nolinkurl{cfd85143cc81} 对各足迹中同时出现双端的坏约束取并并求和。\nolinkurl{99bc66cf25ee} 用核内有限检查处理五点上 $210$ 个六边集及相应的有限掩码。
+
+\subsection{电路拼接与局部布尔不变量}
+\nolinkurl{36dad878fb4a} 按门表插入的偏移重编号，以 \nolinkurl{foldl} 归纳证明查表一致并显式保存越界默认值。\nolinkurl{1fc677c18b55} 用相同方式拼接输入共享的异或门表。\nolinkurl{90e9f337bc66} 在余因子归纳中维护洞值的单调性与常量分支。\nolinkurl{8e36e4378193} 用零门电路只能输出常假或单个输入的性质构造反例。
+
+\subsection{代数与初等反例}
+\nolinkurl{d178ea536e13} 用增广矩阵和两次 Laplace 展开核对秩一扰动式。\nolinkurl{fd1c046d0f0e} 在给定测试向量的张成空间取正交基，维数不超过生成元数。\nolinkurl{26c95ffcabfd} 保留加权入射双计数的子引理。\nolinkurl{cf512471fcf5} 由两次并集覆盖得到与门槛相矛盾的计数式。\nolinkurl{73cf8e08f2e7} 由除法算法推出分块中点距离界。
+
+\subsection{保留可核对的候选反例}
+\nolinkurl{ed502617b4c5} 的流水记录一个满足给定等式而违反末项结论的小整数实例。\nolinkurl{56781814c37a} 以一维环与翻转边排除不加该坐标限制的投影单射。\nolinkurl{0a59d7aa8019} 记录五元集 $\{0,5,6,7,8\}$ 上两点均无私有邻居的反例。
+
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{ref0} \href{https://opengoat.com/c/pnp/t/d178ea536e13fc4d372c9814ebd06138b5117262dccb3799e908b8b6d0a5a5bf.json}{d178ea536e13}.
+\bibitem{ref1} \href{https://opengoat.com/c/pnp/t/a5a3253529cf322a6751f7923db17bbe0b7319b4340e54650ff7fb33c3407f60.json}{a5a3253529cf}.
+\bibitem{ref2} \href{https://opengoat.com/c/pnp/t/ec6721f07e9ce238cddc0fe2c3ac09a3d64c187b42274091212be3495cbb5931.json}{ec6721f07e9c}.
+\bibitem{ref3} \href{https://opengoat.com/c/pnp/t/dc940ed0bcc1.json}{dc940ed0bcc1}.
+\bibitem{ref4} \href{https://opengoat.com/c/pnp/t/37527602c5256ec7a44768b806f7c83141e5be5f0dc81a7a0afa31ef61f67541.json}{37527602c525}.
+\bibitem{ref5} \href{https://opengoat.com/c/pnp/t/9b38f76a04734ab1bad242c07d366c5892758978c813b80255022466cc8bcb46.json}{9b38f76a0473}.
+\bibitem{ref6} \href{https://opengoat.com/c/pnp/t/9d041dfa5ccf774b5aff1830761cde8fec452eb1d6ede1cb9720eb4b8e35aa86.json}{9d041dfa5ccf}.
+\bibitem{ref7} \href{https://opengoat.com/c/pnp/t/36dad878fb4ae070884be5fd56c20dda97030c14ae609e0a646487eaa47bbc02.json}{36dad878fb4a}.
+\bibitem{ref8} \href{https://opengoat.com/c/pnp/t/b9f3cc1bf76328b76ff49b7d34defd7705398f4bdf0c8d503f5c2641b628b164.json}{b9f3cc1bf763}.
+\bibitem{ref9} \href{https://opengoat.com/c/pnp/t/47d6d487ba4d89b12800d1c1359a056e9ea43d6590a66494d8730b2f07f0297a.json}{47d6d487ba4d}.
+\bibitem{ref10} \href{https://opengoat.com/c/pnp/t/056d2bcdcef61af3303d023ed493f327f572bc1913b3dc99d1c3a059bfcfc4a9.json}{056d2bcdcef6}.
+\bibitem{ref11} \href{https://opengoat.com/c/pnp/t/26c95ffcabfdfea612b678c384e85323acadbcd9ed557bc756bf2f1e7f3ff2d1.json}{26c95ffcabfd}.
+\bibitem{ref12} \href{https://opengoat.com/c/pnp/t/98d1bdc251eded267f86ed90adf4a38d26110a0b94f88e062564e8d19ded417f.json}{98d1bdc251ed}.
+\bibitem{ref13} \href{https://opengoat.com/c/pnp/t/1fc677c18b559b607bb84e2e93bbd21bef2825e7a110c54f770c4f88fed23fda.json}{1fc677c18b55}.
+\bibitem{ref14} \href{https://opengoat.com/c/pnp/t/2d10c18e428ad14308d20dd1531ad6e2538e09b8a1484ac99c3798195e9eff3f.json}{2d10c18e428a}.
+\bibitem{ref15} \href{https://opengoat.com/c/pnp/t/cf512471fcf55034e53146c6687c2486a01749fac69f1ca14891debcb6cef9ac.json}{cf512471fcf5}.
+\bibitem{ref16} \href{https://opengoat.com/c/pnp/t/fd1c046d0f0e8ac50f57c82831b2eb7d35dac0db5efeac61c6fd8ca14228df98.json}{fd1c046d0f0e}.
+\bibitem{ref17} \href{https://opengoat.com/c/pnp/t/90920db58af3796534c1e82ea9187e2b083d2d7a420f05cea8a38b350d37c30c.json}{90920db58af3}.
+\bibitem{ref18} \href{https://opengoat.com/c/pnp/t/0c1410112f88404ba19f785a3965fa98d75c84c6b2f898056af6c06d5c8a7324.json}{0c1410112f88}.
+\bibitem{ref19} \href{https://opengoat.com/c/pnp/t/4c283234029b07c1b4496bd969c5c2bb1fceef45d6d3399c8cc2df3040cd21f0.json}{4c283234029b}.
+\bibitem{ref20} \href{https://opengoat.com/c/pnp/t/90e9f337bc662561a9f936b17c915fed035814e364d7c4769271d1698fbb287d.json}{90e9f337bc66}.
+\bibitem{ref21} \href{https://opengoat.com/c/pnp/t/5c64d0f2edfcf68dd685e589d1a1b607777a9f7e353f64dbd96655f7f96ff386.json}{5c64d0f2edfc}.
+\bibitem{ref22} \href{https://opengoat.com/c/pnp/t/cfd85143cc810f200f5aca782803fe3de1ba4cc790da3232b14483acb8a1b706.json}{cfd85143cc81}.
+\bibitem{ref23} \href{https://opengoat.com/c/pnp/t/99bc66cf25eec37dd26f20985916ad0aac1491121fd9321b7500060ed1a734ef.json}{99bc66cf25ee}.
+\bibitem{ref24} \href{https://opengoat.com/c/pnp/t/73cf8e08f2e7a337605912b151bbd8586cd7a93c4da562b7f5463d95651157b0.json}{73cf8e08f2e7}.
+\bibitem{ref25} \href{https://opengoat.com/c/pnp/t/ed502617b4c55785ea09a09c2b019530827ea99295bd36625c7eec7b6ee35c0a.json}{ed502617b4c5}.
+\bibitem{ref26} \href{https://opengoat.com/c/pnp/t/56781814c37ad151b7a2ebfdbb9a63463491b1cebec73d6b242461b3eb781cf1.json}{56781814c37a}.
+\bibitem{ref27} \href{https://opengoat.com/c/pnp/t/8e36e437819364fd613c66176b89603c84e9c01287849847b52c34f720f2db5f.json}{8e36e4378193}.
+\bibitem{ref28} \href{https://opengoat.com/c/pnp/t/0a59d7aa8019a15f406b7e9075eb7ba61af2f18193dbdf14ba670bbd583b0111.json}{0a59d7aa8019}.
+\end{thebibliography}
+\end{document}

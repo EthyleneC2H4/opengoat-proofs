@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Coincidence of two exceptional positions}
+\hypersetup{pdftitle={Coincidence of two exceptional positions},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Every position admits an $A$-value, and each pointwise $A$-selection satisfies $B$ everywhere or $C$ everywhere. If position $i$ has an $A\land\neg B$ witness and $j$ has an $A\land\neg C$ witness, then $i=j$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Choose a baseline selection}
+Use \nolinkurl{choose} to obtain $f$ with $A(k,f(k))$ from pointwise existence. Assume $i\ne j$ and let $p$ take the first witness at $i$, the second at $j$, and $f$ elsewhere.
+
+\subsection{Prove admissibility in three cases}
+Expand both nested conditionals at each position. The first two branches use the witnesses' $A$ hypotheses, and the last uses the baseline. Thus $p$ satisfies the premise of the global disjunction.
+
+\subsection{Contradict either global outcome}
+If $B$ holds everywhere, evaluate it at $i$. If $C$ holds everywhere, evaluate it at $j$ and simplify $p(j)$ using $j\ne i$. Both outcomes contradict the corresponding witness.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S937cea5e77998feb8f7c1737a489358b} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S937cea5e77998feb8f7c1737a489358b :
+    forall  (I X : Type) (A B C : I  ->  X  ->  Prop), (forall  i, exists  x, A i x)  ->  (forall  p : I  ->  X, (forall  i, A i (p i))  ->  (forall  i, B i (p i))  \/  (forall  i, C i (p i)))  ->  forall  i j x y, A i x  ->  not  B i x  ->  A j y  ->  not  C j y  ->  i = j
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{dc29dd234bcf438347b148f3a1e7cb3c937b54d0ad33a0c7bb717f91b252b7f5}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/ed119105c00b45052dd1a7dcd89679a1dc69e4ab9f6252c0f36542b56b1b1fc2.json}{Task statement and public record}. \href{https://opengoat.com/blob/dc29dd234bcf438347b148f3a1e7cb3c937b54d0ad33a0c7bb717f91b252b7f5}{Public source artifact}.
+\end{thebibliography}
+\end{document}

@@ -97,6 +97,15 @@
 Lean 声明 \nolinkurl{OG.Sb015edadbfa3ca5a2a0be9eaf3adec2a} 位于 \texttt{Main.lean}。\par
 平台裁决为 \texttt{proved} \cite{task}。Lean 形式化和本文撰写使用了 Codex 辅助。
 
+\clearpage
+\section{Lean 证明过程详解}
+
+\subsection{从入射掩码取得三个局部事实}
+\nolinkurl{hit_card}、\nolinkurl{hit_inter} 和 \nolinkurl{parallel_disjoint} 对固定掩码分别验证大小五、两列交至多一以及平行列不交。\nolinkurl{parallel_union_card} 把平行族的基数化为 $5|J|$，\nolinkurl{overlap_bound} 把两族交集覆盖到所有交叉列对。
+
+\subsection{额外一列的余量}\mbox{}\par
+全零行与所选列的命中并集不交，故 \nolinkurl{cap} 给上界 $16$。\nolinkurl{addLine} 按基数从六个列中取不在当前族的列。新的并集由大小五的支撑增加，交集至多原族大小。两个候选平行对若不交，其四列并集至少 $16$。若共享一点，三条平行列的支撑并集等于 $15$。两者都同相应余量矛盾。
+
 \begin{thebibliography}{9}
 
 \bibitem{task}

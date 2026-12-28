@@ -81,6 +81,15 @@ Grenet 的积和式构造使用以列子集为状态的加权路径 \cite{grenet
 Lean 声明 \nolinkurl{OG.S4fde1ab5d461ba590d54adc86db57fc4} 位于 \texttt{Main.lean}。\par
 平台裁决为 \texttt{proved} \cite{task}。Lean 形式化和本文撰写使用了 Codex 辅助。
 
+\clearpage
+\section{Lean 证明过程详解}
+
+\subsection{一般四列公式}\mbox{}\par
+\nolinkurl{groupByFirstColumn} 用 \nolinkurl{Equiv.Perm.decomposeFin'} 分解 $\mathrm{Perm}(\mathrm{Fin}\,4)$。首坐标给所选列的位置，\nolinkurl{Fin.succAbove} 将另外三个位置重嵌入原四槽。对每个置换逐项化简零位及后继位。
+
+\subsection{换元后代入指定列}
+\nolinkurl{Equiv.sum_comp} 换元，再用 \nolinkurl{Fintype.sum_prod_type} 展开成首列和余置换的双和。\nolinkurl{Finset.mul_sum} 使首步权重从内层提出。\nolinkurl{removeFirst} 对有限指标验证四个余列向量，再展开四项得到原式。
+
 \begin{thebibliography}{9}
 
 \bibitem{grenet}

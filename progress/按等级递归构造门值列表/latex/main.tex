@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{按等级递归构造门值列表}
+\hypersetup{pdftitle={按等级递归构造门值列表},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+给定门值表 $D$ 和初始无重表 $S$，所有非种子门由两个更低秩值构造。题设的引用与合成规则允许为每个 $v\in D$ 构造一个长度开销 $j$，满足 $|S|+j\le|D|$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{pjscruggs}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{维持表和秩的不变量}
+\nolinkurl{build} 对 $r(v)$ 强归纳，并推广到任意中间表 $T$。输出表无重、包含 $S$、仍是 $D$ 的子表，长度等于 $|T|+j$。所有新增值的秩至多为当前目标秩。
+
+\subsection{区分已存在值与新合成值}
+已存在时取 \nolinkurl{List.getElem?} 的索引，引用开销为零。否则按门值等式先生成左孩子，再在更新后的表上生成右孩子。新增值秩都小于 $r(v)$，故合成前 $v$ 仍不在表中。
+
+\subsection{从无重性推出总预算}
+合成后将 $v$ 加到表头，总开销为两个孩子开销之和加一。初始取 $T=S$，由无重且包含于 $D$ 得长度不超过 $|D|$，代回长度不变量即得预算。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S4a9a012538a214c59ca4fdf2a538ea29}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S4a9a012538a214c59ca4fdf2a538ea29 :
+    forall  (A B : Type) (op : B  ->  A  ->  A  ->  A) (D S : List A) (r : A  ->  Nat)
+      (P : List A  ->  A  ->  List A  ->  Nat  ->  Nat  ->  Prop),
+      S.Nodup  ->  S  subset  D  ->
+      (forall  v  in  D, v  in  S  \/  exists  b x y, x  in  D  /\  y  in  D  /\
+        r x < r v  /\  r y < r v  /\  op b x y = v)  ->
+      (forall  T i v, i < D.length  ->  T[i]? = some v  ->  P T v T 0 1)  ->
+      (forall  T U V x y b a c, P T x U a (a+1)  ->  P U y V c (c+1)  ->
+        P T (op b x y) (op b x y :: V) (a+c+1) (a+c+2))  ->
+      forall  v  in  D, exists  T j, S.length+j  <=  D.length  /\  P S v T j (j+1)
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{c554c6fffc1a4824db08eb3190dad3f9e72ced2fe51a75cab0c02ed337dfdab1}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/fcecdbb877fe3432984045b8cedd8271af65e215e4a3a5e87e6828ea2da506bd.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

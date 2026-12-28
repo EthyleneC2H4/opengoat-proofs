@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{23点设计二元列空间的最小重量}
+\hypersetup{pdftitle={23点设计二元列空间的最小重量},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+任意 $S(4,7,23)$ 关联矩阵的二元列空间中，非零向量最小重量为七。恰好重七的向量正好是各七元块的指示向量。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地补证 \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{所有块内积具有同一奇偶值}
+各块之间的交数为奇数，所以对任意块列，向量与各列的点积都相同。对线性组合，该常值性质由线性性保持。\nolinkurl{constant_parity} 用于列空间的一般向量。
+
+\subsection{用不超过七点的差识别支撑}
+设非零支撑 $U$ 至多含七点。小集合奇交引理排除共同内积为零，所以 $U$ 与所有块奇交。选包含 $U$ 中至多四个指定点的块 $B$，让 $U\triangle B$ 至多七点且与所有块偶交。再次应用小集合引理，得到 $U=B$。
+
+\subsection{从支撑分类得到最小值}
+\nolinkurl{short_iff} 识别所有短非零向量。反向每块指标属于列空间且重量七。\nolinkurl{minimum_weight} 把下界、具体见证与取等分类合并。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{Blocks23.minimum_weight}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem minimum_weight :
+    IsLeast {k : Nat | exists  v  in  LinearMap.range (mat S).mulVecLin, v  !=  0  /\  weight v = k} 7
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{b1d88475c0fbe8a6552c2957b136ead7f8ee7ac1c5a667bfa226d57a70d559cc}
+
+配套档案包括 \nolinkurl{support/design.json}。
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/48ea36bf2d0a43a42b9e6638824bdfbe4caeb3856a8dc7cd120b4cea96d2796f.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

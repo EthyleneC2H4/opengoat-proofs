@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{二元域上精确OR表示的多项式次数下界}
+\hypersetup{pdftitle={二元域上精确OR表示的多项式次数下界},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+若 $p\in\mathbb F_2[X_1,\ldots,X_n]$ 在所有布尔输入上等于 OR，则 $\deg p\ge n$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{TheLarkInn}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{用补函数得到单点支撑}
+令 $F=1-p$。由点值假设，$F(0)=1$ 且其他输入均取零。\nolinkurl{Finset.sum_eq_single} 把所有输入的求值和压成 $1$。
+
+\subsection{反设低次数并使用求和消失}
+若 $\deg p<n$，则 $\deg F<n$。域基数为二，有限域求和引理的门槛为 $n(2-1)=n$，故 $F$ 的求值和等于零。两个值冲突。
+
+\subsection{覆盖自然数边界}
+当 $n=0$ 时，低于 $n$ 的次数假设已经不可能。原量词给出所有自然数 $n$ 上的同一个下界陈述。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S4212640e1ed1aad261f35c6d0aa6a16f}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S4212640e1ed1aad261f35c6d0aa6a16f :
+    forall  (n : Nat) (p : MvPolynomial (Fin n) (ZMod 2)), (forall  x : Fin n  ->  ZMod 2, MvPolynomial.eval x p = if x = 0 then 0 else 1)  ->  n  <=  p.totalDegree
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{69bc6ade3fba7b8eeee26cb8b6801dec754fe420ef0880115cb1c47a1abb1e00}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/dff50e355eb5181a7a146d3492c2a83e68c1c8e60e87369c51bb2c12a717da23.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

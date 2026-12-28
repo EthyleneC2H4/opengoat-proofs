@@ -1,0 +1,53 @@
+[
+  {
+    "m": 2,
+    "bound": 8,
+    "equal_slabs": 6,
+    "all_halfsets_by_boundary": {
+      "8": 6,
+      "12": 32,
+      "16": 30,
+      "24": 2
+    }
+  },
+  {
+    "m": 4,
+    "bound": 32,
+    "equal_slabs": 12
+  },
+  {
+    "m": 6,
+    "bound": 72,
+    "equal_slabs": 18
+  },
+  {
+    "m": 8,
+    "bound": 128,
+    "equal_slabs": 24
+  },
+  {
+    "m": 10,
+    "bound": 200,
+    "equal_slabs": 30
+  },
+  {
+    "m": 12,
+    "bound": 288,
+    "equal_slabs": 36
+  },
+  {
+    "m": 14,
+    "bound": 392,
+    "equal_slabs": 42
+  },
+  {
+    "m": 16,
+    "bound": 512,
+    "equal_slabs": 48
+  },
+  {
+    "m": 18,
+    "bound": 648,
+    "equal_slabs": 54
+  }
+]

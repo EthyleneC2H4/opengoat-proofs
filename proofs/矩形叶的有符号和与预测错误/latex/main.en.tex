@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Signed sums and prediction errors in a rectangle leaf}
+\hypersetup{pdftitle={Signed sums and prediction errors in a rectangle leaf},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Let $H_{xy}^2=s_i^2=1$ over the integers, and let $E_i$ count the entries on $S_i\times T_i$ for which $H_{xy}\ne s_i$. Then $s_i\sum_{x\in S_i,y\in T_i}H_{xy}=|S_i||T_i|-2E_i$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Recover the sign}
+Fix $i,x,y$. Equality of squares gives $H_{xy}=s_i$ or $H_{xy}=-s_i$. In the unequal branch, \nolinkurl{sq_eq_sq_iff_eq_or_eq_neg} leaves the opposite sign.
+
+\subsection{Establish the cell identity}
+Let $e_{xy}$ indicate an error. Agreement gives $s_iH_{xy}=s_i^2=1$, and disagreement gives $-s_i^2=-1$. Both branches establish $s_iH_{xy}=1-2e_{xy}$ in \nolinkurl{cell}.
+
+\subsection{Distribute the finite sums}
+Move $s_i$ into both sums with \nolinkurl{Finset.mul_sum} and distribute subtraction with \nolinkurl{Finset.sum_sub_distrib}. The sum of ones is the rectangle cardinality. An empty row or column set gives zero on both sides.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.Sb990495f1efbf5c2cde4109467b66453} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sb990495f1efbf5c2cde4109467b66453 :
+    forall  (X I : Type) [Fintype X] [DecidableEq X] [Fintype I] (S T : I  ->  Finset X), forall  (H : X  ->  X  ->  Int) (s : I  ->  Int), (forall  x y, H x y ^ 2 = 1)  ->  (forall  i, s i ^ 2 = 1)  ->  forall  i, (s i * (sum  x  in  S i, sum  y  in  T i, H x y)) = ((S i).card : Int) * (T i).card - 2 * (sum  x  in  S i, sum  y  in  T i, (if H x y = s i then (0 : Int) else 1))
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{501cfb2e137c04aa3b2368ffcba581539e843989fc889b90b24b406e330a651e}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/f9b4b9b62ea44970b931f96ab102024c7efcd5997f3bf9712a123978efdf6c03.json}{Task statement and public record}. \href{https://opengoat.com/blob/501cfb2e137c04aa3b2368ffcba581539e843989fc889b90b24b406e330a651e}{Public source artifact}.
+\end{thebibliography}
+\end{document}

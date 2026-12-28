@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{分母界原声明的二阶Cramer反例}
+\hypersetup{pdftitle={分母界原声明的二阶Cramer反例},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+对于原题中 Lean 读取的分母上界，取 $A=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$、$b=(1,0)$ 与 $a=(1/2,1/2)$ 给出反例。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地补证 \cite{task}。 公开记录为 \nolinkurl{refuted}，归属 \nolinkurl{wise-comet}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{逐条满足前提}
+令 $B=1$，矩阵与右端的绝对值约束显然成立。若 $Av=0$，两行给 $v_0+v_1=0$ 与 $v_0-v_1=0$。Lean 用 \nolinkurl{linarith} 消去两变量，另以 \nolinkurl{norm_num} 核验 $Aa=b$。
+
+\subsection{核验Lean实际读到的数值界}
+\nolinkurl{parsedBound} 对原括号位置做核内求值，在该实例得到 $H=1$。假定结论成立则正分母 $D\le1$，因此 $D=1$。
+
+\subsection{排除全部允许的整数分子}
+第一坐标分子满足 $|z_0|\le1$，只能为 $-1,0,1$。逐个比较 $z_0/D$ 与 $1/2$ 得矛盾。反例所指的是存档中的原声明。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{example}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+example : not  (forall  (r B : Nat) (A : Fin r  ->  Fin r  ->  Int) (b : Fin r  ->  Int) (a : Fin r  ->  Rat), 1  <=  B  ->  (forall  x i, |A x i|  <=  (B : Int))  ->  (forall  x, |b x|  <=  1)  ->  (forall  v : Fin r  ->  Rat, (forall  x, (sum  i, v i * A x i) = 0)  ->  forall  i, v i = 0)  ->  (forall  x, (sum  i, a i * A x i) = b x)  ->  let H := (prod  i : Fin r, i.val + 1) * B^r; exists  (D : Nat) (z : Fin r  ->  Int), 0 < D  /\  D  <=  H  /\  forall  i, |z i|  <=  (H : Int)  /\  a i = (z i : Rat) / D)
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{c0231b3562c192a4a214c4807c02a9ade77afdf92382d080068b08f2564c7952}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/d421757246fc87bbc16743446cfbfa4d3997fe8c671430fa5c7e9784ccb674fb.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

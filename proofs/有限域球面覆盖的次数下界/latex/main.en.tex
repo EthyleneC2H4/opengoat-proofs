@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A degree lower bound for sphere covers over finite fields}
+\hypersetup{pdftitle={A degree lower bound for sphere covers over finite fields},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+For prime $p$, suppose the zero sets of $m$ equations $\sum_i(x_i-c_{ji})^2=r_j$ cover all nonzero points of $\mathbb F_p^n$ and avoid the origin. Then $2m\ge n(p-1)$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Encode the cover in the support of a product}
+\nolinkurl{SphereCover.degree_budget} first treats an arbitrary finite field and exceptional point $a$. Put $F=\prod_jf_j$. By \nolinkurl{map_prod}, $F(a)\ne0$. For $x\ne a$ the cover supplies a zero factor, so $F(x)=0$.
+
+\subsection{Apply the full-domain sum identity}
+If the sum of degrees were less than $n(q-1)$, so would the product degree. \nolinkurl{MvPolynomial.sum_eval_eq_zero} would make the full-domain evaluation sum zero, but the support calculation makes it $F(a)$. Thus $\sum_j\deg f_j\ge n(q-1)$.
+
+\subsection{Specialize to quadratic spheres}
+Take $f_j=\sum_i(X_i-c_{ji})^2-r_j$. Degree bounds for sums, subtraction and powers give $\deg f_j\le2$. Use \nolinkurl{ZMod.card} to identify the field size as $p$ and combine the two bounds. Finite empty index types use the same sum conventions.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S3bbd329a859d1e6e4a1b427708e76ea9} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S3bbd329a859d1e6e4a1b427708e76ea9 :
+    forall  (p : Nat), p.Prime  ->  forall  (n m : Nat) (c : Fin m  ->  Fin n  ->  ZMod p) (r : Fin m  ->  ZMod p), (forall  j, sum  i, (c j i) ^ 2  !=  r j)  ->  (forall  x : Fin n  ->  ZMod p, x  !=  0  ->  exists  j, sum  i, (x i - c j i) ^ 2 = r j)  ->  n * (p - 1)  <=  2 * m
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{660439f21afeeb1c7b336c4ad90f5ccd1bcd4c2bfc8668fbd67be55dae12cc1f}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/be3a15bac36b9b3b62b69d53e4402c8afee487924849342f44609f2d080c248d.json}{Task statement and public record}. \href{https://opengoat.com/blob/660439f21afeeb1c7b336c4ad90f5ccd1bcd4c2bfc8668fbd67be55dae12cc1f}{Public source artifact}.
+\end{thebibliography}
+\end{document}

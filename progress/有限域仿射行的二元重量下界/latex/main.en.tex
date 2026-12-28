@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A binary-weight bound for affine rows over a finite field}
+\hypersetup{pdftitle={A binary-weight bound for affine rows over a finite field},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Let $L:F\to\mathrm{Bool}$ take field addition to XOR and send $1$ to true. The field size times the number of nonzero-slope rows is at most twice the count of entries satisfying $L(a_i x+b_i)=1$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{NathanNT}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Find a bit-toggling translation}
+For $a_i\ne0$, replacing $x$ by $x+a_i^{-1}$ adds one to the affine expression. The additive condition on $L$ makes the bits opposite. \nolinkurl{toggle} checks the equality.
+
+\subsection{Map each entry to a hit}
+Keep an original hit and shift a miss. Record the original bit alongside the resulting hit. This maps the product of the nonzero-slope rows and $F$ to $\mathrm{Bool}\times A$, where $A$ is the full hit set.
+
+\subsection{Recover the input and compare sizes}
+Given the tag and the output entry, recover the original column directly in the true branch and subtract $a_i^{-1}$ in the false branch. The injection bounds the domain by $2|A|$. Hits from zero-slope rows may contribute to $A$.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S888fe406ea2208a1b988d6eee106d8b6} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S888fe406ea2208a1b988d6eee106d8b6 :
+    forall  (F : Type) [Field F] [Fintype F] [DecidableEq F] (L : F  ->  Bool), L 0 = false  ->  L 1 = true  ->  (forall  x y, L (x+y) = if L y then !(L x) else L x)  ->  forall  (m : Nat) (a b : Fin m  ->  F), Fintype.card F * (Finset.univ.filter (fun i => a i  !=  0)).card  <=  2*(Finset.univ.filter (fun p : Fin m  *  F => L (a p.1*p.2+b p.1) = true)).card
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{ad736aacd0d4b4763a94c330aa15713a5dcc800bae0ecb5b40310cdc86affc8e}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/54e282f1e878878b32097a6eac19b072d41d226d46f7b965c2d490c8ec2b6e1b.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

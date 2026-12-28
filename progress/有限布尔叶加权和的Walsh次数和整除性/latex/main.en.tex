@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Walsh degree and divisibility for weighted Boolean leaves}
+\hypersetup{pdftitle={Walsh degree and divisibility for weighted Boolean leaves},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Each leaf $l$ fixes at most $d$ coordinates and has integer weight $w_l$. The weighted sum $F$ of leaf indicators has zero unnormalized Walsh coefficients at $|S|>d$, and every coefficient is divisible by $2^{n-d}$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{willakone}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Sum the contributions of individual leaves}
+Expand the weighted sum and interchange the sums over inputs and leaves. Each term is the leaf weight times the Walsh sum over its face. \nolinkurl{walshFace} gives its exact value $c_l$, namely $2^{n-|J_l|}\chi_S(a_l)$ if $S\subseteq J_l$, zero otherwise.
+
+\subsection{Deduce the vanishing above degree \$d\$}
+If $|S|>d$, no $J_l$ can contain $S$ because $|J_l|\le d$. Therefore every contribution vanishes.
+
+\subsection{Factor out the common divisor}
+For a nonzero term, $n-|J_l|\ge n-d$, so the power law extracts $2^{n-d}$. Divisibility survives multiplication by $w_l$ and addition over the finite leaf set.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.Sa10ea43d25d58ac76ddfc3c6d7508e87} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sa10ea43d25d58ac76ddfc3c6d7508e87 :
+    forall  (n d L : Nat) (J : Fin L  ->  Finset (Fin n)) (a : Fin L  ->  Fin n  ->  Bool) (w : Fin L  ->  Int), d  <=  n  ->  (forall  l, (J l).card  <=  d)  ->  let F := fun x : Fin n  ->  Bool => sum  l : Fin L, if forall  i  in  J l, x i = a l i then w l else 0; forall  S : Finset (Fin n), let H := sum  x : Fin n  ->  Bool, F x * (prod  i  in  S, if x i then (-1 : Int) else 1); (d < S.card  ->  H = 0)  /\  ((2 : Int) ^ (n - d) [U+2223] H)
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{ea9c391aed35b1d1c23a92a431f8e4aa4662163fe6dfabcaa44810a72713579d}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/64d6990bf8e7393fd59423d607a44eb261007ff8c86deacce4357100a5fc318f.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

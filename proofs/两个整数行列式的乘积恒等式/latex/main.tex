@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{两个整数行列式的乘积恒等式}
+\hypersetup{pdftitle={两个整数行列式的乘积恒等式},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+四个等式规定 $\begin{pmatrix}u&w\\v&z\end{pmatrix}\begin{pmatrix}a&b\\c+ha&d+hb\end{pmatrix}$ 为 $\begin{pmatrix}1&-1\\-1&-1\end{pmatrix}$。结论为 $(ad-bc)(uz-vw)=-2$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{形成两条对角线乘积}
+用 \nolinkurl{congrArg2} 作用于首、末两个等式，得到 $\bigl(ua+w(c+ha)\bigr)\bigl(vb+z(d+hb)\bigr)=-1$。对中间两个等式同样相乘，右边为 $1$。
+
+\subsection{相减并消去剪切项}
+两式相减得到矩阵乘积的行列式。因 $a(d+hb)-b(c+ha)=ad-bc$，参数 $h$ 的两项抵消。交叉项整理给出另一因子 $uz-vw$。
+
+\subsection{核验多项式等式}
+\nolinkurl{linear_combination e - f} 将目标与这两个乘积等式的差比较，并在整数交换环中规范化。证明全程只用等式。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.Sd565d23b73b09ca7889c198af3ac3bc4}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sd565d23b73b09ca7889c198af3ac3bc4 :
+    forall  a b c d u v w z h : Int, u*a+w*(c+h*a) = 1  ->  u*b+w*(d+h*b) = -1  ->  v*a+z*(c+h*a) = -1  ->  v*b+z*(d+h*b) = -1  ->  (a*d-b*c)*(u*z-v*w) = -2
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{2e8e0286e8a1478a1d74fe4603557bdaef1eb784de34e0766ec43c7c4b0d2474}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/e153bac01f6c168f3b4351ade8ae65789cb982904bba2f244b4c92084c40942f.json}{题面及公开记录}. \href{https://opengoat.com/blob/2e8e0286e8a1478a1d74fe4603557bdaef1eb784de34e0766ec43c7c4b0d2474}{公开原件}.
+\end{thebibliography}
+\end{document}

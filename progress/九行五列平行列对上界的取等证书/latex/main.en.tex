@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A sharp nine-by-five witness for the parallel-pair bound}
+\hypersetup{pdftitle={A sharp nine-by-five witness for the parallel-pair bound},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+For the fixed incidence matrix, $I=\{2,3,7,9,13,14,19,22,23\}$ and $J=\{0,1,5,11,24\}$ give a maximal all-zero rectangle having exactly one parallel column pair.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local supporting result \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Check maximality from the fixed table}
+Check each entry of the nine-by-five rectangle is zero. For each exterior row test whether a chosen column hits it, and for each exterior column test whether a chosen row hits it. These checks establish maximality in both directions.
+
+\subsection{Read the direction indices}
+Parallel direction is the zero-based column index divided by five. Columns zero and one share a direction, and the remaining three have distinct directions. \nolinkurl{sharpExample} checks the witness and its sizes with \nolinkurl{decide}.
+
+\subsection{Combine the witness with the general upper bound}
+\nolinkurl{atMostOneParallelPair} in the same file obtains the general bound from support unions and the extra-column constraint. The witness realizes one pair under the at-least-nine-by-five hypotheses.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{R6Review.sharpExample} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem sharpExample :
+    let rows : Finset (Fin 25) := {2, 3, 7, 9, 13, 14, 19, 22, 23}
+    let cols : Finset (Fin 30) := {0, 1, 5, 11, 24}
+    let z := fun (i : Fin 25) (j : Fin 30) => (masks.getD i.val 0).testBit j.val = false
+    rows.card = 9  /\  cols.card = 5  /\  (forall  i  in  rows, forall  j  in  cols, z i j)  /\
+      (forall  i, (forall  j  in  cols, z i j)  ->  i  in  rows)  /\
+      (forall  j, (forall  i  in  rows, z i j)  ->  j  in  cols)  /\
+      (exists  a  in  cols, exists  b  in  cols, a  !=  b  /\  a.val / 5 = b.val / 5)
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{8e175cf2a1d6a362b9caa14deee892639f6e1223da41f9fc28c00add1dda6149}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/60f6eb02284b5d9d1a384bb578091b4bbdab085b0085b82063321e60f9c894ce.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

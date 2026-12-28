@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Finite readout tests for a rank-one update}
+\hypersetup{pdftitle={Finite readout tests for a rank-one update},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+In dimension $n$ over $\mathbb Q$, set $Kz=Dz-p(z)b$ and $G_i=D^{a+hi}$ with $h\mid a+1$. If one-step and two-step readouts vanish for indices below $n$, then every readout of every nonempty word vanishes.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{willakone}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Extend finite tests to all powers}
+Set $T=D^h$. Its characteristic polynomial has degree $n$, and Cayley--Hamilton expresses the highest power through earlier powers. For any readout $q$, strong induction extends zero values of $q(G_i z)$ from $i<n$ to all indices. Apply this argument separately in each index of the one- and two-step tests.
+
+\subsection{Separate the shift from the low-rank correction}
+Write $a+1=hr$. \nolinkurl{evolve} proves $q(G_jKG_i z)=q(G_{j+r+i}z)-p(G_i z)q(G_jb)$. The correction is governed by whether the readout sees the update direction $b$.
+
+\subsection{Preserve the two-part invariant}
+An invariant state has all $t(G_jz)=0$, and if some $t(G_jb)\ne0$, also all $p(G_i z)=0$. The first two tests initialize it. \nolinkurl{advance} applies the evolution equation to both $t$ and $p$, and list induction propagates it through \nolinkurl{List.foldl}.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S31cc32b18c90d0590037fcd49ce8910e} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S31cc32b18c90d0590037fcd49ce8910e :
+    forall  n : Nat, let V := Fin n  ->  Rat; forall  (D K : Module.End Rat V) (x b : V) (p t : V  -> l[Rat] Rat) (a h : Nat), h [U+2223] a + 1  ->  (forall  z : V, K z = D z - p z  *  b)  ->  let G := fun i : Nat => D ^ (a + h*i); let step := fun (z : V) (i : Nat) => K (G i z); let read := fun (z : V) (j : Nat) => t (G j z); (forall  i < n, forall  j < n, read (step x i) j = 0)  ->  (forall  i < n, forall  k < n, forall  j < n, read (step (step x i) k) j = 0)  ->  forall  w : List Nat, w  !=  []  ->  forall  j, read (w.foldl step x) j = 0
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{e8ef983acfad18316512fe57c9fc011aeed07071391e4bcac9efba8a15c34321}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/0176f1c2b8a139fef1386e79a863a827bf74e42966694fe88b1623e3c9343990.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

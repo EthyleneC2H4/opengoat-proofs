@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{模3二次切片共用首项系数的障碍}
+\hypersetup{pdftitle={模3二次切片共用首项系数的障碍},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+在模 $3$ 的二维输入上，两个二次式共用 $x^2$ 系数。若第一个值的某谓词恰检测原点，第二个值的某谓词恰检测 $y=0$，则矛盾。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{thatoneguy006}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{先排除零首项系数}
+若共用系数 $a=0$，\nolinkurl{hasRoot} 对所有剩余四个系数做有限核验，得到某个非原点也使第一个二次式为零。原点使 $P(0)$ 成立，于是非原点也会被检测，矛盾。
+
+\subsection{比较轴上与轴外的值}
+在 $a\ne0$ 时，\nolinkurl{collision} 逐项核验存在 $x,z$ 使第二个式子在 $(x,0)$ 与 $(z,1)$ 的值相等。由轴上检测推出相同值满足 $Q$，再用轴外的检测等价得到 $1=0$。
+
+\subsection{把固定枚举与逻辑层衔接}
+\nolinkurl{decide} 处理 $\mathrm{Fin}(3)$ 上固定的有限系数组合。任意谓词 $P,Q$ 留在外层，分别通过其双向等价传递真假。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S72359414925ca5a733f038a7dec55055}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S72359414925ca5a733f038a7dec55055 :
+    forall  (a b c d e f g h i : Fin 3) (P Q : Fin 3  ->  Prop), (forall  x y, P (a*x*x+b*x*y+c*y*y+d*x+e*y)  <->  x = 0  /\  y = 0)  ->  (forall  x y, Q (a*x*x+f*x*y+g*y*y+h*x+i*y)  <->  y = 0)  ->  False
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{9a1cfc4094e0acc36f5619a620e5c7690a91145036e9eaac7cebe0ddd0fc1665}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/ee46d7463fdbe4419da67f1eeeba44722fa386422304de2273efe1e61f95e005.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{两类例外的位置必相同}
+\hypersetup{pdftitle={两类例外的位置必相同},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+每个位置有满足 $A$ 的取值，并且任意逐点满足 $A$ 的选择要么处处满足 $B$，要么处处满足 $C$。若位置 $i$ 有 $A\land\neg B$ 的见证，位置 $j$ 有 $A\land\neg C$ 的见证，则 $i=j$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{选择基线函数}
+由逐点存在性以 \nolinkurl{choose} 取得 $f$ 和 $A(k,f(k))$。假设 $i\ne j$，定义 $p$ 在 $i$ 取第一个见证，在 $j$ 取第二个见证，其余坐标使用 $f$。
+
+\subsection{分别核对三个分支}
+逐点展开两个嵌套的条件表达式。前两支各使用见证带来的 $A$ 条件，第三支由基线给出。于是 $p$ 可代入全局析取。
+
+\subsection{让全称结论与见证冲突}
+若 $B$ 处处成立，在 $i$ 代入即得矛盾。若 $C$ 处处成立，在 $j$ 代入并利用 $j\ne i$ 化简 $p(j)$，同样矛盾。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S937cea5e77998feb8f7c1737a489358b}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S937cea5e77998feb8f7c1737a489358b :
+    forall  (I X : Type) (A B C : I  ->  X  ->  Prop), (forall  i, exists  x, A i x)  ->  (forall  p : I  ->  X, (forall  i, A i (p i))  ->  (forall  i, B i (p i))  \/  (forall  i, C i (p i)))  ->  forall  i j x y, A i x  ->  not  B i x  ->  A j y  ->  not  C j y  ->  i = j
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{dc29dd234bcf438347b148f3a1e7cb3c937b54d0ad33a0c7bb717f91b252b7f5}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/ed119105c00b45052dd1a7dcd89679a1dc69e4ab9f6252c0f36542b56b1b1fc2.json}{题面及公开记录}. \href{https://opengoat.com/blob/dc29dd234bcf438347b148f3a1e7cb3c937b54d0ad33a0c7bb717f91b252b7f5}{公开原件}.
+\end{thebibliography}
+\end{document}

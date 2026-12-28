@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{决策树单点修复极值表的分类}
+\hypersetup{pdftitle={决策树单点修复极值表的分类},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+对于正维数 $n$ 和 $n$ 叶子预算，被拒绝的真值表有恰好 $n+1$ 个单点修复位置，当且仅当它与某个常值表只差一个条目。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{MiguelTorresPerez}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{从修复边得到中心}
+把修复点和某一未查询坐标连成边。方格一致性迫使任意两边相交，布尔立方体的无三角性给出中心。所有修复点位于中心和它的邻居内，达到 $n+1$ 时该邻域被用尽。
+
+\subsection{翻转中心后证明全局恒定}
+先修复中心。对每个坐标，邻居也有修复见证。适当的未查询边比较证明中心修复后的表沿该坐标不变。逐坐标连通性推出所有位置取同一值。
+
+\subsection{证明一个异常格给出全部邻域修复}
+修复异常格本身得到常值表。若改动一个邻居，则两个异常格形成一条边，只需检查其余 $n-1$ 位。构造树具有至多 $n$ 个叶，得到邻域的 $n+1$ 个见证，再用一般上界得恰好取等。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.Sade8441f5bde704dda7a200aaaa9a6c5}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sade8441f5bde704dda7a200aaaa9a6c5 :
+    forall  n : Nat, 0 < n  ->
+      let X := Fin n  ->  Bool
+      let T := X  ->  Bool
+      let flip := fun (f : T) (x : X) (y : X) => if y = x then !(f y) else f y
+      let P := fun f : T =>
+        forall  R : T  ->  Nat  ->  Prop, (forall  b, R (fun _ => b) 1)  ->
+          (forall  (i : Fin n) g h u v, R g u  ->  R h v  ->
+            R (fun x => if x i then g x else h x) (u+v))  ->
+          exists  l, l  <=  n  /\  R f l
+      forall  f : T, (not  P f  /\  exists  S : Finset X, S.card = n+1  /\  forall  x  in  S, P (flip f x))  <->
+        exists  (b : Bool) (x : X), f = flip (fun _ => b) x
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{9329f71f6cab57ae24b895ca5bf935bf2dccd7a393230a8bb32c781e3999d2cc}
+
+配套档案包括 \nolinkurl{support/verify_small.py}, \nolinkurl{support/checks.json}。
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/7173c0a091ffa1d4f73e2f5e1c3bd5dbe9b510d0dbb41dc52cd4d1a4647b59a5.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

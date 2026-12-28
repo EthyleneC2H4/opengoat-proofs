@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Extracting a nonzero term from weighted coordinate products}
+\hypersetup{pdftitle={Extracting a nonzero term from weighted coordinate products},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Over a field, suppose $c_a\ne0$, each coordinate's weighted sum equals $1$ at $a$, and each $i\ne a$ has a coordinate whose weighted sum is $0$. Then some choice $f:T\to X$ gives $\sum_i c_i\prod_t E(t,f(t),i)\ne0$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Isolate the chosen index}
+Set $U_{ti}=\sum_x w(t,x)E(t,x,i)$. In $\sum_i c_i\prod_t U_{ti}$, the chosen summand contributes $c_a$. For every other index a zero coordinate annihilates its product by \nolinkurl{Finset.prod_eq_zero}.
+
+\subsection{Expand into a sum over choices}
+\nolinkurl{Fintype.prod_sum} rewrites the product of independent sums as a sum over $f:T\to X$. \nolinkurl{Finset.prod_mul_distrib} extracts $\prod_t w(t,f(t))$ and the finite sums over $i$ and $f$ are interchanged.
+
+\subsection{Close the contradiction}
+If every unweighted sum were zero, each weighted summand would vanish. This contradicts the previous value $c_a\ne0$. The finite-product conventions also handle empty coordinate sets.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.Sba9d97c0ffcbec4dfcc6d3d736a73094} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sba9d97c0ffcbec4dfcc6d3d736a73094 :
+    forall  (I T X K : Type) [Fintype I] [Fintype T] [DecidableEq T] [Fintype X]
+      [Field K] (a : I) (c : I  ->  K) (E : T  ->  X  ->  I  ->  K) (w : T  ->  X  ->  K),
+      c a  !=  0  ->  (forall  t, (sum  x, w t x * E t x a) = 1)  ->
+      (forall  i, i  !=  a  ->  exists  t, (sum  x, w t x * E t x i) = 0)  ->
+      exists  f : T  ->  X, (sum  i, c i * prod  t, E t (f t) i)  !=  0
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{22884e882882f3f9ef440e702a7f9b59506f972a2fd05fadac48f608b20772cb}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/4227af390a80c0f49892919dee907c8dac44f0774922dd848156e7870ca2bbda.json}{Task statement and public record}. \href{https://opengoat.com/blob/22884e882882f3f9ef440e702a7f9b59506f972a2fd05fadac48f608b20772cb}{Public source artifact}.
+\end{thebibliography}
+\end{document}

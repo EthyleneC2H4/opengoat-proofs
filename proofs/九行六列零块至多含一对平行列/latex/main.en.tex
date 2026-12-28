@@ -93,6 +93,14 @@ The declaration \nolinkurl{OG.Sb015edadbfa3ca5a2a0be9eaf3adec2a} appears in \tex
 OpenGoat recorded \texttt{proved} \cite{task}.
 Codex assisted with formalization and drafting.
 
+\section{Lean proof walkthrough}
+
+\subsection{Read three incidence facts from the masks}
+\nolinkurl{hit_card}, \nolinkurl{hit_inter} and \nolinkurl{parallel_disjoint} verify size five, pairwise overlap at most one, and disjointness of parallel lines.\par \nolinkurl{parallel_union_card} computes $5|J|$ for a parallel family. \nolinkurl{overlap_bound} covers a cross-family intersection by the intersections of cross pairs.
+
+\subsection{Build the extra-column inequality}
+The zero rows avoid the chosen supports, so \nolinkurl{cap} gives upper bound $16$. \nolinkurl{addLine} chooses a fresh column from the six, adding a support of five with overlap at most the current family size. Disjoint candidate pairs cover at least $16$ rows. Pairs sharing a column give three parallel supports covering $15$. Both sizes contradict the resulting slack inequalities.
+
 \begin{thebibliography}{9}
 
 \bibitem{task}

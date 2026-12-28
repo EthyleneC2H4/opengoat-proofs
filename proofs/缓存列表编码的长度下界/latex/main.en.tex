@@ -1,0 +1,51 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A length lower bound for encoded cache lists}
+\hypersetup{pdftitle={A length lower bound for encoded cache lists},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Put $C(x)=\operatorname{frame}(x)\mathbin{+\!\!+}\operatorname{frame}(f(x))$. For any cache list $L$, the length of $\operatorname{encList}(C,L)$ is at least $8|L|+2$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Compute the frame length}
+Unfold \nolinkurl{frame}: each input bit contributes two bits, and the suffix marker contributes two. List induction gives $\lvert\operatorname{frame}(v)\rvert=2|v|+2$. The empty string still has the suffix marker.
+
+\subsection{Sum the record lower bounds}
+Rewrite mapped concatenation as \nolinkurl{List.flatMap}. The two frames have combined length $2|x|+2|f(x)|+4\ge4$. A second list induction bounds the flattened length below by $4|L|$.
+
+\subsection{Apply the enclosing frame}
+Unfold \nolinkurl{encList} and apply the frame formula once more to the flattened list. The length is at least $2\cdot4|L|+2$. \nolinkurl{omega} handles these natural-number additions and constant multiples.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S49d56145b51ace250d94c65387682842} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S49d56145b51ace250d94c65387682842 :
+    open PEqualNP.Library.Encodings in
+    forall  (f : List Bool  ->  List Bool), let C := fun x => frame x ++ frame (f x); forall  L : List (List Bool), 8*L.length + 2  <=  (encList C L).length
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}, \nolinkurl{PEqualNP.Defs.Encodings}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{b8d0b592fa8b588f763953574f5f71b0bc66800007e020ba440e210800c9a724}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/fe37fe56732e4ea6fd0214bdd478398a891926098262dc2e5ecfc803831a630a.json}{Task statement and public record}. \href{https://opengoat.com/blob/b8d0b592fa8b588f763953574f5f71b0bc66800007e020ba440e210800c9a724}{Public source artifact}.
+\end{thebibliography}
+\end{document}

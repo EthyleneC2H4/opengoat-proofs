@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A product identity for two integer determinants}
+\hypersetup{pdftitle={A product identity for two integer determinants},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Four scalar equations set $\begin{pmatrix}u&w\\v&z\end{pmatrix}\begin{pmatrix}a&b\\c+ha&d+hb\end{pmatrix}$ equal to $\begin{pmatrix}1&-1\\-1&-1\end{pmatrix}$. The conclusion is $(ad-bc)(uz-vw)=-2$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Form both diagonal products}
+Apply \nolinkurl{congrArg2} to the first and last equations to obtain $\bigl(ua+w(c+ha)\bigr)\bigl(vb+z(d+hb)\bigr)=-1$. Multiplying the middle two equations gives right-hand side $1$.
+
+\subsection{Subtract and cancel the shear}
+Subtract the equations to compute the determinant of the product. In $a(d+hb)-b(c+ha)=ad-bc$ the two terms in $h$ cancel. Collecting cross terms supplies the other factor $uz-vw$.
+
+\subsection{Verify the polynomial equality}
+\nolinkurl{linear_combination e - f} compares the goal with the difference of those product equations and normalizes in the integer ring. The argument uses only equalities.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.Sd565d23b73b09ca7889c198af3ac3bc4} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sd565d23b73b09ca7889c198af3ac3bc4 :
+    forall  a b c d u v w z h : Int, u*a+w*(c+h*a) = 1  ->  u*b+w*(d+h*b) = -1  ->  v*a+z*(c+h*a) = -1  ->  v*b+z*(d+h*b) = -1  ->  (a*d-b*c)*(u*z-v*w) = -2
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{2e8e0286e8a1478a1d74fe4603557bdaef1eb784de34e0766ec43c7c4b0d2474}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/e153bac01f6c168f3b4351ade8ae65789cb982904bba2f244b4c92084c40942f.json}{Task statement and public record}. \href{https://opengoat.com/blob/2e8e0286e8a1478a1d74fe4603557bdaef1eb784de34e0766ec43c7c4b0d2474}{Public source artifact}.
+\end{thebibliography}
+\end{document}

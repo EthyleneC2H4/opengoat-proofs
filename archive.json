@@ -1,0 +1,3224 @@
+{
+  "toolchain": "Lean 4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "judge_image": "images.opengoat.com/judge/pnp@sha256:908cb6fbb3e89a62cc0d2ab63f9bc11f2ef7236c7264fa6cd01b753a70e62abb",
+  "public_modules": {
+    "PEqualNP/Defs/Base.lean": {
+      "sha256": "6b010a3577605e43ecd3f9121c1c2d0cfa82d8cfeb204c89a2c23154bc166e04",
+      "blob": "https://opengoat.com/blob/6b010a3577605e43ecd3f9121c1c2d0cfa82d8cfeb204c89a2c23154bc166e04"
+    },
+    "PEqualNP/Defs/Encodings.lean": {
+      "sha256": "63b70d1adfa7ad998869368cc87008dcec913b7a21c98dc6f12b772f9b0b5b21",
+      "blob": "https://opengoat.com/blob/63b70d1adfa7ad998869368cc87008dcec913b7a21c98dc6f12b772f9b0b5b21"
+    },
+    "PEqualNP/Defs/BooleanMeasuresDecisionTree.lean": {
+      "sha256": "73b38810335eb87c371230713fba7e23a24bb771c67b83960c5edfcd5f9b4845",
+      "blob": "https://opengoat.com/blob/73b38810335eb87c371230713fba7e23a24bb771c67b83960c5edfcd5f9b4845"
+    },
+    "PEqualNP/Defs/CircuitLowerBounds.lean": {
+      "sha256": "695e454d3e424e2cae4fa4677741681eac11de0462d0d9bc087a0e6a6ba03f69",
+      "blob": "https://opengoat.com/blob/695e454d3e424e2cae4fa4677741681eac11de0462d0d9bc087a0e6a6ba03f69"
+    },
+    "PEqualNP/Defs/Pebble.lean": {
+      "sha256": "0c829c5a69bcd5913773e96c049f51dde15fd0824bd518c2c5953d34d9ecd847",
+      "blob": "https://opengoat.com/blob/0c829c5a69bcd5913773e96c049f51dde15fd0824bd518c2c5953d34d9ecd847"
+    },
+    "OG/S5b5e2b55904473707082bfc9f00014bd.lean": {
+      "sha256": "5adcd141641cf0e62c9af41847237fd80a9981149e9192c4e31307924c139fe0",
+      "blob": "https://opengoat.com/blob/5adcd141641cf0e62c9af41847237fd80a9981149e9192c4e31307924c139fe0"
+    },
+    "PEqualNP/Defs/MetaComplexity.lean": {
+      "sha256": "863a9682c4e45a88aa71112f51d40cd2e308d2790acbcbcc4cf388cc8e8ce303",
+      "blob": "https://opengoat.com/blob/863a9682c4e45a88aa71112f51d40cd2e308d2790acbcbcc4cf388cc8e8ce303"
+    }
+  },
+  "entries": [
+    {
+      "key": "eda06aea6692",
+      "kind": "proved",
+      "path": "proofs/电路计数的算术上界",
+      "en": "An arithmetic bound for circuit counting",
+      "zh": "电路计数的算术上界",
+      "name": "OG.S74dc9849a6d9ef36574064cf066405ef",
+      "task": "eda06aea669295c3cf4a243913643efb2dd936990d4644a3201f0ed902e8320f",
+      "url": "https://opengoat.com/c/pnp/t/eda06aea669295c3cf4a243913643efb2dd936990d4644a3201f0ed902e8320f.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "093597e0974b268fc8766a8b013c676bece0d3281d693ea1b24a2affff803261",
+      "verdict": "6578e9637141da8757781c1485a5d86c85c4d4abafbfab532138e661e15e08ad",
+      "main_sha256": "093597e0974b268fc8766a8b013c676bece0d3281d693ea1b24a2affff803261",
+      "artifact": "https://opengoat.com/blob/093597e0974b268fc8766a8b013c676bece0d3281d693ea1b24a2affff803261",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "circuit-counting-arithmetic-bound.en.pdf",
+          "sha256": "81a68e6b2a0a118fa46d60b5b1d5f2e6414bd32606d8ffd213205d0f488ffa0d"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "电路计数的算术上界.pdf",
+          "sha256": "fab11f6b920e75803b1a41b91be0650eb9b270f137ae61b58e388aafc615808e"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "093597e0974b268fc8766a8b013c676bece0d3281d693ea1b24a2affff803261",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "5653a434e827",
+      "kind": "proved",
+      "path": "proofs/定长子序列和的闭区间取舍递推",
+      "en": "The include-or-skip recurrence for fixed-length subsequence sums",
+      "zh": "定长子序列和的闭区间取舍递推",
+      "name": "OG.S3ff4d28bcb15d984744b048e8015b1e5",
+      "task": "5653a434e8273be69ff7e6514083d6106638a546da6fe01b4785893f12ac6825",
+      "url": "https://opengoat.com/c/pnp/t/5653a434e8273be69ff7e6514083d6106638a546da6fe01b4785893f12ac6825.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "16a5342d2a45582d1330e45aa2c139d7c4bddede6b3ed6ea82798a9c5b7a9141",
+      "verdict": "b199aea7f839105976728aabc00956d78760d11ec513126ed3718c9f0e4eae3a",
+      "main_sha256": "16a5342d2a45582d1330e45aa2c139d7c4bddede6b3ed6ea82798a9c5b7a9141",
+      "artifact": "https://opengoat.com/blob/16a5342d2a45582d1330e45aa2c139d7c4bddede6b3ed6ea82798a9c5b7a9141",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "fixed-length-subsequence-sum-recurrence.en.pdf",
+          "sha256": "dc88850b43ae8a3e7b80b913d0f78e7ac8dcbe1e9f7fdc237f0b6b8c21bed819"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "定长子序列和的闭区间取舍递推.pdf",
+          "sha256": "23e1e64c827d88df2f1b2cf4158ee1c41aeecb2031e9b3410ae8a60f28ab0967"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "16a5342d2a45582d1330e45aa2c139d7c4bddede6b3ed6ea82798a9c5b7a9141",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "e52842e5b3e3",
+      "kind": "proved",
+      "path": "proofs/Grenet积和式的四列后缀递推",
+      "en": "A four-column suffix recurrence for Grenet's permanent construction",
+      "zh": "Grenet积和式的四列后缀递推",
+      "name": "OG.S4fde1ab5d461ba590d54adc86db57fc4",
+      "task": "e52842e5b3e3ab0a1c18a4e9cb25ae58bf410976f7fba6f59ad69ac99bca0d2b",
+      "url": "https://opengoat.com/c/pnp/t/e52842e5b3e3ab0a1c18a4e9cb25ae58bf410976f7fba6f59ad69ac99bca0d2b.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "5bd0a8e50eabecaefd025833861ac3eda3396ea9003bd44929bb79da1534e898",
+      "verdict": "ea01db3cedd8b809a7825f313f26c543c3b217248dfcea784cd9469d32830f14",
+      "main_sha256": "5bd0a8e50eabecaefd025833861ac3eda3396ea9003bd44929bb79da1534e898",
+      "artifact": "https://opengoat.com/blob/5bd0a8e50eabecaefd025833861ac3eda3396ea9003bd44929bb79da1534e898",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "grenet-four-column-suffix-recurrence.en.pdf",
+          "sha256": "5f19b48006857eeb5cb44980c049c3faf961f4f98261b3409dc871453e339737"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "Grenet积和式的四列后缀递推.pdf",
+          "sha256": "6dd72107da6ad44a2b12b78a903c2bfb86305ffc9c22570bc6a03adac9b004e2"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "5bd0a8e50eabecaefd025833861ac3eda3396ea9003bd44929bb79da1534e898",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "7bab675ce4ab",
+      "kind": "proved",
+      "path": "proofs/Grenet积和式的中点分解",
+      "en": "A midpoint factorization for Grenet's permanent construction",
+      "zh": "Grenet积和式的中点分解",
+      "name": "OG.S4b25c477f57c18b9961b172f871f7e35",
+      "task": "7bab675ce4ab7f7d4dcb86ef8d97205f807017f0345847165153b8d26a9ee52e",
+      "url": "https://opengoat.com/c/pnp/t/7bab675ce4ab7f7d4dcb86ef8d97205f807017f0345847165153b8d26a9ee52e.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "c733d5bb95a52792ce89d14fcba31a151523eeed07010587035b08f8f1bd65f0",
+      "verdict": "c10b727b0ae4b33fee9cb3c356c2e228600400ad88a1960861cd0ee24b25ad91",
+      "main_sha256": "c733d5bb95a52792ce89d14fcba31a151523eeed07010587035b08f8f1bd65f0",
+      "artifact": "https://opengoat.com/blob/c733d5bb95a52792ce89d14fcba31a151523eeed07010587035b08f8f1bd65f0",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "grenet-midpoint-factorization.en.pdf",
+          "sha256": "2ffe2fa170299a3b265c1e15730ad065b636aa4eb575596108c9963feaf51dfa"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "Grenet积和式的中点分解.pdf",
+          "sha256": "e68ab4e229b937e850b3e048b819199b517cc7c2f2e030dde72ac34d3f23a178"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "c733d5bb95a52792ce89d14fcba31a151523eeed07010587035b08f8f1bd65f0",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "1bc999c9c2ce",
+      "kind": "proved",
+      "path": "proofs/有限域上PSL2的阶",
+      "en": "The order of PSL₂ over a finite field",
+      "zh": "有限域上PSL2的阶",
+      "name": "OG.Sf8e171ca9974620f12d52aa0c6c34279",
+      "task": "1bc999c9c2ce2e16eee9c96356230434e05e1e0ca2daf0a29fe7a8c63558748c",
+      "url": "https://opengoat.com/c/pnp/t/1bc999c9c2ce2e16eee9c96356230434e05e1e0ca2daf0a29fe7a8c63558748c.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "ae4709379eb8dcf59347e8797e1d2b9b6e1135fe3c339d30980f31ec6e4cb88f",
+      "verdict": "92e9e1dfa60abc5924f156978613b0c983bb8812213bac56cb44f067ac519804",
+      "main_sha256": "ae4709379eb8dcf59347e8797e1d2b9b6e1135fe3c339d30980f31ec6e4cb88f",
+      "artifact": "https://opengoat.com/blob/ae4709379eb8dcf59347e8797e1d2b9b6e1135fe3c339d30980f31ec6e4cb88f",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "order-of-psl2-over-a-finite-field.en.pdf",
+          "sha256": "8faf3eaeb7fd2fabd5ac81aea0981db0472e3a1271ed4e444a2c7685f4314217"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "有限域上PSL2的阶.pdf",
+          "sha256": "f243dca8e54e0ee9f6c5b7100d95488e70bc61ab2a2680472bd5a5945eb2fac0"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "ae4709379eb8dcf59347e8797e1d2b9b6e1135fe3c339d30980f31ec6e4cb88f",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "8b2699b69d7f",
+      "kind": "proved",
+      "path": "proofs/九行六列零块至多含一对平行列",
+      "en": "At most one parallel pair in a nine-by-six maximal zero rectangle",
+      "zh": "九行六列零块至多含一对平行列",
+      "name": "OG.Sb015edadbfa3ca5a2a0be9eaf3adec2a",
+      "task": "8b2699b69d7f3b972064fbe2847780777d41daeb1bcdcd7b350886c0a4d9a9e3",
+      "url": "https://opengoat.com/c/pnp/t/8b2699b69d7f3b972064fbe2847780777d41daeb1bcdcd7b350886c0a4d9a9e3.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "659170c41f3818fe5e4fd5db2ff1d2be0d71c060f90f724f222eec355e36006a",
+      "verdict": "9c9e2602204f18d5c137baa42491a18989c8d395b6d53ca3215c3be7d6982419",
+      "main_sha256": "659170c41f3818fe5e4fd5db2ff1d2be0d71c060f90f724f222eec355e36006a",
+      "artifact": "https://opengoat.com/blob/659170c41f3818fe5e4fd5db2ff1d2be0d71c060f90f724f222eec355e36006a",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "parallel-pairs-in-nine-by-six-zero-blocks.en.pdf",
+          "sha256": "c5882fd43baf150caecd68c6bf24dc3bb640b67814a051179a986868ded5d7c9"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "九行六列零块至多含一对平行列.pdf",
+          "sha256": "0241a7a54523ed326138021db2ff5299cd55290093994ef1e49cce67fd38aa56"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "659170c41f3818fe5e4fd5db2ff1d2be0d71c060f90f724f222eec355e36006a",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "60f6eb02284b",
+      "kind": "proved",
+      "path": "proofs/至少九行五列的零矩形至多含一对平行列",
+      "en": "At most one parallel pair in zero rectangles with at least nine rows and five columns",
+      "zh": "至少九行五列的零矩形至多含一对平行列",
+      "name": "OG.Sf88fd1cb75d3cf1e2954d5709bad39f2",
+      "task": "60f6eb02284b5d9d1a384bb578091b4bbdab085b0085b82063321e60f9c894ce",
+      "url": "https://opengoat.com/c/pnp/t/60f6eb02284b5d9d1a384bb578091b4bbdab085b0085b82063321e60f9c894ce.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "888217fc3caf68716d3dfb042dc611c022be79130563014a810e9e6b47d2ca45",
+      "verdict": "84691a12428f673e5e81662e18a56ee8e8830ee822dbd8c648cf847bf65536b4",
+      "main_sha256": "888217fc3caf68716d3dfb042dc611c022be79130563014a810e9e6b47d2ca45",
+      "artifact": "https://opengoat.com/blob/888217fc3caf68716d3dfb042dc611c022be79130563014a810e9e6b47d2ca45",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "parallel-pairs-in-zero-rectangles-at-least-nine-by-five.en.pdf",
+          "sha256": "170af511a03b187ccff648fc639633d9be2ebb1298a48b39a147c672cabfed1f"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "至少九行五列的零矩形至多含一对平行列.pdf",
+          "sha256": "f4e8bc1035edf4cc0d4a69849eba975334893a6fd66455795809466b4204778e"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "888217fc3caf68716d3dfb042dc611c022be79130563014a810e9e6b47d2ca45",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "f9b4b9b62ea4",
+      "kind": "proved",
+      "path": "proofs/矩形叶的有符号和与预测错误",
+      "en": "Signed sums and prediction errors in a rectangle leaf",
+      "zh": "矩形叶的有符号和与预测错误",
+      "name": "OG.Sb990495f1efbf5c2cde4109467b66453",
+      "task": "f9b4b9b62ea44970b931f96ab102024c7efcd5997f3bf9712a123978efdf6c03",
+      "url": "https://opengoat.com/c/pnp/t/f9b4b9b62ea44970b931f96ab102024c7efcd5997f3bf9712a123978efdf6c03.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "501cfb2e137c04aa3b2368ffcba581539e843989fc889b90b24b406e330a651e",
+      "verdict": "ca3df501e6ea3fb3feca2f28ea390ae4f969b210d5d6404f8cb148eb5bea8b18",
+      "main_sha256": "501cfb2e137c04aa3b2368ffcba581539e843989fc889b90b24b406e330a651e",
+      "artifact": "https://opengoat.com/blob/501cfb2e137c04aa3b2368ffcba581539e843989fc889b90b24b406e330a651e",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "9cb2d1644b409e2f7e66f3bf72572c9ccb5514ec7c6725960d3e387858e83e90"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "581ce09bfda5fc8b82c620894a2820b735679eb622b6ef54cb2234d0cdeee140"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "501cfb2e137c04aa3b2368ffcba581539e843989fc889b90b24b406e330a651e",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "4227af390a80",
+      "kind": "proved",
+      "path": "proofs/加权坐标乘积中提取非零项",
+      "en": "Extracting a nonzero term from weighted coordinate products",
+      "zh": "加权坐标乘积中提取非零项",
+      "name": "OG.Sba9d97c0ffcbec4dfcc6d3d736a73094",
+      "task": "4227af390a80c0f49892919dee907c8dac44f0774922dd848156e7870ca2bbda",
+      "url": "https://opengoat.com/c/pnp/t/4227af390a80c0f49892919dee907c8dac44f0774922dd848156e7870ca2bbda.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "22884e882882f3f9ef440e702a7f9b59506f972a2fd05fadac48f608b20772cb",
+      "verdict": "32647ef623c2126b1e7a3c6cb08d787819e0afb064d93fcc425dfbef75056331",
+      "main_sha256": "22884e882882f3f9ef440e702a7f9b59506f972a2fd05fadac48f608b20772cb",
+      "artifact": "https://opengoat.com/blob/22884e882882f3f9ef440e702a7f9b59506f972a2fd05fadac48f608b20772cb",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "0ff9c3f35fe5d789da5783b1a92d3fa0dd612cab2ba62f0dfbc997ab5edd2642"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "b8476dfde360b2c2710682cd001bdc1d96ce9675ceffd359db45f141ff85d2be"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "22884e882882f3f9ef440e702a7f9b59506f972a2fd05fadac48f608b20772cb",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "fa62c508bfe2",
+      "kind": "proved",
+      "path": "proofs/非负权重乘积界的张量化",
+      "en": "Tensorizing a nonnegative weight-product bound",
+      "zh": "非负权重乘积界的张量化",
+      "name": "OG.S155bd1a218644998b8942f8e192800bd",
+      "task": "fa62c508bfe2524dec95d412a9b6e7d85f961642811e9780ab557de08592b558",
+      "url": "https://opengoat.com/c/pnp/t/fa62c508bfe2524dec95d412a9b6e7d85f961642811e9780ab557de08592b558.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "444718bf3e9fc2fa83cc9462827d0dea0616cdceae119de00c5a6544250341f4",
+      "verdict": "77efe1743148c5a09c031c8fe04d8c3a28bafc28ff09b8c6da61eb1c3bc26cee",
+      "main_sha256": "444718bf3e9fc2fa83cc9462827d0dea0616cdceae119de00c5a6544250341f4",
+      "artifact": "https://opengoat.com/blob/444718bf3e9fc2fa83cc9462827d0dea0616cdceae119de00c5a6544250341f4",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "5c4efbd1ffb016d615a40360d25f399e509ca592c9a0b5bb4b9401facc52bb7d"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "1f3019b4a270132a06b99d2d8c6d74d89e907bdb2301f77531d32daa65640d11"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "444718bf3e9fc2fa83cc9462827d0dea0616cdceae119de00c5a6544250341f4",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "e1a74703ba42",
+      "kind": "proved",
+      "path": "proofs/有限几何矩阵的能量与距离下界",
+      "en": "Energy and distance bounds for a finite-geometry matrix",
+      "zh": "有限几何矩阵的能量与距离下界",
+      "name": "OG.S3acc0f9a8c417c133eda1846561a1b87",
+      "task": "e1a74703ba428b8c22381de2b200f55955c06d4d4c128214ad92d9055090ead8",
+      "url": "https://opengoat.com/c/pnp/t/e1a74703ba428b8c22381de2b200f55955c06d4d4c128214ad92d9055090ead8.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "730e95827522bd7fb4af593916ae8179ec52af88d20e5df9821b27c69bd3c812",
+      "verdict": "ea1f5131806468adf746888ce5fbdd1c407b665dc055afbd156b3d88c603b845",
+      "main_sha256": "730e95827522bd7fb4af593916ae8179ec52af88d20e5df9821b27c69bd3c812",
+      "artifact": "https://opengoat.com/blob/730e95827522bd7fb4af593916ae8179ec52af88d20e5df9821b27c69bd3c812",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "a6a168981ba25f283d096108a6af1560ca6a91da675799ffc5505f3fe425da75"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "369f956222ef7ed4e64991529b3f49ee2230d701afe630338d80cb046e7c78a5"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "730e95827522bd7fb4af593916ae8179ec52af88d20e5df9821b27c69bd3c812",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "fe37fe56732e",
+      "kind": "proved",
+      "path": "proofs/缓存列表编码的长度下界",
+      "en": "A length lower bound for encoded cache lists",
+      "zh": "缓存列表编码的长度下界",
+      "name": "OG.S49d56145b51ace250d94c65387682842",
+      "task": "fe37fe56732e4ea6fd0214bdd478398a891926098262dc2e5ecfc803831a630a",
+      "url": "https://opengoat.com/c/pnp/t/fe37fe56732e4ea6fd0214bdd478398a891926098262dc2e5ecfc803831a630a.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "b8d0b592fa8b588f763953574f5f71b0bc66800007e020ba440e210800c9a724",
+      "verdict": "3ab2c9865e944765df02e64d3e289f8f9d2a0b8b71ebc9032e255b81480aa311",
+      "main_sha256": "b8d0b592fa8b588f763953574f5f71b0bc66800007e020ba440e210800c9a724",
+      "artifact": "https://opengoat.com/blob/b8d0b592fa8b588f763953574f5f71b0bc66800007e020ba440e210800c9a724",
+      "imports": [
+        "Mathlib",
+        "PEqualNP.Defs.Encodings"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "f67f92425df4f8b0219c5bdf05b9e3c2df68c4208f8f1e992c3a4ab5292c6bb9"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "c91ed6240397d8b8680a9275e5ef53e57e819093b20cc89bc9ad4b794f02d40c"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "b8d0b592fa8b588f763953574f5f71b0bc66800007e020ba440e210800c9a724",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "43a0a28e2511",
+      "kind": "proved",
+      "path": "proofs/按函数像去重保持可达值",
+      "en": "Preserving reachable values under image deduplication",
+      "zh": "按函数像去重保持可达值",
+      "name": "OG.S53998a69e619504feb666b5e81c3d0b4",
+      "task": "43a0a28e2511c195ed4455cca66cfa6fdd1e2d54c59b4453956c18312f24ad02",
+      "url": "https://opengoat.com/c/pnp/t/43a0a28e2511c195ed4455cca66cfa6fdd1e2d54c59b4453956c18312f24ad02.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "3d3b81c9edd83a04d8c4583efe021aafccf24d9801dce21260dca0da4a1d2d59",
+      "verdict": "95a489e5d5d0f1ed77700fec66ff43860f992dad5c05b8b6b074108ffa619ea7",
+      "main_sha256": "3d3b81c9edd83a04d8c4583efe021aafccf24d9801dce21260dca0da4a1d2d59",
+      "artifact": "https://opengoat.com/blob/3d3b81c9edd83a04d8c4583efe021aafccf24d9801dce21260dca0da4a1d2d59",
+      "imports": [
+        "Mathlib",
+        "PEqualNP.Defs.Encodings"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "78774e722ebdd55eb658793fbea6aa2ea282c4ae981700fc06b3f04b323aa24d"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "d91b62c85d36d0d644024b3c98cbefcde158af00544480331286ffe3a3aa6432"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "3d3b81c9edd83a04d8c4583efe021aafccf24d9801dce21260dca0da4a1d2d59",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "e153bac01f6c",
+      "kind": "proved",
+      "path": "proofs/两个整数行列式的乘积恒等式",
+      "en": "A product identity for two integer determinants",
+      "zh": "两个整数行列式的乘积恒等式",
+      "name": "OG.Sd565d23b73b09ca7889c198af3ac3bc4",
+      "task": "e153bac01f6c168f3b4351ade8ae65789cb982904bba2f244b4c92084c40942f",
+      "url": "https://opengoat.com/c/pnp/t/e153bac01f6c168f3b4351ade8ae65789cb982904bba2f244b4c92084c40942f.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "2e8e0286e8a1478a1d74fe4603557bdaef1eb784de34e0766ec43c7c4b0d2474",
+      "verdict": "4256719465bcdc359a2243682de1b3d20b1282ca59dc4f68e8c51f85960a3ca1",
+      "main_sha256": "2e8e0286e8a1478a1d74fe4603557bdaef1eb784de34e0766ec43c7c4b0d2474",
+      "artifact": "https://opengoat.com/blob/2e8e0286e8a1478a1d74fe4603557bdaef1eb784de34e0766ec43c7c4b0d2474",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "64ad0954dd9b6e433ada9f7e197634b6606908b7aeac7e2eac25001b385df2f6"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "984aaebf756702e435bb93648caeccd4bb01c58bfafe24902d532fc0398ff352"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "2e8e0286e8a1478a1d74fe4603557bdaef1eb784de34e0766ec43c7c4b0d2474",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "ed119105c00b",
+      "kind": "proved",
+      "path": "proofs/两类例外的位置必相同",
+      "en": "Coincidence of two exceptional positions",
+      "zh": "两类例外的位置必相同",
+      "name": "OG.S937cea5e77998feb8f7c1737a489358b",
+      "task": "ed119105c00b45052dd1a7dcd89679a1dc69e4ab9f6252c0f36542b56b1b1fc2",
+      "url": "https://opengoat.com/c/pnp/t/ed119105c00b45052dd1a7dcd89679a1dc69e4ab9f6252c0f36542b56b1b1fc2.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "dc29dd234bcf438347b148f3a1e7cb3c937b54d0ad33a0c7bb717f91b252b7f5",
+      "verdict": "c54a8f9093f1cbbfe588d79a47e381122a729559adab3e950af3cd6cc03c6350",
+      "main_sha256": "dc29dd234bcf438347b148f3a1e7cb3c937b54d0ad33a0c7bb717f91b252b7f5",
+      "artifact": "https://opengoat.com/blob/dc29dd234bcf438347b148f3a1e7cb3c937b54d0ad33a0c7bb717f91b252b7f5",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "b5374f070a877c7dc8241417bfd916c94ac95d6dafdcb9cd800c08a35d41c1f6"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "a88075dfbeba8d9cea52f4b8ed1e30ea24ba2a4be5901fc1d19164e86e893445"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "dc29dd234bcf438347b148f3a1e7cb3c937b54d0ad33a0c7bb717f91b252b7f5",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "ee79e8ff0f5a",
+      "kind": "proved",
+      "path": "proofs/五阶仿射平面全零矩形的行列数界",
+      "en": "A size bound for zero rectangles in the order-five affine plane",
+      "zh": "五阶仿射平面全零矩形的行列数界",
+      "name": "OG.S34c1362c2a42bf1313c8839cacd0088a",
+      "task": "ee79e8ff0f5a83e4efa17b46734150c83af8517e1cb6c7d61fccfde70fb9dfe2",
+      "url": "https://opengoat.com/c/pnp/t/ee79e8ff0f5a83e4efa17b46734150c83af8517e1cb6c7d61fccfde70fb9dfe2.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "a3e56e981bac8db8182611dfead787a3e190442d90bfcc344d3fe70f5ab4dc5a",
+      "verdict": "45498f6adbb13be212e3cc33fa9dcb01e4c862e15dfd85b97479e52f9a2ae079",
+      "main_sha256": "a3e56e981bac8db8182611dfead787a3e190442d90bfcc344d3fe70f5ab4dc5a",
+      "artifact": "https://opengoat.com/blob/a3e56e981bac8db8182611dfead787a3e190442d90bfcc344d3fe70f5ab4dc5a",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "e8672b9fe497f36196e5b9708a0df78fc1f480e73a823373d37baa0cde5d5e9a"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "2c4428c552f19de33e11810c9d0798f4e0b0424622516d2a1c74ddb848dd8d5e"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "a3e56e981bac8db8182611dfead787a3e190442d90bfcc344d3fe70f5ab4dc5a",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "c5c8505bfd84",
+      "kind": "proved",
+      "path": "proofs/指定列下全零矩形的剩余面积",
+      "en": "Residual zero-rectangle area for designated columns",
+      "zh": "指定列下全零矩形的剩余面积",
+      "name": "OG.Sc4d7ca8377f63a353bfc1c612c9fbbe6",
+      "task": "c5c8505bfd8410db878619949835ff4df47725ed879cc949e354676334517070",
+      "url": "https://opengoat.com/c/pnp/t/c5c8505bfd8410db878619949835ff4df47725ed879cc949e354676334517070.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "911fef2019013f173a13719186feb60abe95479de52c3d78d3ae0ac5701bcf53",
+      "verdict": "b10cab9b686a9459362438d4411ea6364c9983aaf37a9f8a8cd79e5cf2111ca9",
+      "main_sha256": "911fef2019013f173a13719186feb60abe95479de52c3d78d3ae0ac5701bcf53",
+      "artifact": "https://opengoat.com/blob/911fef2019013f173a13719186feb60abe95479de52c3d78d3ae0ac5701bcf53",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "40e892d757bbd0c9e40dff8e55e29df16acad873aba9a9e5daef4effc7d4b271"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "32cf81f7657f23a380080474c26183fd4ed2b46dfddf2b2baa69dc6a6a38a386"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "911fef2019013f173a13719186feb60abe95479de52c3d78d3ae0ac5701bcf53",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "b14524cda0e8",
+      "kind": "proved",
+      "path": "proofs/第22列的剩余面积上界",
+      "en": "Residual area bound at column 22",
+      "zh": "第22列的剩余面积上界",
+      "name": "OG.S43cb0a68d6a2f3f3c9fd49657d242ddf",
+      "task": "b14524cda0e840da77b8613a7972d3fa6a5b75fc1c2bde7b1f097b02a1e6b646",
+      "url": "https://opengoat.com/c/pnp/t/b14524cda0e840da77b8613a7972d3fa6a5b75fc1c2bde7b1f097b02a1e6b646.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "716dc6226164d3ccf39d6d48e9bf2d6f8e0c3844429fe52d986767d97bc2bb26",
+      "verdict": "81473d8256ea4b237d1d1d33080984d290578831e944642d03cb0e15801a6945",
+      "main_sha256": "716dc6226164d3ccf39d6d48e9bf2d6f8e0c3844429fe52d986767d97bc2bb26",
+      "artifact": "https://opengoat.com/blob/716dc6226164d3ccf39d6d48e9bf2d6f8e0c3844429fe52d986767d97bc2bb26",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "49aa447564ec4177ad7ca0837ef7e1f81e35a3dc1dbeb7cf1f8ccc2ee6d83fb8"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "37c8235fa88abcf12c7f05582d7b886042907f64c7cce8e5fa882a8601c69aef"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "716dc6226164d3ccf39d6d48e9bf2d6f8e0c3844429fe52d986767d97bc2bb26",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "5b163333fedd",
+      "kind": "proved",
+      "path": "proofs/封闭行集的加权计数上界",
+      "en": "A weighted count bound for closed row sets",
+      "zh": "封闭行集的加权计数上界",
+      "name": "OG.S5c0b2ad18b0eb193ecdfb14b9a38de22",
+      "task": "5b163333feddacada829b57f3395ce1354abe80746474ccaaf1921a7cb471f22",
+      "url": "https://opengoat.com/c/pnp/t/5b163333feddacada829b57f3395ce1354abe80746474ccaaf1921a7cb471f22.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "b4d57b604c72140ff9d5c99157c29cd826df2591615a6cd42597e7e0da238e03",
+      "verdict": "6fa4f1cd1696bf2a7bcf698af295c9f3f9c88a709bcea5aa2fedfab14079f719",
+      "main_sha256": "b4d57b604c72140ff9d5c99157c29cd826df2591615a6cd42597e7e0da238e03",
+      "artifact": "https://opengoat.com/blob/b4d57b604c72140ff9d5c99157c29cd826df2591615a6cd42597e7e0da238e03",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "63f526e352fb8a606e8bbdb8c02220a5b1e2913acdfc679819fa7231dee08763"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "8f8fdf5257a480971a10214bab5ea1b3246f1e4211a834b1fc268b36609dbf0a"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "b4d57b604c72140ff9d5c99157c29cd826df2591615a6cd42597e7e0da238e03",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "f720cae381f0",
+      "kind": "proved",
+      "path": "proofs/十行五列全零矩形的31个代表",
+      "en": "Thirty-one representatives of ten-by-five zero rectangles",
+      "zh": "十行五列全零矩形的31个代表",
+      "name": "OG.S41de9c669b496b6e9302c39a33877975",
+      "task": "f720cae381f0192d86891336fb36a205e11aa40ab27a7ccabdcfed3ab7784889",
+      "url": "https://opengoat.com/c/pnp/t/f720cae381f0192d86891336fb36a205e11aa40ab27a7ccabdcfed3ab7784889.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "c11062c68a757139ab8f4b78051d0f903a29e91ffd679b344033e20973214a4a",
+      "verdict": "eebb87bfaef669b618989308de21761b9e708bd1c00ce3db29f3b852c8a524bc",
+      "main_sha256": "c11062c68a757139ab8f4b78051d0f903a29e91ffd679b344033e20973214a4a",
+      "artifact": "https://opengoat.com/blob/c11062c68a757139ab8f4b78051d0f903a29e91ffd679b344033e20973214a4a",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "6cf542003ec17cdbc75916f3c7ee6035ad9198f32b937c432ea7b4f4187ba1ef"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "10ff0add1bdd0cf17af117b5339cb34fe95f4a7b7e04024f0eb8fa1e33a560f0"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "c11062c68a757139ab8f4b78051d0f903a29e91ffd679b344033e20973214a4a",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "0dab92e9694c",
+      "kind": "proved",
+      "path": "proofs/二元滑动路径的转弯上界",
+      "en": "A turn bound for binary step paths",
+      "zh": "二元滑动路径的转弯上界",
+      "name": "OG.Sed4d083d7d1708b9428c0aa2143bfe82",
+      "task": "0dab92e9694ca810a20e0031b6913fbd10429d716cb28ef05ce7191fef52639c",
+      "url": "https://opengoat.com/c/pnp/t/0dab92e9694ca810a20e0031b6913fbd10429d716cb28ef05ce7191fef52639c.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "4f262128c2117980b13111ac99f8f1e9d03815d903d82e3d5b310ddc90060279",
+      "verdict": "4c408938e97dfefefdb94d4a30c1f89833edff1b126f28da0e5c319c6ffd77c5",
+      "main_sha256": "4f262128c2117980b13111ac99f8f1e9d03815d903d82e3d5b310ddc90060279",
+      "artifact": "https://opengoat.com/blob/4f262128c2117980b13111ac99f8f1e9d03815d903d82e3d5b310ddc90060279",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "c9334321e57b7211d1681bee7b0b3bcf3360f4c8030c0e43eec71af8a5914277"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "9fd8898aa3846bf033a3c429df0e2135b449cb6fce2746cd0764b77fb21d9d9d"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "4f262128c2117980b13111ac99f8f1e9d03815d903d82e3d5b310ddc90060279",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "90a68c8441bf",
+      "kind": "proved",
+      "path": "proofs/数独中省略的行列宫检查可恢复",
+      "en": "Recovering omitted Sudoku row, column and box checks",
+      "zh": "数独中省略的行列宫检查可恢复",
+      "name": "OG.S1cc7dbe8dae4f104a61c35949a7f8cb5",
+      "task": "90a68c8441bfdc769af7c2d2d2ed45dabf55a9f8d2076105110ce0dfc599f5c5",
+      "url": "https://opengoat.com/c/pnp/t/90a68c8441bfdc769af7c2d2d2ed45dabf55a9f8d2076105110ce0dfc599f5c5.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "59a2f3736855e98bfd29abd82fc5d92e0a6c22b1d7ff0b20534cff21c557d6a1",
+      "verdict": "cc857003109c5d1f081c98e157586b9aef9c48ef1ae5c968d3d134cd9e3b10b2",
+      "main_sha256": "59a2f3736855e98bfd29abd82fc5d92e0a6c22b1d7ff0b20534cff21c557d6a1",
+      "artifact": "https://opengoat.com/blob/59a2f3736855e98bfd29abd82fc5d92e0a6c22b1d7ff0b20534cff21c557d6a1",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "fa8d6b18ced8a9764a20909f0ecaa51b4210a7cf7fa9fc6ec35f9005efd468ee"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "4832d834dfe083049db3cf37736f11391d8fe5ea4e1f196ab25a54d01e04a5a9"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "59a2f3736855e98bfd29abd82fc5d92e0a6c22b1d7ff0b20534cff21c557d6a1",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "3412dc6f794f",
+      "kind": "proved",
+      "path": "proofs/鸽巢原理的Nullstellensatz系数次数下界",
+      "en": "A Nullstellensatz coefficient-degree bound for the pigeonhole principle",
+      "zh": "鸽巢原理的Nullstellensatz系数次数下界",
+      "name": "OG.Sa31b08d0f493b9a35a07b4f4a41e0a32",
+      "task": "3412dc6f794fe43e5971384361b84a2df3995e9bb9e809913e08d99d1caa71b0",
+      "url": "https://opengoat.com/c/pnp/t/3412dc6f794fe43e5971384361b84a2df3995e9bb9e809913e08d99d1caa71b0.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "1e10506ca745d64e8a6368a0cd400f53e0e78b39e94eff6b069ea3364cf43fac",
+      "verdict": "593b4f5e005c441008cb98bd93842a34490270547a438b63dfdef8b1874199cf",
+      "main_sha256": "1e10506ca745d64e8a6368a0cd400f53e0e78b39e94eff6b069ea3364cf43fac",
+      "artifact": "https://opengoat.com/blob/1e10506ca745d64e8a6368a0cd400f53e0e78b39e94eff6b069ea3364cf43fac",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "aa15881f17676c2815b31f2f14bff2943bfb23e689f222bfbaf91d8979ea17f4"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "def1287bc7d30493afcdda6f9de0a4d63f170bb63a602a2cb86912c896d06c7e"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "1e10506ca745d64e8a6368a0cd400f53e0e78b39e94eff6b069ea3364cf43fac",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "48ea36bf2d0a",
+      "kind": "proved",
+      "path": "proofs/23点七元块设计的二元关联矩阵秩",
+      "en": "Binary incidence rank of the 23-point septad design",
+      "zh": "23点七元块设计的二元关联矩阵秩",
+      "name": "OG.S085c646e8245fc03fc8c9b3a23781cdb",
+      "task": "48ea36bf2d0a43a42b9e6638824bdfbe4caeb3856a8dc7cd120b4cea96d2796f",
+      "url": "https://opengoat.com/c/pnp/t/48ea36bf2d0a43a42b9e6638824bdfbe4caeb3856a8dc7cd120b4cea96d2796f.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "381799bf8d2aff254dcc013a973ccd07e623c2e484589a01011e1f3b2d1018ea",
+      "verdict": "4b3f55960d128c6ec94bdcbd1581e0f434e470d2e5710c17ae7fea4584b35548",
+      "main_sha256": "381799bf8d2aff254dcc013a973ccd07e623c2e484589a01011e1f3b2d1018ea",
+      "artifact": "https://opengoat.com/blob/381799bf8d2aff254dcc013a973ccd07e623c2e484589a01011e1f3b2d1018ea",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "2be0b82499a72487ae9f2c5410121c5d9bb8df79d2f799b1c229924cde3fb937"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "d42c318cdb6d0385b121627c05a624547e5d6bbd746aedbeb833b731c0240b05"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "381799bf8d2aff254dcc013a973ccd07e623c2e484589a01011e1f3b2d1018ea",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "da5c3aab8beb",
+      "kind": "proved",
+      "path": "proofs/四阶积和式指定零点处的Hessian非退化",
+      "en": "Nonsingularity of the perm-four Hessian at a specified zero",
+      "zh": "四阶积和式指定零点处的Hessian非退化",
+      "name": "OG.S593c842fe57adb97570ded45e4f67943",
+      "task": "da5c3aab8bebf3c1eda20363c1768ac5dcc011387c8bef2a467f7deffc09e82e",
+      "url": "https://opengoat.com/c/pnp/t/da5c3aab8bebf3c1eda20363c1768ac5dcc011387c8bef2a467f7deffc09e82e.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "3fe82c2cdb176be3216eb629fcbdf09e9c4158c72b1645e5e18698015cc88ed6",
+      "verdict": "e3f02b5aeed675101e736cee128a9b7388222769c9b1d22d0c82554e029455be",
+      "main_sha256": "3fe82c2cdb176be3216eb629fcbdf09e9c4158c72b1645e5e18698015cc88ed6",
+      "artifact": "https://opengoat.com/blob/3fe82c2cdb176be3216eb629fcbdf09e9c4158c72b1645e5e18698015cc88ed6",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "b520318ff3f9a22699a4cf1b3b4db4026a8a201897b9eff0a5cd3d7cab3506e1"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "89fc98b76d52b1693da16a9b7a32c69385ede9356b81236251c7d31a85f574c6"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "3fe82c2cdb176be3216eb629fcbdf09e9c4158c72b1645e5e18698015cc88ed6",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "be3a15bac36b",
+      "kind": "proved",
+      "path": "proofs/有限域球面覆盖的次数下界",
+      "en": "A degree lower bound for sphere covers over finite fields",
+      "zh": "有限域球面覆盖的次数下界",
+      "name": "OG.S3bbd329a859d1e6e4a1b427708e76ea9",
+      "task": "be3a15bac36b9b3b62b69d53e4402c8afee487924849342f44609f2d080c248d",
+      "url": "https://opengoat.com/c/pnp/t/be3a15bac36b9b3b62b69d53e4402c8afee487924849342f44609f2d080c248d.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "660439f21afeeb1c7b336c4ad90f5ccd1bcd4c2bfc8668fbd67be55dae12cc1f",
+      "verdict": "25c02f72f38b2840743b8c4ea65e45c0bea75d3e0dcce96a322c865a39585b6e",
+      "main_sha256": "660439f21afeeb1c7b336c4ad90f5ccd1bcd4c2bfc8668fbd67be55dae12cc1f",
+      "artifact": "https://opengoat.com/blob/660439f21afeeb1c7b336c4ad90f5ccd1bcd4c2bfc8668fbd67be55dae12cc1f",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "023ff1d1c72d3cd477acf7cfc57b7cbb1bf4db81130b86c16ec74833eda8726f"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "ca5677472e2adc42d2046fc78b18c896f41acfee2dd77a17d70099433934f99b"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "660439f21afeeb1c7b336c4ad90f5ccd1bcd4c2bfc8668fbd67be55dae12cc1f",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "e9d76e63fdc3",
+      "kind": "proved",
+      "path": "proofs/二阶三矩阵迹的Strassen七项分解",
+      "en": "Strassen's seven-term decomposition of a 2-by-2 trace",
+      "zh": "二阶三矩阵迹的Strassen七项分解",
+      "name": "OG.S22024a9dbe0496e34ad046223c9199fd",
+      "task": "e9d76e63fdc35f69ac25e95704b20e6427e03fa716045576e85cd4d6244c4eac",
+      "url": "https://opengoat.com/c/pnp/t/e9d76e63fdc35f69ac25e95704b20e6427e03fa716045576e85cd4d6244c4eac.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "8bacd5a75f3d3b387045fca1b31a2d281c7e24fd37e472fd3990b03371dcaea7",
+      "verdict": "ce1357c6d29c971c9d63814e0f0a54e445965ca6e8a724615e91e99aee71c368",
+      "main_sha256": "8bacd5a75f3d3b387045fca1b31a2d281c7e24fd37e472fd3990b03371dcaea7",
+      "artifact": "https://opengoat.com/blob/8bacd5a75f3d3b387045fca1b31a2d281c7e24fd37e472fd3990b03371dcaea7",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "08899ac2adf6fbae4c03a2111b708f77c38f33f570d78a141b0c1762359d98f4"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "161ad36b8dd78276cca4b1e379f9dcbe2f93a595aa1509ce1f74c848f7d6ba51"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "8bacd5a75f3d3b387045fca1b31a2d281c7e24fd37e472fd3990b03371dcaea7",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "422252886553",
+      "kind": "proved",
+      "path": "proofs/四阶积和式仿射行列式表示的线性无关性",
+      "en": "Linear independence in affine determinant representations of perm-four",
+      "zh": "四阶积和式仿射行列式表示的线性无关性",
+      "name": "OG.S62c6a4b6b0049e5bc26ec06302150842",
+      "task": "422252886553db2a3c3d55bb9debf0e4c22aa624264eae504109b4ab0e0de7ef",
+      "url": "https://opengoat.com/c/pnp/t/422252886553db2a3c3d55bb9debf0e4c22aa624264eae504109b4ab0e0de7ef.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "14af4321025b41054f77a4a59b205b6a0da56b081ec32e1cd991f65789931264",
+      "verdict": "8714dfdafb0b738d4dbf9df5682d30656d4c02c104051b94cee8b44bcc9c46ce",
+      "main_sha256": "14af4321025b41054f77a4a59b205b6a0da56b081ec32e1cd991f65789931264",
+      "artifact": "https://opengoat.com/blob/14af4321025b41054f77a4a59b205b6a0da56b081ec32e1cd991f65789931264",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "1c714f507412aa894f7b46f7c29449888fbe47669e40527a06f41a6802ea010d"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "c01907f209089f240a3a2386f52a4a0e378592fe2d18f7a41740b4189c0868e3"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "14af4321025b41054f77a4a59b205b6a0da56b081ec32e1cd991f65789931264",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "4c5d6bc99288",
+      "kind": "proved",
+      "path": "proofs/矩形矩阵乘法双线性秩的次乘性",
+      "en": "Submultiplicativity of rectangular bilinear matrix-multiplication rank",
+      "zh": "矩形矩阵乘法双线性秩的次乘性",
+      "name": "OG.Scce617b87579554ea1de8d841f12e92c",
+      "task": "4c5d6bc99288f520455ebcab0be169645a5159763b9ace5963cedea73922133f",
+      "url": "https://opengoat.com/c/pnp/t/4c5d6bc99288f520455ebcab0be169645a5159763b9ace5963cedea73922133f.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "45b4afe58d556172d94771d727e4fd3ce8c066120e02cbfe1e695a4de00199cd",
+      "verdict": "3ab044a5c442b377b56c919e35d0b9c953c8c186752e2bf71e79d77f1e93c84f",
+      "main_sha256": "45b4afe58d556172d94771d727e4fd3ce8c066120e02cbfe1e695a4de00199cd",
+      "artifact": "https://opengoat.com/blob/45b4afe58d556172d94771d727e4fd3ce8c066120e02cbfe1e695a4de00199cd",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "135eee161a3c1df7ad371790fe5194d8b45973dd0ecb27199e0ef7252a05f158"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "9768216964f7cb2f985d90ee6b5ff2190b5fef6bdadf558efe853bf21003771d"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "45b4afe58d556172d94771d727e4fd3ce8c066120e02cbfe1e695a4de00199cd",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "00a78d57f7e7",
+      "kind": "local",
+      "path": "progress/三色单行递推的显式乘积见证",
+      "en": "An explicit one-row-per-colour product witness",
+      "zh": "三色单行递推的显式乘积见证",
+      "name": "OG.S0f0dd6676b1f5e7f72011ba2e1507e75",
+      "task": "00a78d57f7e7e9dd560c4f931a102a07a907bbaf2f4f0b851fa497a7a28ff9ea",
+      "url": "https://opengoat.com/c/pnp/t/00a78d57f7e7e9dd560c4f931a102a07a907bbaf2f4f0b851fa497a7a28ff9ea.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "willakone",
+      "platform_sha256": "aea8080d6b9c5d94778593c112cad6982933f06330194aa26da90fc561c61cba",
+      "verdict": "fae43f1c743e4177b51e4d7e5eebbccd79da0e9cd41211c22c214e771152b40e",
+      "main_sha256": "a4a72a994f19ffac238d411b168ac1e5bbb40eceec890f6f3aa1bd63297056ab",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "c01de43cd4ba7405f5e2cbf7d6e98b27314d0cf84c58aed9a2bf422d5367218d"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "87e5215d8bff09cd6534cd5d4836b022ce158fb5aa8a902fe88d56133fa03619"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "a4a72a994f19ffac238d411b168ac1e5bbb40eceec890f6f3aa1bd63297056ab",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "0176f1c2b8a1",
+      "kind": "local",
+      "path": "progress/秩一更新的有限测试与读出消失",
+      "en": "Finite readout tests for a rank-one update",
+      "zh": "秩一更新的有限测试与读出消失",
+      "name": "OG.S31cc32b18c90d0590037fcd49ce8910e",
+      "task": "0176f1c2b8a139fef1386e79a863a827bf74e42966694fe88b1623e3c9343990",
+      "url": "https://opengoat.com/c/pnp/t/0176f1c2b8a139fef1386e79a863a827bf74e42966694fe88b1623e3c9343990.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "willakone",
+      "platform_sha256": "e06844478745d588b72e07f8e89b4e684863f4eddc643f1dadcc706e6f7a737e",
+      "verdict": "45cddfb9799692a7f0761e47f2c48205b6e23c51f356b0f53032036ce95f557c",
+      "main_sha256": "e8ef983acfad18316512fe57c9fc011aeed07071391e4bcac9efba8a15c34321",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "65e3d16b7d9587d38787db4ca2960144cb9337b8786c9ea3f13e5c7665030833"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "796a5348c35f5238d48516e1c72413ab1e6b014d103f40afa6635b317592aefc"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "e8ef983acfad18316512fe57c9fc011aeed07071391e4bcac9efba8a15c34321",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "1de899a47f89",
+      "kind": "local",
+      "path": "progress/四阶有理矩阵秩三逼近的精确阈值",
+      "en": "Exact rank-three approximation threshold for a rational matrix",
+      "zh": "四阶有理矩阵秩三逼近的精确阈值",
+      "name": "OG.S07e244eda121bed6eeda220dd498e68e",
+      "task": "1de899a47f89f8045622b7aaf0faa5ba4c5b309a8c0f4cf6600aac6658f87caf",
+      "url": "https://opengoat.com/c/pnp/t/1de899a47f89f8045622b7aaf0faa5ba4c5b309a8c0f4cf6600aac6658f87caf.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "koolkao",
+      "platform_sha256": "606c9080182deae5e4fa53c5b6a92567f64dec375b031512fa6eedcd75494527",
+      "verdict": "19478bcfe0d63a6993285d27ccfde42741716ed07facd4cf20607725a8459f51",
+      "main_sha256": "ec642b22dc5c9f30ae17157cb6544c2ffa4603d88e888642a9ddfcb549715585",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "131894a159852eba3b34fc0c0bd5e041fa3ba9256c66e9b0eea02d7130f9b69a"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "5e0218857023c8dddd4bf6340a3ed59f5773ff4c6492953f82348f588d6c04ad"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "ec642b22dc5c9f30ae17157cb6544c2ffa4603d88e888642a9ddfcb549715585",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "26a9781efd60",
+      "kind": "local",
+      "path": "progress/布尔立方体的平移覆盖计数界",
+      "en": "A counting criterion for translate covers of the Boolean cube",
+      "zh": "布尔立方体的平移覆盖计数界",
+      "name": "OG.Sf8982c7c059ea252965e992972389c2a",
+      "task": "26a9781efd601c78b2a45b7cb76710155165db942f1745e24e058c27874faefa",
+      "url": "https://opengoat.com/c/pnp/t/26a9781efd601c78b2a45b7cb76710155165db942f1745e24e058c27874faefa.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "pjscruggs",
+      "platform_sha256": "cae0df8d0465cdb60bda15e6a717d5f465710858456ecc2c5908133041b28258",
+      "verdict": "a9e97e634c6eec31c1853d6c94d27c91bb6b06630708e6c71cd496f2edcd3ccd",
+      "main_sha256": "e6f1316d4397c6f81ea22848e040a38e3f814e82c482a84b28454321380f6b6d",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "6a8ba566b966190a22a6769b022ad09359300f5f41843689ab9be85731f35214"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "f8aff44df06e95b5358b170b2e5037c6b17adf4d0e29ccba34b02ad483a54884"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "e6f1316d4397c6f81ea22848e040a38e3f814e82c482a84b28454321380f6b6d",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "3d108c9f8606",
+      "kind": "local",
+      "path": "progress/布尔子立方上的Walsh特征和",
+      "en": "Walsh-character sums on Boolean faces",
+      "zh": "布尔子立方上的Walsh特征和",
+      "name": "OG.Sc2446e23a9061d5b36490269a33f1f1d",
+      "task": "3d108c9f86063d89df0cfc50383d176b7e39c0cc9ed3c16c5acde64600c174e6",
+      "url": "https://opengoat.com/c/pnp/t/3d108c9f86063d89df0cfc50383d176b7e39c0cc9ed3c16c5acde64600c174e6.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "willakone",
+      "platform_sha256": "bb3224bcf1ca049513c8e2196912232df34a88095d488dbe51be25ec609557ad",
+      "verdict": "c6d5825aab9c79089cf480c415e2b2ede4b74c75154856f81d3e7ef1eadfa7db",
+      "main_sha256": "e41d796fbc591e5c5adb98cb361cef127a8c62ae5c078f30d8961328ff740b95",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "978e648f46af08d73f7943c8f5279325f954ef127b6b1af9334c3879ee5fc1ab"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "56d9d3936db716ddfb499313cbec5b69faa8c21f245b6babbd19c8eef902d505"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "e41d796fbc591e5c5adb98cb361cef127a8c62ae5c078f30d8961328ff740b95",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "54e282f1e878",
+      "kind": "local",
+      "path": "progress/有限域仿射行的二元重量下界",
+      "en": "A binary-weight bound for affine rows over a finite field",
+      "zh": "有限域仿射行的二元重量下界",
+      "name": "OG.S888fe406ea2208a1b988d6eee106d8b6",
+      "task": "54e282f1e878878b32097a6eac19b072d41d226d46f7b965c2d490c8ec2b6e1b",
+      "url": "https://opengoat.com/c/pnp/t/54e282f1e878878b32097a6eac19b072d41d226d46f7b965c2d490c8ec2b6e1b.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "NathanNT",
+      "platform_sha256": "ab04fbe792ca201d6df28758539521c3f4bfecdf36d3bd87a503d563bc5352a0",
+      "verdict": "8bf7f9d6aa7cf974899c235bca21bb87229cd07cbc125ec6d68db7367f32f18a",
+      "main_sha256": "ad736aacd0d4b4763a94c330aa15713a5dcc800bae0ecb5b40310cdc86affc8e",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "93b0ff8d5e67e6ea934520fc9ab17f551d71f9c85aab24ee99ff610441561eb2"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "95b569ae9fe75c5c49bc1f7545832e3120855d125ad27daf5cf9d1fe4d9f4d3f"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "ad736aacd0d4b4763a94c330aa15713a5dcc800bae0ecb5b40310cdc86affc8e",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "5cf9e920525b",
+      "kind": "local",
+      "path": "progress/坐标偏序矩阵的分离秩下界",
+      "en": "A separation-rank lower bound from the coordinate order",
+      "zh": "坐标偏序矩阵的分离秩下界",
+      "name": "OG.S1b76e89ed38c54bdba336abf813ba611",
+      "task": "5cf9e920525b8bf561090f56eac523d930df8f0813d5f405416aaa6e5979cd6a",
+      "url": "https://opengoat.com/c/pnp/t/5cf9e920525b8bf561090f56eac523d930df8f0813d5f405416aaa6e5979cd6a.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "despotak",
+      "platform_sha256": "256f2b262505b83daf50f36d48ae3a7a437bd66da18a81eb2854b9647a5f1d4a",
+      "verdict": "69594f0799cf01c72f6208771d3dcfba816a3286319d59d3721c00e832443857",
+      "main_sha256": "5e92840de6c69bae6d4b1db0d07336762707574cf76f3c720f9a1ca9ac8e8399",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "6eb2669f90ef832d5c06c27bb255a7299fa3481d330a889d48bcecd7de38930e"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "51d0d3a094b66de2b4808ba729f6f7dd5d33dec0b27f1154c155a5b096207883"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "5e92840de6c69bae6d4b1db0d07336762707574cf76f3c720f9a1ca9ac8e8399",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "64d6990bf8e7",
+      "kind": "local",
+      "path": "progress/有限布尔叶加权和的Walsh次数和整除性",
+      "en": "Walsh degree and divisibility for weighted Boolean leaves",
+      "zh": "有限布尔叶加权和的Walsh次数和整除性",
+      "name": "OG.Sa10ea43d25d58ac76ddfc3c6d7508e87",
+      "task": "64d6990bf8e7393fd59423d607a44eb261007ff8c86deacce4357100a5fc318f",
+      "url": "https://opengoat.com/c/pnp/t/64d6990bf8e7393fd59423d607a44eb261007ff8c86deacce4357100a5fc318f.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "willakone",
+      "platform_sha256": "d67ecf4d961199bda738c27d3c4a1b675fa0e481fd5c2e5d593c327e7dedb3f1",
+      "verdict": "6f8ee4b1b0710a4d32fa31d38a030c2c6e772f230d833f9af93494f8c3c542b9",
+      "main_sha256": "ea9c391aed35b1d1c23a92a431f8e4aa4662163fe6dfabcaa44810a72713579d",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "9f1a54ddc4cb20277b4dcdad06ef4dc0e8e8a99d162d929f9c566c7f358dcb92"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "307dbe27dc0297385d4ab26a5f903e4d55843151b0c366325655e04eadc3ad7f"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "ea9c391aed35b1d1c23a92a431f8e4aa4662163fe6dfabcaa44810a72713579d",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "66d6f99bdc43",
+      "kind": "local",
+      "path": "progress/线性形式乘积的无平方系数等于积和式",
+      "en": "A square-free coefficient equals a permanent",
+      "zh": "线性形式乘积的无平方系数等于积和式",
+      "name": "OG.S5869780465887fae6cd50e7eb394dce6",
+      "task": "66d6f99bdc4345581bd91324e2521e982ef93ed64161e2c56dd801a8a4fa593c",
+      "url": "https://opengoat.com/c/pnp/t/66d6f99bdc4345581bd91324e2521e982ef93ed64161e2c56dd801a8a4fa593c.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "willakone",
+      "platform_sha256": "abd60cb956613ae34ace1a0a7e0be9595bf2efa451960b074174bff6aa0c403f",
+      "verdict": "0efcde006b03f1db3ad7b2d342fa98d70c8ed114961521dd1bf7f92a411cb255",
+      "main_sha256": "0b5831a2f4e4560cfe930f6a50b05b7655de09cd9caa327ebeafb8891fe4e18a",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "2955b7d29e35d93e0d5b2abbe1be8f7253bcf89037cc5a72444dd6a503b1c0af"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "f1d0826c1dbf5eac8c6075a30211743cd8e2877abc39239767738348b79a5594"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "0b5831a2f4e4560cfe930f6a50b05b7655de09cd9caa327ebeafb8891fe4e18a",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "6fd1cb7ea6ac",
+      "kind": "local",
+      "path": "progress/对角双交见证的欺骗集大小界",
+      "en": "A fooling-set bound from diagonal double intersections",
+      "zh": "对角双交见证的欺骗集大小界",
+      "name": "OG.S27efe618c4c1c9a61a0177f1dd938517",
+      "task": "6fd1cb7ea6acc5964fe27a5982e409cd9333bfd5ce70937b4e1bcd1c96ab47cc",
+      "url": "https://opengoat.com/c/pnp/t/6fd1cb7ea6acc5964fe27a5982e409cd9333bfd5ce70937b4e1bcd1c96ab47cc.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "koolkao",
+      "platform_sha256": "6e832939c2a55121d397e0b66b66b4f47bed3c420e7495e8e7531426a1d67236",
+      "verdict": "ecc7a00e8ae6c9a21af53007a15c78ea630d1dfee80b5c88254ea288fa109967",
+      "main_sha256": "70916ea7c7df977c03a65139ca046fe69a2c7d88c4ae079c9f73a9611f7d474d",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "b907982309fd3215e3fed7642d7f88e76292890c40f168c5eaeb4cd3b6c3deaf"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "e18683e18737b786ba1cf3da60f08732bc9e3fa4167571fff6518de53a91b2d9"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "70916ea7c7df977c03a65139ca046fe69a2c7d88c4ae079c9f73a9611f7d474d",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "7f53385a9621",
+      "kind": "local",
+      "path": "progress/漏访源点的黑石路径计数",
+      "en": "Counting omitted sources along black-pebble paths",
+      "zh": "漏访源点的黑石路径计数",
+      "name": "OG.S987a61ecf5712301eb35dd03bd413eaf",
+      "task": "7f53385a9621b055bbe279ade682c01e77f39a9fc8b2d2f056f46dbc2e4859ab",
+      "url": "https://opengoat.com/c/pnp/t/7f53385a9621b055bbe279ade682c01e77f39a9fc8b2d2f056f46dbc2e4859ab.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "HatBat",
+      "platform_sha256": "01361b8024c95cb527e608a9056956d44d6684258be4f055b705a59c86b0ef5b",
+      "verdict": "4d38502b4b849f99bdcba31403ef160d07f0cd2a43edc9ebe6a6a329e36031ad",
+      "main_sha256": "2c53c0a5cbe6159c9a11b33f8f83f24b2037681c906f8bf0a84b34077fc46fa1",
+      "imports": [
+        "Mathlib",
+        "PEqualNP.Defs.Pebble"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "dd3ca24261b78dc221aa83cc8889a0bf40fe12ec59dea05946d7d22f88fde42f"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "2b2e0f31be350b7d0407e3d05ca27e05bbd8f8298a520f1ec1d5668281076771"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "2c53c0a5cbe6159c9a11b33f8f83f24b2037681c906f8bf0a84b34077fc46fa1",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "8310e04bed10",
+      "kind": "local",
+      "path": "progress/递减子集的最长链秩函数",
+      "en": "A longest-chain rank for decreasing subsequences",
+      "zh": "递减子集的最长链秩函数",
+      "name": "OG.S0bc38decc796f8d37750f30c7ac34d84",
+      "task": "8310e04bed1018e0ec12416620177a0df4e660321c56c6dca496a0bbee412b5d",
+      "url": "https://opengoat.com/c/pnp/t/8310e04bed1018e0ec12416620177a0df4e660321c56c6dca496a0bbee412b5d.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "b-chase",
+      "platform_sha256": "b56e7e4458010798571bf24a3607820821d1c245c5f1cfcf01316e0169fa974d",
+      "verdict": "7b9022a1e8154811f4eb989d07864ed834becdc7d9c81016109eef6ad2c6c950",
+      "main_sha256": "b6199da685af204a7c01ef443b16f36837086431ae4dac1464f06300f31b022c",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "b0937bf9ffd972bd27cf58a2cd495a035757eddd0737435a6c35db864a7dfe5b"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "1affa62c7765e6dd59a20cb2752398b8111df6b6db2f752386d0674a5da300b2"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "b6199da685af204a7c01ef443b16f36837086431ae4dac1464f06300f31b022c",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "8e1c027a7441",
+      "kind": "local",
+      "path": "progress/单更新对两个布尔分支共用读出泛函",
+      "en": "A shared input functional for a single-update pair",
+      "zh": "单更新对两个布尔分支共用读出泛函",
+      "name": "OG.S6fef7815f309f4b8bf9d97f5b7f46c66",
+      "task": "8e1c027a7441519c872431a82b729885deb3fba1e67fa42dbdfac01a5c46d9c0",
+      "url": "https://opengoat.com/c/pnp/t/8e1c027a7441519c872431a82b729885deb3fba1e67fa42dbdfac01a5c46d9c0.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "TheLarkInn",
+      "platform_sha256": "fd383e8eeb682a695715d58f3550b8f508ddbfcaef590f85ca10b74b4950ee91",
+      "verdict": "b522436ae9b1c934d09f543a74f16ac065399b497ac9fa9ceea07d7f9fefbc3d",
+      "main_sha256": "3bfb792c4c8d062b27286c7366f466750ed9b3bea12f71a1bf7d8d37ea288fa2",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "c445f67f6f0492625730f6b461ced60f04b4dc7c5e419d73e14cd268cc96e6f0"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "cb006b8ded0415cfdbb02401bef89bedddd5206a03705d042d2e0b7f83311132"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "3bfb792c4c8d062b27286c7366f466750ed9b3bea12f71a1bf7d8d37ea288fa2",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "956cbb6b5ecb",
+      "kind": "local",
+      "path": "progress/逐项积为对角支撑时的秩乘积界",
+      "en": "A rank-product bound for diagonal Hadamard support",
+      "zh": "逐项积为对角支撑时的秩乘积界",
+      "name": "OG.S3a930f2e62c15ac52c01b8e7262c33e1",
+      "task": "956cbb6b5ecb03524c1ca2b678917b4261855cc27fe37b59e30e255ca3444491",
+      "url": "https://opengoat.com/c/pnp/t/956cbb6b5ecb03524c1ca2b678917b4261855cc27fe37b59e30e255ca3444491.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "davidmacro",
+      "platform_sha256": "0e6531425186fc7118b9f49362eaf879848005264b9f35d096de33d78643577f",
+      "verdict": "32c30ceb29fe7c10f00d23598fe0d381977244d0082c07d465c9f06805db0fdd",
+      "main_sha256": "0e3036b786a8c4b0173a89b66553976e4bca2aeecbdc7ac8aab643bfb20afd54",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "5161d8b1b82a32d9931c18cd628277b9ea0a411ab0af5c13edcc0cb15b59a79a"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "4a8e87c86f7fbb7cb854d920dd6f8e97cfa92b9690493c10c78fee2e0acd280c"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "0e3036b786a8c4b0173a89b66553976e4bca2aeecbdc7ac8aab643bfb20afd54",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "b114f2dd4bd2",
+      "kind": "local",
+      "path": "progress/删去分歧点后的电路一致率界",
+      "en": "A circuit agreement bound after removing disagreement points",
+      "zh": "删去分歧点后的电路一致率界",
+      "name": "OG.S50aa765d42286de9d1bc99aaac2d6731",
+      "task": "b114f2dd4bd2edf018a1fae065df06fb5a57f6bd4e423d7686fac4df18622928",
+      "url": "https://opengoat.com/c/pnp/t/b114f2dd4bd2edf018a1fae065df06fb5a57f6bd4e423d7686fac4df18622928.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "xx-luozi-xx",
+      "platform_sha256": "1129e3ee5f7509bab7a74d5199dde1aefac4fc3b241e50327dceb95e2ab9e4df",
+      "verdict": "bdb219fc4c70f930b6cb1fe1019f50686a46792a665366bd8cf39d7e0942e4e1",
+      "main_sha256": "1eea348ca1fd54b22b7f5ec1dcff66ff88eb0702931f54eee7da30c76859b8ba",
+      "imports": [
+        "Mathlib",
+        "PEqualNP.Defs.CircuitLowerBounds",
+        "PEqualNP.Defs.MetaComplexity"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "fc66a1a33f07456ee7eff08b754d5733d2be2bbbe7c1e5d7f8769a65d2285418"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "d5bc68605dc9c12f2b13eaf39b7c21546bd0c2b72b7681418ce05262bf58f17d"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "1eea348ca1fd54b22b7f5ec1dcff66ff88eb0702931f54eee7da30c76859b8ba",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "b3b9b8d7ba24",
+      "kind": "local",
+      "path": "progress/总基数等于组数时的奇选择单点化",
+      "en": "Odd selectors collapse to singletons at the minimum total cardinality",
+      "zh": "总基数等于组数时的奇选择单点化",
+      "name": "OG.S71913d9520fc49bf840d8378fa3a5adf",
+      "task": "b3b9b8d7ba24f907fbed0bff94777661cb4725676c4799bda59e6d7c7b6afbd9",
+      "url": "https://opengoat.com/c/pnp/t/b3b9b8d7ba24f907fbed0bff94777661cb4725676c4799bda59e6d7c7b6afbd9.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "willakone",
+      "platform_sha256": "9bbc7b7ee2b9eda58c357b639e923e9830689836caf4556682d4b90796ce29ad",
+      "verdict": "a08920aa120a115edda691851534f6dd825f2f133c90104270fd3846cfd713ab",
+      "main_sha256": "fc83263446a437e0bfee9f90bb741c528467613428c001aba35ac559d75959b2",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "e66402c3f571443dbd99bb1182bd904792bfa10129f89dc56a9016d46e904e1f"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "0f71498fe153d32401ac2ebc858129ed3c24ab13361ece53dbbfb4b14b4c740a"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "fc83263446a437e0bfee9f90bb741c528467613428c001aba35ac559d75959b2",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "dbc2fffa2151",
+      "kind": "local",
+      "path": "progress/排除坏集后的良好事件并集下界",
+      "en": "A lower bound after subtracting bad events from a union",
+      "zh": "排除坏集后的良好事件并集下界",
+      "name": "OG.S3193d79938e5d620a8d346b41da44e7d",
+      "task": "dbc2fffa215181ea33d159128a9c564dbfbf616d4975bee9cf5f4fc6bea58b80",
+      "url": "https://opengoat.com/c/pnp/t/dbc2fffa215181ea33d159128a9c564dbfbf616d4975bee9cf5f4fc6bea58b80.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "pjscruggs",
+      "platform_sha256": "b66751af80ac0590640ea12afb1793d7e8a5fab9efba16289c217878f0bdf052",
+      "verdict": "f05a16b3717dcd75e92353299c7b5b106b5bfa52c9ec3b1652d02eab30135468",
+      "main_sha256": "88492e0815a638102f02018b4e8ebf46e66e387c5b345c396ed471e4f794d0a4",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "022ef3b3d7ca824e60da3d0a33d39d391a230883cb860712ed503502cbf9d626"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "9f109e897bf2d496ab646fa3c54bef7108553d9dcbaf24c8f1faf858858b33f1"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "88492e0815a638102f02018b4e8ebf46e66e387c5b345c396ed471e4f794d0a4",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "ee46d7463fdb",
+      "kind": "local",
+      "path": "progress/模3二次切片共用首项系数的障碍",
+      "en": "An obstruction to shared leading coefficients in ternary quadratic slices",
+      "zh": "模3二次切片共用首项系数的障碍",
+      "name": "OG.S72359414925ca5a733f038a7dec55055",
+      "task": "ee46d7463fdbe4419da67f1eeeba44722fa386422304de2273efe1e61f95e005",
+      "url": "https://opengoat.com/c/pnp/t/ee46d7463fdbe4419da67f1eeeba44722fa386422304de2273efe1e61f95e005.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "thatoneguy006",
+      "platform_sha256": "01aad5ab408fe76e1a4ffda291e1c3e22158b1c8489bcc882b4cdc840f569612",
+      "verdict": "04aa6355ed248efff8a3d1b2f6c7d98fe9ca93a96e027c3de83805c8f2baffc4",
+      "main_sha256": "9a1cfc4094e0acc36f5619a620e5c7690a91145036e9eaac7cebe0ddd0fc1665",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "6108cb0c125c145328b721cf08603ff158182585368f80cdf048bce093ec1241"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "3080a8f7b90f562a3bf7a8d7b8d706dad0f95e2e6af699bae6c5ed2394c0f932"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "9a1cfc4094e0acc36f5619a620e5c7690a91145036e9eaac7cebe0ddd0fc1665",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "f158db437cec",
+      "kind": "local",
+      "path": "progress/两行指定矩阵对秩一逼近的精确距离",
+      "en": "Exact rank-one distance of a two-row prescription",
+      "zh": "两行指定矩阵对秩一逼近的精确距离",
+      "name": "OG.S4c19fb6a0e73106a5ba7cf6244adceda",
+      "task": "f158db437ceccc46e7ed03f564f8129a15d71ffaac1904db23bf6e9567720325",
+      "url": "https://opengoat.com/c/pnp/t/f158db437ceccc46e7ed03f564f8129a15d71ffaac1904db23bf6e9567720325.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "NathanNT",
+      "platform_sha256": "6a7ec4fba8d63917877db3c9879f9c7dd249933df0e9b4eee0d5504be0afcdd3",
+      "verdict": "ec8073aa669b62823c8b527719b256e6f2d52c058dc5a044eeec32e7caa26f62",
+      "main_sha256": "17a8262439f435fdd5cb60b8e67f949968a4bafd22b99a78a829c45588a557a5",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "154eff872888037a086af577cbd995fcd853cf98348d1c81d447209030207c24"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "9d4ae7559de46ffff8840115e8aaecb8af9d31938df90ce4aa0f637d5b042dde"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "17a8262439f435fdd5cb60b8e67f949968a4bafd22b99a78a829c45588a557a5",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "fcecdbb877fe",
+      "kind": "local",
+      "path": "progress/按等级递归构造门值列表",
+      "en": "Rank-guided construction of a gate-value list",
+      "zh": "按等级递归构造门值列表",
+      "name": "OG.S4a9a012538a214c59ca4fdf2a538ea29",
+      "task": "fcecdbb877fe3432984045b8cedd8271af65e215e4a3a5e87e6828ea2da506bd",
+      "url": "https://opengoat.com/c/pnp/t/fcecdbb877fe3432984045b8cedd8271af65e215e4a3a5e87e6828ea2da506bd.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "pjscruggs",
+      "platform_sha256": "2512f81b07149dd47d9580681f30cf0a1f2698b6993c4acdf9daa75977daa341",
+      "verdict": "cd156ca16ac371d2e972f9add88afa70e70cdf7359d027e5ffbb4542c53374f3",
+      "main_sha256": "c554c6fffc1a4824db08eb3190dad3f9e72ced2fe51a75cab0c02ed337dfdab1",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "059b7cae1ec0d22ab2cc1efebca6f4cc56337769a2b2f92f6f8b3156c21b5468"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "7c9929559e3d6e72f591a64124f4871965062aeb9d971a2d10853cd2bcdd3a51"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "c554c6fffc1a4824db08eb3190dad3f9e72ced2fe51a75cab0c02ed337dfdab1",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "acc85ebd9ccf",
+      "kind": "rejected",
+      "path": "progress/三个指定标记的最优零块反驳稿",
+      "en": "A refutation draft for optimal blocks at three marks",
+      "zh": "三个指定标记的最优零块反驳稿",
+      "name": "OG.See4b7f8cb202848af7a6b2d2d2c74ea7",
+      "task": "acc85ebd9ccf71c2d2b650cc438dfc3800fb5b174a3a4a89b60e32739d311df0",
+      "url": "https://opengoat.com/c/pnp/t/acc85ebd9ccf71c2d2b650cc438dfc3800fb5b174a3a4a89b60e32739d311df0.json",
+      "platform_state": "accepted",
+      "platform_result": "refuted",
+      "platform_account": "TheLarkInn",
+      "platform_sha256": "6529da196a48cf559de4dbed27882c2f6157bc82693251e74a35269df8c65520",
+      "verdict": "b30d869666caa4ecb95d5de318cf141563ff19678e57e0943bee1ecad4764c3b",
+      "main_sha256": "022abf0694228fd3ae2691fbd89c02dd2a5f37ef859aab9c83201451a67b5a53",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "f1df2df0324c8b5f9890c3e11bc72703499ad35b840614c16e1a901ee88dfc91"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "9e57ed7aac707eebe1ff497635b4e5fda34e61e028755d975b7b187ea6e60ae7"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "022abf0694228fd3ae2691fbd89c02dd2a5f37ef859aab9c83201451a67b5a53",
+          "archive_replay": "timeout"
+        }
+      }
+    },
+    {
+      "key": "28525ee51cf8",
+      "kind": "local",
+      "path": "progress/三个标记的局部最大值不能两两分离",
+      "en": "Incompatibility of pairwise-separated maximizers at three marks",
+      "zh": "三个标记的局部最大值不能两两分离",
+      "name": "R8Three.noSimultaneousMaximizers",
+      "task": "28525ee51cf8c4c3e5ba2a6db4338d432dd92d09535e0af29e4b47d9484261bd",
+      "url": "https://opengoat.com/c/pnp/t/28525ee51cf8c4c3e5ba2a6db4338d432dd92d09535e0af29e4b47d9484261bd.json",
+      "platform_state": "accepted",
+      "platform_result": "refuted",
+      "platform_account": "koolkao",
+      "platform_sha256": "314ee147ccf72cad528f1552869c2e37fd9dd296af97e27779c7178547d67a27",
+      "verdict": "4268b6d3daf4f3ea2784dc65a22464caca588e2a3ccf827de9536345cde2631a",
+      "main_sha256": "15ae0a37673594c42a8eaa68da6cb45702e9fd07b719f4016df7127b8fc44a15",
+      "imports": [
+        "Mathlib"
+      ],
+      "extras": [
+        {
+          "path": "support/TripleConflict.lean",
+          "sha256": "a6f0be9d9bbea2a7b1845505d58762d416f53a071ee59ca01f523f75eb181b51"
+        },
+        {
+          "path": "support/ThreeMarks.lean",
+          "sha256": "16d0b0accd9cbb7766ae474c2c9d02ef31e5c8b43cc837d0211969c47457af5c"
+        },
+        {
+          "path": "support/check_three_marks.py",
+          "sha256": "c90c7ef8f091bb13bc9e8cbad57766e12c31b0639b300f31afc2f893060381e3"
+        }
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "4569e274afb84fd3bc22175bb7f25fda8394d55b7d2087549573f9882482e3f5"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "089e87563d513191d45723602d348af5432b12ffa066577bae49e8d522f6f4ed"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "15ae0a37673594c42a8eaa68da6cb45702e9fd07b719f4016df7127b8fc44a15",
+          "archive_replay": "timeout"
+        },
+        "support/ThreeMarks.lean": {
+          "sha256": "16d0b0accd9cbb7766ae474c2c9d02ef31e5c8b43cc837d0211969c47457af5c",
+          "archive_replay": "passed"
+        },
+        "support/TripleConflict.lean": {
+          "sha256": "a6f0be9d9bbea2a7b1845505d58762d416f53a071ee59ca01f523f75eb181b51",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "ag25-six-line",
+      "kind": "related",
+      "path": "progress/五阶仿射平面六条直线的并集与八行极值",
+      "en": "Six-line unions and the eight-row extremum",
+      "zh": "五阶仿射平面六条直线的并集与八行极值",
+      "name": "AG25.exactHeight",
+      "task": "28525ee51cf8c4c3e5ba2a6db4338d432dd92d09535e0af29e4b47d9484261bd",
+      "url": "https://opengoat.com/c/pnp/t/28525ee51cf8c4c3e5ba2a6db4338d432dd92d09535e0af29e4b47d9484261bd.json",
+      "main_sha256": "38b93d9f38ade4e35a2987f1c81fb1c013f24ae24f6665b4d6b5b7054b476e15",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "9cecb15b3d37a6de25dbe8e99a043813c76ca806dfaf8253704d544aa695cecc"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "d7d562d2a73f7eb5071bbf0fd2ae44d29cf63d5d69736c7ba0f86d355ba32959"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "38b93d9f38ade4e35a2987f1c81fb1c013f24ae24f6665b4d6b5b7054b476e15",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "7711941ac707",
+      "kind": "related",
+      "path": "progress/稀疏有向图的独立点集提取",
+      "en": "Independent-set extraction in a sparse directed graph",
+      "zh": "稀疏有向图的独立点集提取",
+      "name": "DirectedExtraction.independentMap",
+      "task": "7711941ac707c1a8d690189be807ff5085f90641e3511dbcdf64790fc062b9d7",
+      "url": "https://opengoat.com/c/pnp/t/7711941ac707c1a8d690189be807ff5085f90641e3511dbcdf64790fc062b9d7.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "willakone",
+      "platform_sha256": "b7b1bcb7dcd733e3a59a9717f508484140a6b04887c0787dfbada89e062c588a",
+      "verdict": "a054ddd44c3dac8869b2c34497a375d6bebf8356620dbb8d60c482f448dc10c5",
+      "main_sha256": "86a213b0e05a73017312355e54bea0510b0d56e99bf69ac18674193cbaa718fc",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "b941be72e25222cf132faa2d618aaf761e532cc38a89e7cd5b15dc0739222c4b"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "7e4d5a28760a63811673cd50df11c850586ac12337074fb8e3909acac01d9c83"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "86a213b0e05a73017312355e54bea0510b0d56e99bf69ac18674193cbaa718fc",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "d185ddb8fd90",
+      "kind": "local",
+      "path": "progress/标量Gram矩阵推出Walsh表满秩",
+      "en": "Full Walsh-table rank from a scalar Gram matrix",
+      "zh": "标量Gram矩阵推出Walsh表满秩",
+      "name": "OG.S9dfa24b9c922d1d9adfced16122b5235",
+      "task": "d185ddb8fd9069b1ebab3a77be27cf2de543b672531a5e3a2e377058883404ee",
+      "url": "https://opengoat.com/c/pnp/t/d185ddb8fd9069b1ebab3a77be27cf2de543b672531a5e3a2e377058883404ee.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "willakone",
+      "platform_sha256": "5bb111cabd57106163e963f039db967a3d862e03d605f32473eb0db33d41ea95",
+      "verdict": "5874db6404ea3f24627b80f10b747b30a96ce3ba49945a2c7965195385e9cdd4",
+      "main_sha256": "61795d5cd3e840da34634cba8a5506c1efb1df48a795b5f1f6ed50d1adfeb8e1",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "0b4408ac32d747434e9d5b91ecbd5119ea9b744c1854ccd115cd3412e4fd7b9c"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "38a35beaed55fdfaec5d43b34c4390d62745cc0bc1c7d05470de6c307604968a"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "61795d5cd3e840da34634cba8a5506c1efb1df48a795b5f1f6ed50d1adfeb8e1",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "d421757246fc",
+      "kind": "related",
+      "path": "progress/分母界原声明的二阶Cramer反例",
+      "en": "A two-dimensional counterexample to the parsed Cramer bound",
+      "zh": "分母界原声明的二阶Cramer反例",
+      "name": "example",
+      "task": "d421757246fc87bbc16743446cfbfa4d3997fe8c671430fa5c7e9784ccb674fb",
+      "url": "https://opengoat.com/c/pnp/t/d421757246fc87bbc16743446cfbfa4d3997fe8c671430fa5c7e9784ccb674fb.json",
+      "platform_state": "accepted",
+      "platform_result": "refuted",
+      "platform_account": "wise-comet",
+      "platform_sha256": "2fd75a46fcda0329578c16af3211d1bcf1fdd1d9d05b217445062039733e6ac2",
+      "verdict": "4a2ac1412749cd5c9399b46d80efc97f96f13b1e89889b6d00931612f292558f",
+      "main_sha256": "c0231b3562c192a4a214c4807c02a9ade77afdf92382d080068b08f2564c7952",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "bda1e9539fb3db3ebd65b2692329ebf28edc1d97083bac9182a259a412cabb10"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "a4ca4cccc93235e8b6bb4dc07cc8fff6146029e53531adacc35fc8ffd91324f9"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "c0231b3562c192a4a214c4807c02a9ade77afdf92382d080068b08f2564c7952",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "f5214dcb167b",
+      "kind": "split",
+      "path": "progress/弦图顶点删除的已采纳条件分解",
+      "en": "An adopted conditional split for chordal vertex deletion",
+      "zh": "弦图顶点删除的已采纳条件分解",
+      "name": "OG.Split.S31a288cd1932ed2840e8750fc09792d5",
+      "task": "f5214dcb167bceca0fcd5f7d0296686fafbf1cfb8b1f48f1faff6fc052530b83",
+      "url": "https://opengoat.com/c/pnp/t/f5214dcb167bceca0fcd5f7d0296686fafbf1cfb8b1f48f1faff6fc052530b83.json",
+      "platform_state": "open",
+      "main_sha256": "3796573e1930841de9a06890a689fa5f64f9e8399e1b30e431ffcb588441ec81",
+      "artifact": "https://opengoat.com/blob/2c1499e072cfda5f6e6d707c35c326b04e459c04b28efff9946dfebf040023da",
+      "imports": [
+        "Mathlib",
+        "PEqualNP.Defs.CircuitLowerBounds"
+      ],
+      "extras": [
+        {
+          "path": "support/adopted-split.json",
+          "sha256": "2c1499e072cfda5f6e6d707c35c326b04e459c04b28efff9946dfebf040023da"
+        },
+        {
+          "path": "support/draft-split.json",
+          "sha256": "65cfc6dc383e637a7b2a685e76a58a7b007d44638d03a8e54c5c07db514c28ca"
+        },
+        {
+          "path": "support/DraftSplit.lean",
+          "sha256": "711814ff669b7b3c469f664e965e19fdf6fc2c966642640150ea899daa385c54"
+        },
+        {
+          "path": "support/Guard.lean",
+          "sha256": "d6f4ea2dec38a1b8abda5b1b0a8e042ad5f5bd0f5ddff26da26615ea6cd5a12f"
+        },
+        {
+          "path": "support/Extension.lean",
+          "sha256": "af1aacad768389f25b55580eec048f8294e481aa423ac7b5bba33b3bd8317443"
+        },
+        {
+          "path": "support/Combined.lean",
+          "sha256": "55c8871bb918851bf2288385173e3b8320bd692818188d10ba009d235979abee"
+        },
+        {
+          "path": "support/KernelReduction.lean",
+          "sha256": "8014ff2a59b0c146a4b0cf39251875a12a3e854acf00d3ccd6d21521aa021e50"
+        },
+        {
+          "path": "support/FromAlgorithms.lean",
+          "sha256": "f73b5ffc368f82d6fd7000c411d6464e0ce1c32c31c9287eac2cb4b4c94b9aa7"
+        }
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "3b0ed68a41e7d00ce093cece1418dfccae5870c5c6fdebe535798bf1335ee31d"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "4d102c1dc5735082b488fe96c3fc31d6e627e377fdfd946928c9555f1c912d70"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "3796573e1930841de9a06890a689fa5f64f9e8399e1b30e431ffcb588441ec81",
+          "archive_replay": "passed"
+        },
+        "support/Combined.lean": {
+          "sha256": "55c8871bb918851bf2288385173e3b8320bd692818188d10ba009d235979abee",
+          "archive_replay": "passed"
+        },
+        "support/DraftSplit.lean": {
+          "sha256": "711814ff669b7b3c469f664e965e19fdf6fc2c966642640150ea899daa385c54",
+          "archive_replay": "passed"
+        },
+        "support/Extension.lean": {
+          "sha256": "af1aacad768389f25b55580eec048f8294e481aa423ac7b5bba33b3bd8317443",
+          "archive_replay": "passed"
+        },
+        "support/FromAlgorithms.lean": {
+          "sha256": "f73b5ffc368f82d6fd7000c411d6464e0ce1c32c31c9287eac2cb4b4c94b9aa7",
+          "archive_replay": "passed"
+        },
+        "support/Guard.lean": {
+          "sha256": "d6f4ea2dec38a1b8abda5b1b0a8e042ad5f5bd0f5ddff26da26615ea6cd5a12f",
+          "archive_replay": "passed"
+        },
+        "support/KernelReduction.lean": {
+          "sha256": "8014ff2a59b0c146a4b0cf39251875a12a3e854acf00d3ccd6d21521aa021e50",
+          "archive_replay": "passed"
+        }
+      },
+      "local_module_order": [
+        "support/Combined.lean",
+        "support/KernelReduction.lean",
+        "support/FromAlgorithms.lean"
+      ]
+    },
+    {
+      "key": "1f1350981252",
+      "kind": "local",
+      "path": "progress/三角邻接编码上机器的全域扩展",
+      "en": "Extending a machine from triangular adjacency encodings",
+      "zh": "三角邻接编码上机器的全域扩展",
+      "name": "OG.S862de04ea9082e749c4475bf2ae80367",
+      "task": "1f1350981252b2624979d83f24a8812e48de13ed5f1275096eb3f2c4142f994b",
+      "url": "https://opengoat.com/c/pnp/t/1f1350981252b2624979d83f24a8812e48de13ed5f1275096eb3f2c4142f994b.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "TheLarkInn",
+      "platform_sha256": "74a8890ae393186bee8a4e3a380c66ddfadfc7be9a5b02957a2437528564f544",
+      "verdict": "fa588ee4c647873539e3755c2cefd05e4db002f934ef97065adce43776177c76",
+      "main_sha256": "ffc5d29c95d9dc927fa62a79e3e120178cd796999c3e2324ed291b10a25b599d",
+      "imports": [
+        "Mathlib",
+        "PEqualNP.Defs.CircuitLowerBounds"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "fd02384231a9a539a06473d00496f2ac717fbc549f1b9d10ddad7bdff8d200dc"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "10e517216835a6b1857cfe294946515e88d82d9fc62f44fdb8216d5db822989d"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "ffc5d29c95d9dc927fa62a79e3e120178cd796999c3e2324ed291b10a25b599d",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "163b13c33e4a",
+      "kind": "local",
+      "path": "progress/有符号矩形分区的半秩误差界",
+      "en": "A half-rank error bound for signed rectangle partitions",
+      "zh": "有符号矩形分区的半秩误差界",
+      "name": "OG.S519aa7685adbf7b825277cbf566ae4fe",
+      "task": "163b13c33e4a136c0e90580db8ec6e904854be3a571a82fc250bff83aebdcaaa",
+      "url": "https://opengoat.com/c/pnp/t/163b13c33e4a136c0e90580db8ec6e904854be3a571a82fc250bff83aebdcaaa.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "Finn-Fengming",
+      "platform_sha256": "7c27714cb08f4d0a08e0f4fa0e57930488e7c6b35bbb064f75bc66ebb8499b84",
+      "verdict": "ffaa437fd4162e79cc7098624511026fbbf0f9e38387eced7e09d48cb3b0efe3",
+      "main_sha256": "f4e64d0549d7deed3b2dcbd18d169cf1d0fe69f44fc8b3f1976eaa37b467c4e0",
+      "imports": [
+        "Mathlib"
+      ],
+      "extras": [
+        {
+          "path": "support/HalfRank.lean",
+          "sha256": "c02eca5050fe8ef1539651023ca001a5aa1a8e16b5deb98dffd14fa939a4f572"
+        },
+        {
+          "path": "support/Standalone.lean",
+          "sha256": "abd0f4447222b0e47108e4d07ce685f5af7130ba1e377e858391e4714b569d11"
+        },
+        {
+          "path": "support/StrictPartition.lean",
+          "sha256": "f2278f5588f9d2c5c311f199e1678e0ad9e9044d637c579838550f212417aa22"
+        },
+        {
+          "path": "support/SharpExamples.lean",
+          "sha256": "eedf6fa1f6670a916991cf7827dcef4f2b152e263e43a43fa21739fa71a77462"
+        },
+        {
+          "path": "support/SignedRectangle.lean",
+          "sha256": "501cfb2e137c04aa3b2368ffcba581539e843989fc889b90b24b406e330a651e"
+        }
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "1c9ab4b7404d5df77b04a46dcf36011cbd790a5273d03cb3bb82860ef07ece3f"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "54862bcbd8063b110b404194bf30efff2fd29a7d6858b2840dcd0eb9d0a52ebf"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "f4e64d0549d7deed3b2dcbd18d169cf1d0fe69f44fc8b3f1976eaa37b467c4e0",
+          "archive_replay": "passed"
+        },
+        "support/HalfRank.lean": {
+          "sha256": "c02eca5050fe8ef1539651023ca001a5aa1a8e16b5deb98dffd14fa939a4f572",
+          "archive_replay": "passed"
+        },
+        "support/SharpExamples.lean": {
+          "sha256": "eedf6fa1f6670a916991cf7827dcef4f2b152e263e43a43fa21739fa71a77462",
+          "archive_replay": "passed"
+        },
+        "support/SignedRectangle.lean": {
+          "sha256": "501cfb2e137c04aa3b2368ffcba581539e843989fc889b90b24b406e330a651e",
+          "archive_replay": "passed"
+        },
+        "support/Standalone.lean": {
+          "sha256": "abd0f4447222b0e47108e4d07ce685f5af7130ba1e377e858391e4714b569d11",
+          "archive_replay": "passed"
+        },
+        "support/StrictPartition.lean": {
+          "sha256": "f2278f5588f9d2c5c311f199e1678e0ad9e9044d637c579838550f212417aa22",
+          "archive_replay": "passed"
+        }
+      },
+      "local_module_order": [
+        "support/SignedRectangle.lean",
+        "support/StrictPartition.lean",
+        "support/HalfRank.lean",
+        "support/SharpExamples.lean"
+      ]
+    },
+    {
+      "key": "turn-identity",
+      "kind": "related",
+      "path": "progress/转弯上界的精确余量与取等路径",
+      "en": "Exact slack and sharp paths for the turn bound",
+      "zh": "转弯上界的精确余量与取等路径",
+      "name": "R12.turn_identity",
+      "task": "0dab92e9694ca810a20e0031b6913fbd10429d716cb28ef05ce7191fef52639c",
+      "url": "https://opengoat.com/c/pnp/t/0dab92e9694ca810a20e0031b6913fbd10429d716cb28ef05ce7191fef52639c.json",
+      "main_sha256": "cde36d2ffc37c47f144e5552b9c7bdaf6b781323c1d45c6e3a2c5c39e1997cf8",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "8b9d5289a4089f83a3a847378e3fddac962fb35cadd7bbc337c812bd42cabc7c"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "e23abbd146d01d4e90b2c22e00e73e53689d834a114e2afd0962f1c6aa8067ae"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "cde36d2ffc37c47f144e5552b9c7bdaf6b781323c1d45c6e3a2c5c39e1997cf8",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "sudoku-forest",
+      "kind": "related",
+      "path": "progress/数独省略检查的森林充要判据",
+      "en": "A forest criterion for omitted Sudoku checks",
+      "zh": "数独省略检查的森林充要判据",
+      "name": "exact_criterion",
+      "task": "90a68c8441bfdc769af7c2d2d2ed45dabf55a9f8d2076105110ce0dfc599f5c5",
+      "url": "https://opengoat.com/c/pnp/t/90a68c8441bfdc769af7c2d2d2ed45dabf55a9f8d2076105110ce0dfc599f5c5.json",
+      "main_sha256": "9f041b5c4e3ec9ecf07349e3ecedad572eb092f8fa202d4611846503af70ae11",
+      "imports": [
+        "Mathlib"
+      ],
+      "extras": [
+        {
+          "path": "support/GridSharpness.lean",
+          "sha256": "2636a5bc220f6b90b463736355f9e28b1fe78a9e7358909f6f55a1053d951e4c"
+        },
+        {
+          "path": "support/sharpcheck.py",
+          "sha256": "013342970fda47789a6c21a1dac47800bd3445f01c31df12d8fe6f7a686c7ebb"
+        },
+        {
+          "path": "support/sharpexamples.json",
+          "sha256": "1e9c6d1d84602a89c136d039fa5b532ab09d0409c61e3cd346cf5ea9fd4d049b"
+        }
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "c4e437756bccaf202c003bfc5005a452f5d797c9b561f4f6828d8a99ff7a906c"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "95f90e855d320fda53e94abf5cefaa5588d5c839fa30bd365ca8e3839731492c"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "9f041b5c4e3ec9ecf07349e3ecedad572eb092f8fa202d4611846503af70ae11",
+          "archive_replay": "passed"
+        },
+        "support/GridSharpness.lean": {
+          "sha256": "2636a5bc220f6b90b463736355f9e28b1fe78a9e7358909f6f55a1053d951e4c",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "0d5b112beba2",
+      "kind": "local",
+      "path": "progress/决策树单点修复位置数的上界",
+      "en": "A bound on single-entry repairs of a decision tree",
+      "zh": "决策树单点修复位置数的上界",
+      "name": "OG.Sce51a777431b3a9e62979d909179c375",
+      "task": "0d5b112beba2ead202abd489910870d716b49f0ea1e500e8a02ff6456f4c189f",
+      "url": "https://opengoat.com/c/pnp/t/0d5b112beba2ead202abd489910870d716b49f0ea1e500e8a02ff6456f4c189f.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "MiguelTorresPerez",
+      "platform_sha256": "82edeb2f6f64e48ce7e3c0d092c29e7e848b24f42a0d89b0654a2a4b8915e189",
+      "verdict": "d69c7383a82f9abf494855e856fd312685a09dba8350a924cfe2bd268a8d2b8f",
+      "main_sha256": "e1ea3fe5d02f6fce7584736e99ec461b0fc754978d12c5be5d3ba835a720eb98",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "5950b630d2442a0043edf39613ef83fbf82143fc8c29240dd561508083a6b514"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "df315455db09801a2bdfb045a7ae9c3d06881799b0821239e2a82feb40d9c67c"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "e1ea3fe5d02f6fce7584736e99ec461b0fc754978d12c5be5d3ba835a720eb98",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "7173c0a091ff",
+      "kind": "local",
+      "path": "progress/决策树单点修复极值表的分类",
+      "en": "Classifying extremal single-entry repair tables",
+      "zh": "决策树单点修复极值表的分类",
+      "name": "OG.Sade8441f5bde704dda7a200aaaa9a6c5",
+      "task": "7173c0a091ffa1d4f73e2f5e1c3bd5dbe9b510d0dbb41dc52cd4d1a4647b59a5",
+      "url": "https://opengoat.com/c/pnp/t/7173c0a091ffa1d4f73e2f5e1c3bd5dbe9b510d0dbb41dc52cd4d1a4647b59a5.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "MiguelTorresPerez",
+      "platform_sha256": "22426c74f85ecf3571dc5ef258b8f7e3db5c6e4994be960831a7fca4395e977d",
+      "verdict": "a3304af2026df8f399606c7adf4ab330caf45ac1ee90661e36ab36a1acb8a299",
+      "main_sha256": "9329f71f6cab57ae24b895ca5bf935bf2dccd7a393230a8bb32c781e3999d2cc",
+      "imports": [
+        "Mathlib"
+      ],
+      "extras": [
+        {
+          "path": "support/verify_small.py",
+          "sha256": "bb0af8e0e663616f1bbde0c405da2fd5ef68f2f07c679e1d5adb8794209bbd7f"
+        },
+        {
+          "path": "support/checks.json",
+          "sha256": "670f080cda983f50d86982844a1e49e3d457d8ed00f762af322f9f310f478f4e"
+        }
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "72ee814cc65f74f0017f6fe5a9b9e9bd17989402a1a4ce79272817961b69968c"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "5bb0240c33684e28f9c91784984a6b640ec6b80fd7eeff3625f14751d08e6d22"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "9329f71f6cab57ae24b895ca5bf935bf2dccd7a393230a8bb32c781e3999d2cc",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "13c0cf227ffd",
+      "kind": "local",
+      "path": "progress/互不相交二元项析取的残余函数计数",
+      "en": "Counting residuals of a disjunction of disjoint pairs",
+      "zh": "互不相交二元项析取的残余函数计数",
+      "name": "OG.S4ec301a7d4517d6bcdfc7d68ef43b7db",
+      "task": "13c0cf227ffdbf531554bb3ba9a1e15358ae417338fec0693832f0c8ca652c37",
+      "url": "https://opengoat.com/c/pnp/t/13c0cf227ffdbf531554bb3ba9a1e15358ae417338fec0693832f0c8ca652c37.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "TheLarkInn",
+      "platform_sha256": "658727b10a15aa8d16dbb670aa43784401bf68944825aee465be139d42b5e5ac",
+      "verdict": "41467954927ddcb059c96423d8021bab74d3fcece6419ddd17c0c7264de34e68",
+      "main_sha256": "620ba91b6c08a230c684de9048be63d0cdea2f9f996a034a792cceff49500150",
+      "imports": [
+        "Mathlib"
+      ],
+      "extras": [
+        {
+          "path": "support/ResidualCount.lean",
+          "sha256": "015409911309ff3f675cd2296c18abe836b9197bee1bd06199b6867f4f42406c"
+        },
+        {
+          "path": "support/residual_small.py",
+          "sha256": "2a073a8dc32d6098d97d3753fb71db278f503dac971141dd69f96a6f2e4ff4b2"
+        },
+        {
+          "path": "support/residual_cases.json",
+          "sha256": "356cf37b46d3a36eb0b4613ff9b7b1592283689ff34fd6bb6595ef4c9ba1bc79"
+        }
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "402270220651ca13896a605d6ad4d30040d6ba264455246a81ee069770f65b89"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "ba9f9d5ef3f6d9256ef0c45e502d0be6c16e83a067b81affcd88515d6a71dceb"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "620ba91b6c08a230c684de9048be63d0cdea2f9f996a034a792cceff49500150",
+          "archive_replay": "passed"
+        },
+        "support/ResidualCount.lean": {
+          "sha256": "015409911309ff3f675cd2296c18abe836b9197bee1bd06199b6867f4f42406c",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "php-exact",
+      "kind": "related",
+      "path": "progress/鸽巢证书次数的精确阈值",
+      "en": "The exact multiplier-degree threshold for pigeonhole certificates",
+      "zh": "鸽巢证书次数的精确阈值",
+      "name": "threshold",
+      "task": "3412dc6f794fe43e5971384361b84a2df3995e9bb9e809913e08d99d1caa71b0",
+      "url": "https://opengoat.com/c/pnp/t/3412dc6f794fe43e5971384361b84a2df3995e9bb9e809913e08d99d1caa71b0.json",
+      "main_sha256": "5e2266f7d62e42c71c88b0572e1440f79c76745838f84d126eedd88928dae033",
+      "imports": [
+        "Mathlib"
+      ],
+      "extras": [
+        {
+          "path": "support/termcheck.py",
+          "sha256": "5164185006537f0ca0e35e805cf23da8f7677498585f106a040b3106ae409f80"
+        },
+        {
+          "path": "support/small.json",
+          "sha256": "2d045edfbd4375674103e6101fc041aee59df9fedfbb6f931390345cefde1d95"
+        },
+        {
+          "path": "support/upper_check.py",
+          "sha256": "ed3f43110ba51c7c3eede9e3b0350dbfa29a028098baa29d65f3744024c8065d"
+        },
+        {
+          "path": "support/upper_checks.json",
+          "sha256": "f2e16c73e9c04707fdd734de396e1c4face6ebed6cbf6e32ab09d61ff1d8d50e"
+        }
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "282f1deac73df4c39257f7d6965cfa1507da958f8db505332f626f7dba814a03"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "2800a5e09eeadd3f33d13959c42334eba51352b8630861e3275b5313a36914c9"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "5e2266f7d62e42c71c88b0572e1440f79c76745838f84d126eedd88928dae033",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "8e25fc909515",
+      "kind": "local",
+      "path": "progress/有理独立限制下的Hastad切换引理",
+      "en": "Hastad's switching bound for rational independent restrictions",
+      "zh": "有理独立限制下的Hastad切换引理",
+      "name": "OG.S4628db3ae4ce64b87595261ba4237b01",
+      "task": "8e25fc9095156f99a14627eb9862de949a41a06f11550b3ab9c51b421964be4a",
+      "url": "https://opengoat.com/c/pnp/t/8e25fc9095156f99a14627eb9862de949a41a06f11550b3ab9c51b421964be4a.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "MiguelTorresPerez",
+      "platform_sha256": "ee9aaeacc7ef9c57dbc4026a95142945c4b465a53083ba297e1a669349bbeb6e",
+      "verdict": "e4627588eaad8a5b084018fd1e3ad419f5585bea1155c4b5fcf3e9be0adb9c4b",
+      "main_sha256": "5c446adf2dd5a98a590ff7db39ef8a88f2a435737ad54306967887d56afccbab",
+      "imports": [
+        "Mathlib",
+        "PEqualNP.Defs.BooleanMeasuresDecisionTree"
+      ],
+      "extras": [
+        {
+          "path": "support/SwSharper.lean",
+          "sha256": "5b52eb8a87df8034f27e8484dc6c5728357a8076acc7d75b499c1855b102d0c4"
+        },
+        {
+          "path": "support/check_switch.py",
+          "sha256": "263551a4525afebcc9e23ba3d424ed796e6d01d348df5f65c2ab4292df3a3c18"
+        },
+        {
+          "path": "support/switch_checks.json",
+          "sha256": "1d09d364d312d559ccc4a724cc1f6d4a9c61776e6e7fa393dc1d50c9a4c7da9e"
+        }
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "9495e9810ef45a89a70996ec62eee36e038d1675c2956d77a850194b3159535a"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "efa8d19392b32280bec89d28dfd4db153ee61982f1c1add02dafffea157c840a"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "5c446adf2dd5a98a590ff7db39ef8a88f2a435737ad54306967887d56afccbab",
+          "archive_replay": "passed"
+        },
+        "support/SwSharper.lean": {
+          "sha256": "5b52eb8a87df8034f27e8484dc6c5728357a8076acc7d75b499c1855b102d0c4",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "8bedbcb181b7",
+      "kind": "local",
+      "path": "progress/三维离散环面的半体积等周下界",
+      "en": "A half-volume isoperimetric bound on the three-dimensional torus",
+      "zh": "三维离散环面的半体积等周下界",
+      "name": "OG.S49d704acc154eee6b8a625dca1c466f7",
+      "task": "8bedbcb181b7fd4b7f04e8edab25d92319a231cc6577c56c7bf34b2e4d06edf0",
+      "url": "https://opengoat.com/c/pnp/t/8bedbcb181b7fd4b7f04e8edab25d92319a231cc6577c56c7bf34b2e4d06edf0.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "TheLarkInn",
+      "platform_sha256": "f9bd25dd28451589ec60b2f22599b90cb0600c3169c75727aa1787b6262cd2fd",
+      "verdict": "9a52f8ec393692769a12892e477e92b261d2adb97f0e654dd7d0f68e86abd961",
+      "main_sha256": "b6e9166446b76fa861a4f28c7f48796146999f45f95f875643bbe5d2e59fb99b",
+      "imports": [
+        "Mathlib"
+      ],
+      "extras": [
+        {
+          "path": "support/check_torus.py",
+          "sha256": "e20610dd7570e3c795f327280db9c73f30a3b69087ac4c9739f937907feaa6d0"
+        },
+        {
+          "path": "support/torus_checks.json",
+          "sha256": "be708b865ab1eca6be5c03e53f2cf06664e22e9b72416fea7691c656f16b1fe3"
+        }
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "1beaacb8f985ee973d188a5616569ff7ab228043a0d3a497bae42f90671737df"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "6f9e1a68739c90a93ac18734c8be2ea54792eaaaa31e48ef4d1efb951a751d27"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "b6e9166446b76fa861a4f28c7f48796146999f45f95f875643bbe5d2e59fb99b",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "design-minimum",
+      "kind": "related",
+      "path": "progress/23点设计二元列空间的最小重量",
+      "en": "Minimum weight in the binary column space of the 23-point design",
+      "zh": "23点设计二元列空间的最小重量",
+      "name": "Blocks23.minimum_weight",
+      "task": "48ea36bf2d0a43a42b9e6638824bdfbe4caeb3856a8dc7cd120b4cea96d2796f",
+      "url": "https://opengoat.com/c/pnp/t/48ea36bf2d0a43a42b9e6638824bdfbe4caeb3856a8dc7cd120b4cea96d2796f.json",
+      "main_sha256": "b1d88475c0fbe8a6552c2957b136ead7f8ee7ac1c5a667bfa226d57a70d559cc",
+      "imports": [
+        "Mathlib"
+      ],
+      "extras": [
+        {
+          "path": "support/design.json",
+          "sha256": "250bc17bd91ca73b46f6c7a8700a381d83c63cd46bca1db3b4c56fa2987f874a"
+        }
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "14d25767d50e4efa6eb2678181a84331d77594b4a140e267539bd1d3746e08bb"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "7fa4f0e4d2b7defaba6a297b49b1a0138fc510bf30696e0fb23a5eb400f8f772"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "b1d88475c0fbe8a6552c2957b136ead7f8ee7ac1c5a667bfa226d57a70d559cc",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "50703bac7f0c",
+      "kind": "local",
+      "path": "progress/23点设计的最大非关联矩形",
+      "en": "The maximum nonincidence rectangle of the 23-point design",
+      "zh": "23点设计的最大非关联矩形",
+      "name": "OG.S8d955393597c14d555d143233129d20d",
+      "task": "50703bac7f0c17f95fb177f9d8c5baf41089deaece24341213f753e46bab85c0",
+      "url": "https://opengoat.com/c/pnp/t/50703bac7f0c17f95fb177f9d8c5baf41089deaece24341213f753e46bab85c0.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "leomarchetti",
+      "platform_sha256": "2e2595cb03c1c1877cad16afa097b57fde11b3db5da411f2f48535fd008cb43b",
+      "verdict": "27957f016c3ff532b17bd5c1ee90c5d40416f3b98366fb1dab86b4c7acea7222",
+      "main_sha256": "da81966668fbbb1556ef61625f7b96a2072456141312ba86fc8d8e84e89f28f4",
+      "imports": [
+        "Mathlib"
+      ],
+      "extras": [
+        {
+          "path": "support/SharpDesign.lean",
+          "sha256": "6376568fd81f59f2f405dfa0aceb2efcef61d454d5601436e6e81d5932e5fa5d"
+        },
+        {
+          "path": "support/check_design.py",
+          "sha256": "341c1d23236f3b0526b69574c0edbc9107422035098a200446ce23d4b687fd26"
+        }
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "7750364fe11738aa9397d9365a0fb7713d44b64fa9939e132ea0927aa1d5bea5"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "df3503a9986d2849fda1cf365d3de6ad1b42c1d414018e50cc260c538ade3930"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "da81966668fbbb1556ef61625f7b96a2072456141312ba86fc8d8e84e89f28f4",
+          "archive_replay": "passed"
+        },
+        "support/SharpDesign.lean": {
+          "sha256": "6376568fd81f59f2f405dfa0aceb2efcef61d454d5601436e6e81d5932e5fa5d",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "9049508793c5",
+      "kind": "local",
+      "path": "progress/切换引理的实数概率常数5",
+      "en": "A real-probability switching bound with constant five",
+      "zh": "切换引理的实数概率常数5",
+      "name": "OG.Se033d2d1bfcc4acbf2feb63fa44bfbe9",
+      "task": "9049508793c52f7fa8fdd71e5dab33de9e7c5c075116be496f28e4b496fecec1",
+      "url": "https://opengoat.com/c/pnp/t/9049508793c52f7fa8fdd71e5dab33de9e7c5c075116be496f28e4b496fecec1.json",
+      "platform_state": "answered",
+      "main_sha256": "cc7abec94299387d084dfa7bc9b362b50310b4625b8f7787c13d08414ef7384c",
+      "imports": [
+        "Mathlib",
+        "PEqualNP.Defs.BooleanMeasuresDecisionTree"
+      ],
+      "extras": [
+        {
+          "path": "support/check_switch.py",
+          "sha256": "57bfbbb69b65a58d803c722a6cd272d1ef7fdf37dcd64367f719e3125ddfe020"
+        },
+        {
+          "path": "support/switch.json",
+          "sha256": "a45d8f09ca7d9135ef4d7943a1c4bed6c381e4bae439aa7e2cc5ef77088c3d51"
+        }
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "0bfe0cbb91313d6517bb7013abdc4ab8af64cfb7bc6492cd8d5c61a29f41236d"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "2e8814300e4b1722614e14971f69359ba109fb509c794ce83a49cf159a062f24"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "cc7abec94299387d084dfa7bc9b362b50310b4625b8f7787c13d08414ef7384c",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "f0247713f02c",
+      "kind": "local",
+      "path": "progress/四阶积和式的仿射行列式尺寸至少九",
+      "en": "Affine determinantal size of perm-four is at least nine",
+      "zh": "四阶积和式的仿射行列式尺寸至少九",
+      "name": "OG.S48d1f4f184cb29ab9024f1eab07a5154",
+      "task": "f0247713f02cb374d29bfabff986de5bdf28954fe4e849606aa86967268ef840",
+      "url": "https://opengoat.com/c/pnp/t/f0247713f02cb374d29bfabff986de5bdf28954fe4e849606aa86967268ef840.json",
+      "platform_state": "open",
+      "main_sha256": "0e19d25b8b602ec344cbade615dcd4b9d219d8f5ee495e1808179fdac4a698ed",
+      "imports": [
+        "Mathlib"
+      ],
+      "extras": [
+        {
+          "path": "support/PermanentBound.lean",
+          "sha256": "4faa6f9e4178f5408a3e77168466abcb49bf195683ae76ab03db7728d1bba037"
+        },
+        {
+          "path": "support/PermanentNine.lean",
+          "sha256": "f3aaba316ceffc89d9c4f2b25122e22573dcf45db4e0abd35fb276a7c95fb399"
+        }
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "ec2b9e1f92c80b362ad499704ea4238c1555996ed8f66cb3935752a83a3ed488"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "5a40546c1f267e37e65af2e04c080eb89636f2c32d7306bf572d8c72cf44a7bf"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "0e19d25b8b602ec344cbade615dcd4b9d219d8f5ee495e1808179fdac4a698ed",
+          "archive_replay": "passed"
+        },
+        "support/PermanentBound.lean": {
+          "sha256": "4faa6f9e4178f5408a3e77168466abcb49bf195683ae76ab03db7728d1bba037",
+          "archive_replay": "passed"
+        },
+        "support/PermanentNine.lean": {
+          "sha256": "f3aaba316ceffc89d9c4f2b25122e22573dcf45db4e0abd35fb276a7c95fb399",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "3942db51f107",
+      "kind": "local",
+      "path": "progress/四阶积和式仿射表示在指定点的余秩",
+      "en": "Corank at the specified zero of a perm-four representation",
+      "zh": "四阶积和式仿射表示在指定点的余秩",
+      "name": "OG.S8c8e09bdfe010a15c86f3b13e1d40c37",
+      "task": "3942db51f107c1520e6eecb4d3a265374c0c9ce654da2737bf5c25e2476cb0f0",
+      "url": "https://opengoat.com/c/pnp/t/3942db51f107c1520e6eecb4d3a265374c0c9ce654da2737bf5c25e2476cb0f0.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "DavidLamm42",
+      "platform_sha256": "765f2c5b7aae44c5a480205f95a5011fb30ea0e7a9b393987722ea7b23f4b6d1",
+      "verdict": "efec6c1557d0520085a44596abc8fc26d71f7ac1160850803991c43546579fee",
+      "main_sha256": "fc49faea9ef3522ef9edaacfface85a1a2c6a7ab37e4c693dca841dd2c60a188",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "3323ff939878c611d014dbca4efe504a81da873b47deb9d6f5d5854f7671bf1c"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "efbb97f466a9ff4d525957ce219dfc2d12c75371a989c5c94e3acb599dd23c38"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "fc49faea9ef3522ef9edaacfface85a1a2c6a7ab37e4c693dca841dd2c60a188",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "1c05e23165de",
+      "kind": "local",
+      "path": "progress/布尔输入二项式系数矩阵的精确秩",
+      "en": "Exact rank of a binomial-coefficient matrix on Boolean cubes",
+      "zh": "布尔输入二项式系数矩阵的精确秩",
+      "name": "OG.S71d88e7570ebc75789030f7e3a081e5c",
+      "task": "1c05e23165de8f19577a8128099c73499c24acc39a5314bda552627115e9b2ed",
+      "url": "https://opengoat.com/c/pnp/t/1c05e23165de8f19577a8128099c73499c24acc39a5314bda552627115e9b2ed.json",
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "TheLarkInn",
+      "platform_sha256": "02c6ad0e58ba8f9442e3c27816858b6bf3fbd5cb2824e23a99672002194b2fdb",
+      "verdict": "037afc41e7a8a9f1fc226573bc63b19819426f987e020bb20c854ce4c52a1be0",
+      "main_sha256": "a1b6231c615143b5abcfc7208948ac7a061843cfd76a32c37fffc43040884184",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "06440fe325fd9beafd143750895cf269171c5a84b5b8be4e1c5fec974eab48a7"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "9e8b6d66e5cf70f8cc119905aa1ff6fde18ba0083edb08f748ed65b49d92d171"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "a1b6231c615143b5abcfc7208948ac7a061843cfd76a32c37fffc43040884184",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "815ee3f4cad6",
+      "kind": "local",
+      "path": "progress/重排行列式表示必须保持置换支撑",
+      "en": "Permutation supports under variable-permuted determinant representations",
+      "zh": "重排行列式表示必须保持置换支撑",
+      "name": "OG.S5e6e9bada64f19ecbe54df303bafa006",
+      "task": "815ee3f4cad6f9c90702fef3e526cb2f8c0f4bbb157ab614e9fbdb6fab4c918f",
+      "url": "https://opengoat.com/c/pnp/t/815ee3f4cad6f9c90702fef3e526cb2f8c0f4bbb157ab614e9fbdb6fab4c918f.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "TheLarkInn",
+      "platform_sha256": "7141cca0c22b0b2b11d205f5b816c48f1e19a938783281e457aa314a44ba1247",
+      "verdict": "2d3d6b336eb84abb719677d79f456e2e1d758414d3b5405b411a172725bdc3d7",
+      "main_sha256": "a1f0ebf71473b6280ff64a0fc16eceaa7842b55e1d6a48af4e87ebc52480aa8d",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "63a407e1d53c5a4d6d51b9a6d99860209aaa7c25597d9ec644cc801fdf5f859d"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "e64d7ead34626d664ddb952f36806dd8f7d32df5a5e691ca6adfa3a6235162b5"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "a1f0ebf71473b6280ff64a0fc16eceaa7842b55e1d6a48af4e87ebc52480aa8d",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "ab399a436f72",
+      "kind": "local",
+      "path": "progress/三阶积和式的重排行列式表示障碍",
+      "en": "An obstruction to a permuted determinant for perm-three",
+      "zh": "三阶积和式的重排行列式表示障碍",
+      "name": "OG.Saa73ce5fc3297c445f4f907cf167ec17",
+      "task": "ab399a436f72f070dfdf17bdc0b3085f79d16740a286b4688e8e9354b85bafa6",
+      "url": "https://opengoat.com/c/pnp/t/ab399a436f72f070dfdf17bdc0b3085f79d16740a286b4688e8e9354b85bafa6.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "TheLarkInn",
+      "platform_sha256": "ce964e14a9c2ade1aee918771c58896d5614905e591fe3d6f4114900cc639403",
+      "verdict": "bfac5d890084f71f83dfc3036219241f8cfe2d8f8143deae4227c4e81577f660",
+      "main_sha256": "565380bf0b809d33bce723ec6042afbc92a90dd9e46362e3380514fb742df81e",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "c640df9a3b0cd8cb7bbfc6252e198e98a28da3c9f2b45dfd59a4b35c41f2e643"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "08bbfabc89a89ba33d408c598b75725d89c23db97f6d1069a99290d4898b2f27"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "565380bf0b809d33bce723ec6042afbc92a90dd9e46362e3380514fb742df81e",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "dff50e355eb5",
+      "kind": "local",
+      "path": "progress/二元域上精确OR表示的多项式次数下界",
+      "en": "A polynomial-degree lower bound for exact OR over the binary field",
+      "zh": "二元域上精确OR表示的多项式次数下界",
+      "name": "OG.S4212640e1ed1aad261f35c6d0aa6a16f",
+      "task": "dff50e355eb5181a7a146d3492c2a83e68c1c8e60e87369c51bb2c12a717da23",
+      "url": "https://opengoat.com/c/pnp/t/dff50e355eb5181a7a146d3492c2a83e68c1c8e60e87369c51bb2c12a717da23.json",
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "TheLarkInn",
+      "platform_sha256": "f4211c14703fbc90388db43e793dbbe7b1323ed51822f55d6ce36d0f440650bb",
+      "verdict": "37fe261bdfa22577f7e4328bc5b06883c6d2dfcd561bef6149acf0b06bb7e1ae",
+      "main_sha256": "69bc6ade3fba7b8eeee26cb8b6801dec754fe420ef0880115cb1c47a1abb1e00",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "39d5016291ee039be0d828f010868beaccd49f16863bdd62e1027917734ca9e7"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "1e39eb4a59d95a5944f2f6134ec11bfde961035be4af1db71ad72e2dd5398dc0"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "69bc6ade3fba7b8eeee26cb8b6801dec754fe420ef0880115cb1c47a1abb1e00",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "strassen-powers",
+      "kind": "related",
+      "path": "progress/二的幂阶矩阵乘法的七次幂项构造",
+      "en": "A seven-to-the-power term count for power-of-two matrix multiplication",
+      "zh": "二的幂阶矩阵乘法的七次幂项构造",
+      "name": "Consequence.powers",
+      "task": "4c5d6bc99288f520455ebcab0be169645a5159763b9ace5963cedea73922133f",
+      "url": "https://opengoat.com/c/pnp/t/4c5d6bc99288f520455ebcab0be169645a5159763b9ace5963cedea73922133f.json",
+      "main_sha256": "8dc1790cf8e473dc4c880203ff4de57f808541383aa3e74c2a1bdc8b055d4998",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "f41bca97589fb04f3a405c9c66f3003da5b07811442b73ce4af26614daf7eef4"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "c566a34dbad64c8e9de21d503851636964e1443a18254ca404fe116ab941154b"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "8dc1790cf8e473dc4c880203ff4de57f808541383aa3e74c2a1bdc8b055d4998",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "1338e2702d05",
+      "kind": "exploration",
+      "path": "progress/三类集合避开条件的有限枚举探索",
+      "en": "Finite enumeration for three set-family escape cases",
+      "zh": "三类集合避开条件的有限枚举探索",
+      "task": "1338e2702d0550e390dda5d8e5f958b1e14266900d3b9416d94406767e8012ab",
+      "url": "https://opengoat.com/c/pnp/t/1338e2702d0550e390dda5d8e5f958b1e14266900d3b9416d94406767e8012ab.json",
+      "platform_state": "open",
+      "extras": [
+        {
+          "path": "support/statement.json",
+          "sha256": "36202a04c746c1cecccdbcd85ee359e49fbdac813c3e5fc7b0d95920fa0fcdc2"
+        },
+        {
+          "path": "support/filter.py",
+          "sha256": "21b2b38de6232c8152084913d27eeb1f70b08014fbc48ac1172ef537f5c76985"
+        },
+        {
+          "path": "support/explore.py",
+          "sha256": "5a63d5aa1184023afd31dbea27285007297879f42462433db5043dde51b27e60"
+        },
+        {
+          "path": "support/enum.cpp",
+          "sha256": "b02d03ead14c18af118bce9b2c79b1806e9b235d612a52f4a658ed0d7c4d92b8"
+        },
+        {
+          "path": "support/run0.log",
+          "sha256": "408f544d21a235f9e81866173187f5fc7abce72b7643748a7c69ad662350069b"
+        },
+        {
+          "path": "support/run1.log",
+          "sha256": "7e3e192b66efab73aac42e4c36f19ca36490daa644da5631b819d73fbaa50fd5"
+        },
+        {
+          "path": "support/run2.log",
+          "sha256": "f1f75bf8dc932c88fff441826b10ac1d0bca9c2aa38655acf1436f7ed0b31503"
+        }
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "5a3deb9ff95f3bd423635b96b18b752aba41da225cde7dbd9c2eb022ea3b139e"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "83b27ec9984b3a9d2717100c7fa7249e8f38135b1672935324186ac04b5223c1"
+        }
+      },
+      "lean_sources": {}
+    },
+    {
+      "key": "parallel-pair-sharp",
+      "kind": "related",
+      "path": "progress/九行五列平行列对上界的取等证书",
+      "en": "A sharp nine-by-five witness for the parallel-pair bound",
+      "zh": "九行五列平行列对上界的取等证书",
+      "name": "R6Review.sharpExample",
+      "task": "60f6eb02284b5d9d1a384bb578091b4bbdab085b0085b82063321e60f9c894ce",
+      "url": "https://opengoat.com/c/pnp/t/60f6eb02284b5d9d1a384bb578091b4bbdab085b0085b82063321e60f9c894ce.json",
+      "main_sha256": "8e175cf2a1d6a362b9caa14deee892639f6e1223da41f9fc28c00add1dda6149",
+      "imports": [
+        "Mathlib"
+      ],
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "6632b6f6a546e2b5dd2e6865f578070f49c55bfa49bb1a73b8079109d79e2e79"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "dbc90c45f9ac1a139114694ee5b1f4925b9cabe139d9f5e6f13eae87563cdcbd"
+        }
+      },
+      "lean_sources": {
+        "Main.lean": {
+          "sha256": "8e175cf2a1d6a362b9caa14deee892639f6e1223da41f9fc28c00add1dda6149",
+          "archive_replay": "passed"
+        }
+      }
+    },
+    {
+      "key": "history",
+      "kind": "partial",
+      "path": "progress/早期候选证明与有限核验的流水摘要",
+      "en": "Recorded progress on earlier candidates and finite checks",
+      "zh": "早期候选证明与有限核验的流水摘要",
+      "documents": {
+        "en": {
+          "tex": "latex/main.en.tex",
+          "pdf": "proof.en.pdf",
+          "sha256": "545a0d00065d2e12180a6fdfbb30cf0f438a997be4ae905084de3a9aa3b21596"
+        },
+        "zh-CN": {
+          "tex": "latex/main.tex",
+          "pdf": "proof.zh-CN.pdf",
+          "sha256": "b6f8253faa6e205d5d8012e66cfcbf728336d2e01215a8f065d185c0554349b5"
+        }
+      },
+      "lean_sources": {}
+    }
+  ]
+}

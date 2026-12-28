@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Corank at the specified zero of a perm-four representation}
+\hypersetup{pdftitle={Corank at the specified zero of a perm-four representation},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Assume $\operatorname{perm}_4(X)=\det(A+D(X))$ for all complex inputs. At the base matrix $M_0$ with top-left entry $-3$ and other entries one, $A+D(M_0)$ has rank $n-1$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{DavidLamm42}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Evaluate one directional slice}
+Perturb in the top-left unit direction. The six permutations using that entry contribute $-3+t$ each and the other eighteen contribute one each, giving exactly $6t$. The representation transfers this slice to a determinant.
+
+\subsection{Find an invertible one-column update}
+\nolinkurl{SmoothDet.vary} differentiates the permutation products and gets a sum of determinants of single-column replacements. The derivative is six, so some such replacement is invertible. The original matrix has determinant zero at $t=0$.
+
+\subsection{Project the kernel to one coordinate}
+A kernel vector with zero coordinate in the replaced column also lies in the kernel of the invertible replacement and is zero. Projecting the original kernel to that coordinate is injective. Its nonzero kernel has dimension one, and rank-nullity gives corank one.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S8c8e09bdfe010a15c86f3b13e1d40c37} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S8c8e09bdfe010a15c86f3b13e1d40c37 :
+    forall  (n : Nat) (A : Matrix (Fin n) (Fin n) Complex) (B : Fin 4  ->  Fin 4  ->  Matrix (Fin n) (Fin n) Complex), (forall  X : Matrix (Fin 4) (Fin 4) Complex, (sum  sigma : Equiv.Perm (Fin 4), prod  i, X i (sigma i)) = (A + sum  i, sum  j, X i j  *  B i j).det)  ->  let M0 : Matrix (Fin 4) (Fin 4) Complex := fun i j => if i = 0  /\  j = 0 then -3 else 1; (A + sum  i, sum  j, M0 i j  *  B i j).rank = n - 1
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{fc49faea9ef3522ef9edaacfface85a1a2c6a7ab37e4c693dca841dd2c60a188}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/3942db51f107c1520e6eecb4d3a265374c0c9ce654da2737bf5c25e2476cb0f0.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

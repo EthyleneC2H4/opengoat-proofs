@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{矩形叶的有符号和与预测错误}
+\hypersetup{pdftitle={矩形叶的有符号和与预测错误},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+设 $H_{xy}^2=s_i^2=1$，$E_i$ 为 $S_i\times T_i$ 中 $H_{xy}\ne s_i$ 的格数。则 $s_i\sum_{x\in S_i,y\in T_i}H_{xy}=|S_i||T_i|-2E_i$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{从平方条件提取符号}
+先固定 $i,x,y$。平方相等给出 $H_{xy}=s_i$ 或 $H_{xy}=-s_i$。在不同值分支，用 \nolinkurl{sq_eq_sq_iff_eq_or_eq_neg} 的析取排除第一项，得到相反符号。
+
+\subsection{逐格建立恒等式}
+令 $e_{xy}$ 为误差指示量。匹配分支中 $s_iH_{xy}=s_i^2=1$，另一分支为 $-s_i^2=-1$。两种情况合成 $s_iH_{xy}=1-2e_{xy}$，该等式就是文件中的 \nolinkurl{cell}。
+
+\subsection{交换标量与有限和}
+用 \nolinkurl{Finset.mul_sum} 把常数 $s_i$ 移入两重和，再用 \nolinkurl{Finset.sum_sub_distrib} 分成常数和与错误和。常数和恰为矩形基数。空行集或空列集时两边均为零。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.Sb990495f1efbf5c2cde4109467b66453}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sb990495f1efbf5c2cde4109467b66453 :
+    forall  (X I : Type) [Fintype X] [DecidableEq X] [Fintype I] (S T : I  ->  Finset X), forall  (H : X  ->  X  ->  Int) (s : I  ->  Int), (forall  x y, H x y ^ 2 = 1)  ->  (forall  i, s i ^ 2 = 1)  ->  forall  i, (s i * (sum  x  in  S i, sum  y  in  T i, H x y)) = ((S i).card : Int) * (T i).card - 2 * (sum  x  in  S i, sum  y  in  T i, (if H x y = s i then (0 : Int) else 1))
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{501cfb2e137c04aa3b2368ffcba581539e843989fc889b90b24b406e330a651e}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/f9b4b9b62ea44970b931f96ab102024c7efcd5997f3bf9712a123978efdf6c03.json}{题面及公开记录}. \href{https://opengoat.com/blob/501cfb2e137c04aa3b2368ffcba581539e843989fc889b90b24b406e330a651e}{公开原件}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Full Walsh-table rank from a scalar Gram matrix}
+\hypersetup{pdftitle={Full Walsh-table rank from a scalar Gram matrix},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+A rational matrix $T$ indexed by Boolean words has rank $2^k$ if $TT^{\mathsf T}=2^k I$. The supporting lemma works with any nonzero scalar in place of $2^k$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{willakone}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Assemble the Gram identity entrywise}
+Rewrite each given row dot product via \nolinkurl{Matrix.mul_apply}. Transposition accesses the second row and the result equals the corresponding entry of a scalar identity, yielding the matrix equality by extensionality.
+
+\subsection{Use the Gram rank as a lower bound}
+\nolinkurl{Matrix.rank_mul_le_left} gives $\operatorname{rank}(TT^{\mathsf T})\le\operatorname{rank}T$. A nonzero scalar preserves the rank of the identity, furnishing the index cardinality as a lower bound, while the column count gives the upper bound.
+
+\subsection{Specialize to Boolean words}
+The power $2^k$ is nonzero over the rationals and \nolinkurl{Fintype.card_fun} computes the Boolean-word cardinality. Specializing \nolinkurl{rank_from_gram} gives $2^k$.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S9dfa24b9c922d1d9adfced16122b5235} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S9dfa24b9c922d1d9adfced16122b5235 :
+    forall  (k : Nat) (table : Matrix (Fin k  ->  Bool) (Fin k  ->  Bool) Rat), (forall  row other, (sum  col, table row col * table other col) = if row = other then (2 : Rat)^k else 0)  ->  table.rank = 2^k
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{61795d5cd3e840da34634cba8a5506c1efb1df48a795b5f1f6ed50d1adfeb8e1}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/d185ddb8fd9069b1ebab3a77be27cf2de543b672531a5e3a2e377058883404ee.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{数独中省略的行列宫检查可恢复}
+\hypersetup{pdftitle={数独中省略的行列宫检查可恢复},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+对 $n^2$ 个符号的四指标数独，题面限制每个带最多漏一行、每个栈最多漏一列及一宫，并要求漏列所在的栈无漏宫。若其余检查均给单射，则全部行、列、宫均给单射。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{把一次组检查改写为满射}
+每组索引是 $\mathrm{Fin}(n)\times\mathrm{Fin}(n)$，符号类型是 $\mathrm{Fin}(n^2)$。同基数使单射也满射，故每个符号在每个已检查组中恰出现一次。\nolinkurl{Fintype.bijective_iff_injective_and_card} 完成该转换。
+
+\subsection{证明可转移的唯一性引理}
+\nolinkurl{GridRecovery.transfer} 固定一个符号，给每个源组选择它的唯一位置。把该位置投影到目标组下标。其他目标组的满射和缺失组中现有的见证合起来，使投影在 $\mathrm{Fin}(n)$ 上满射，故亦单射。若缺失组有两个相同符号位置，它们来自同一个源组，并因源组唯一性而相等。
+
+\subsection{依逻辑依赖恢复三类检查}
+先在有漏列的栈内使用全部已检查的宫补齐列。然后用完整的列恢复该栈的漏宫。最后用完整的宫补齐每个带的漏行。重排坐标时用 \nolinkurl{Equiv.prodComm} 保持单射。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S1cc7dbe8dae4f104a61c35949a7f8cb5}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S1cc7dbe8dae4f104a61c35949a7f8cb5 :
+    forall  (n : Nat) (g : Fin n  ->  Fin n  ->  Fin n  ->  Fin n  ->  Fin (n * n)) (R C D : Fin n  ->  Fin n  ->  Prop), let A := fun i a  =>  Function.Injective (fun p : Fin n  *  Fin n  =>  g i a p.1 p.2); let L := fun j b  =>  Function.Injective (fun p : Fin n  *  Fin n  =>  g p.1 p.2 j b); let B := fun j i  =>  Function.Injective (fun p : Fin n  *  Fin n  =>  g i p.1 j p.2); let U := fun H : Fin n  ->  Fin n  ->  Prop  =>  forall  i a b, H i a  ->  H i b  ->  a = b; U R  ->  U C  ->  U D  ->  (forall  j b i, C j b  ->  not  D j i)  ->  (forall  i a, not  R i a  ->  A i a)  ->  (forall  j b, not  C j b  ->  L j b)  ->  (forall  j i, not  D j i  ->  B j i)  ->  (forall  i a, A i a)  /\  (forall  j b, L j b)  /\  (forall  j i, B j i)
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{59a2f3736855e98bfd29abd82fc5d92e0a6c22b1d7ff0b20534cff21c557d6a1}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/90a68c8441bfdc769af7c2d2d2ed45dabf55a9f8d2076105110ce0dfc599f5c5.json}{题面及公开记录}. \href{https://opengoat.com/blob/59a2f3736855e98bfd29abd82fc5d92e0a6c22b1d7ff0b20534cff21c557d6a1}{公开原件}.
+\end{thebibliography}
+\end{document}

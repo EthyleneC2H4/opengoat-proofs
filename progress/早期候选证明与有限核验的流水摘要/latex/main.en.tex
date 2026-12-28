@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Recorded progress on earlier candidates and finite checks}
+\hypersetup{pdftitle={Recorded progress on earlier candidates and finite checks},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+This note collects earlier candidates for which the project log records an argument, counterexample, or local check. The evidence comes from the task cards, the contemporaneous records, and related archived lemmas.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Partial progress.
+
+The source evidence for these candidates consists of the project log and linked task statements. This note records the arguments at the scope supported by the available archive.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Union and moment estimates in finite geometry}
+In \nolinkurl{a5a3253529cf}, write the triple union as $(A\cup B)\cup(A\cup C)$ and use cardinality subadditivity. In \nolinkurl{ec6721f07e9c}, exchange the sums over rows, cells and rectangles to obtain the contribution $|G\cap R_i||C_i|$. For \nolinkurl{dc940ed0bcc1}, compute the moments $6s$ and $s^2+5s$ of the point multiplicities, apply Cauchy--Schwarz on the allowed points, and cancel $s>0$. \nolinkurl{37527602c525} uses checked incidence data and the slack at a specified vertical line to exclude a triple on one line.
+
+\subsection{Parallel pairs and two-colour coordinates}
+For \nolinkurl{90920db58af3} two disjoint parallel pairs already hit sixteen rows and a fifth column adds at least one. For \nolinkurl{0c1410112f88} the shared column makes three directions coincide, covering fifteen rows before the next adds at least two. \nolinkurl{4c283234029b} projects two-cell sets to the two covering rows and uses the extra column to force a collision, with transpose handling columns. \nolinkurl{5c64d0f2edfc} labels each column by a same-colour row pair and its colour. Seven columns share one of the six labels.
+
+\subsection{Permutations, weighted sums and covers}
+\nolinkurl{9b38f76a0473} uses a transposition of the output of permutation $j$ to equate the collision fibers. \nolinkurl{9d041dfa5ccf} identifies the independent label constraints with a finite product. \nolinkurl{98d1bdc251ed} translates overlapping blocks back by the inverse and obtains equal blocks, with transitivity giving coverage. \nolinkurl{b9f3cc1bf763} exchanges nonnegative weighted sums for an average-error bound. \nolinkurl{47d6d487ba4d} counts neighbors by an optional one-coordinate flip.
+
+\subsection{Counting budgets and small witnesses}
+\nolinkurl{056d2bcdcef6} fixes each word's unforced bits to construct a cylinder, and the first difference witnesses disjointness. \nolinkurl{2d10c18e428a} scales the block-cardinality bounds by $2^D$ to bound the union strictly below the universe. \nolinkurl{cfd85143cc81} unions constraints whose two endpoints occur within a footprint. \nolinkurl{99bc66cf25ee} uses finite computation on the $210$ six-edge sets on five points and the associated masks.
+
+\subsection{Circuit concatenation and local Boolean invariants}
+\nolinkurl{36dad878fb4a} reindexes gates across insertion and proves lookup consistency by \nolinkurl{foldl} induction, including the out-of-range default. \nolinkurl{1fc677c18b55} applies the same concatenation idea to the shared-input XOR list. \nolinkurl{90e9f337bc66} uses cofactor induction maintaining monotonicity and the constant branch. \nolinkurl{8e36e4378193} uses the possible outputs of a zero-gate circuit to give a counterexample.
+
+\subsection{Algebraic checks and elementary counterexamples}
+\nolinkurl{d178ea536e13} uses an augmented matrix and two Laplace expansions for the rank-one perturbation identity. \nolinkurl{fd1c046d0f0e} takes an orthonormal basis of the span of the test vectors, with dimension bounded by the generator count. \nolinkurl{26c95ffcabfd} supplies a weighted-incidence double-counting lemma. \nolinkurl{cf512471fcf5} obtains a contradictory count from two union covers. \nolinkurl{73cf8e08f2e7} deduces the block-midpoint distance from division with remainder.
+
+\subsection{Retain concrete failed cases}
+The record for \nolinkurl{ed502617b4c5} gives a small integer assignment satisfying the hypotheses and failing the final equation. \nolinkurl{56781814c37a} uses a one-dimensional loop and flip to test injectivity of an unrestricted projection. \nolinkurl{0a59d7aa8019} records the five-element set $\{0,5,6,7,8\}$ with two points having no private neighbors.
+
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{ref0} \href{https://opengoat.com/c/pnp/t/d178ea536e13fc4d372c9814ebd06138b5117262dccb3799e908b8b6d0a5a5bf.json}{d178ea536e13}.
+\bibitem{ref1} \href{https://opengoat.com/c/pnp/t/a5a3253529cf322a6751f7923db17bbe0b7319b4340e54650ff7fb33c3407f60.json}{a5a3253529cf}.
+\bibitem{ref2} \href{https://opengoat.com/c/pnp/t/ec6721f07e9ce238cddc0fe2c3ac09a3d64c187b42274091212be3495cbb5931.json}{ec6721f07e9c}.
+\bibitem{ref3} \href{https://opengoat.com/c/pnp/t/dc940ed0bcc1.json}{dc940ed0bcc1}.
+\bibitem{ref4} \href{https://opengoat.com/c/pnp/t/37527602c5256ec7a44768b806f7c83141e5be5f0dc81a7a0afa31ef61f67541.json}{37527602c525}.
+\bibitem{ref5} \href{https://opengoat.com/c/pnp/t/9b38f76a04734ab1bad242c07d366c5892758978c813b80255022466cc8bcb46.json}{9b38f76a0473}.
+\bibitem{ref6} \href{https://opengoat.com/c/pnp/t/9d041dfa5ccf774b5aff1830761cde8fec452eb1d6ede1cb9720eb4b8e35aa86.json}{9d041dfa5ccf}.
+\bibitem{ref7} \href{https://opengoat.com/c/pnp/t/36dad878fb4ae070884be5fd56c20dda97030c14ae609e0a646487eaa47bbc02.json}{36dad878fb4a}.
+\bibitem{ref8} \href{https://opengoat.com/c/pnp/t/b9f3cc1bf76328b76ff49b7d34defd7705398f4bdf0c8d503f5c2641b628b164.json}{b9f3cc1bf763}.
+\bibitem{ref9} \href{https://opengoat.com/c/pnp/t/47d6d487ba4d89b12800d1c1359a056e9ea43d6590a66494d8730b2f07f0297a.json}{47d6d487ba4d}.
+\bibitem{ref10} \href{https://opengoat.com/c/pnp/t/056d2bcdcef61af3303d023ed493f327f572bc1913b3dc99d1c3a059bfcfc4a9.json}{056d2bcdcef6}.
+\bibitem{ref11} \href{https://opengoat.com/c/pnp/t/26c95ffcabfdfea612b678c384e85323acadbcd9ed557bc756bf2f1e7f3ff2d1.json}{26c95ffcabfd}.
+\bibitem{ref12} \href{https://opengoat.com/c/pnp/t/98d1bdc251eded267f86ed90adf4a38d26110a0b94f88e062564e8d19ded417f.json}{98d1bdc251ed}.
+\bibitem{ref13} \href{https://opengoat.com/c/pnp/t/1fc677c18b559b607bb84e2e93bbd21bef2825e7a110c54f770c4f88fed23fda.json}{1fc677c18b55}.
+\bibitem{ref14} \href{https://opengoat.com/c/pnp/t/2d10c18e428ad14308d20dd1531ad6e2538e09b8a1484ac99c3798195e9eff3f.json}{2d10c18e428a}.
+\bibitem{ref15} \href{https://opengoat.com/c/pnp/t/cf512471fcf55034e53146c6687c2486a01749fac69f1ca14891debcb6cef9ac.json}{cf512471fcf5}.
+\bibitem{ref16} \href{https://opengoat.com/c/pnp/t/fd1c046d0f0e8ac50f57c82831b2eb7d35dac0db5efeac61c6fd8ca14228df98.json}{fd1c046d0f0e}.
+\bibitem{ref17} \href{https://opengoat.com/c/pnp/t/90920db58af3796534c1e82ea9187e2b083d2d7a420f05cea8a38b350d37c30c.json}{90920db58af3}.
+\bibitem{ref18} \href{https://opengoat.com/c/pnp/t/0c1410112f88404ba19f785a3965fa98d75c84c6b2f898056af6c06d5c8a7324.json}{0c1410112f88}.
+\bibitem{ref19} \href{https://opengoat.com/c/pnp/t/4c283234029b07c1b4496bd969c5c2bb1fceef45d6d3399c8cc2df3040cd21f0.json}{4c283234029b}.
+\bibitem{ref20} \href{https://opengoat.com/c/pnp/t/90e9f337bc662561a9f936b17c915fed035814e364d7c4769271d1698fbb287d.json}{90e9f337bc66}.
+\bibitem{ref21} \href{https://opengoat.com/c/pnp/t/5c64d0f2edfcf68dd685e589d1a1b607777a9f7e353f64dbd96655f7f96ff386.json}{5c64d0f2edfc}.
+\bibitem{ref22} \href{https://opengoat.com/c/pnp/t/cfd85143cc810f200f5aca782803fe3de1ba4cc790da3232b14483acb8a1b706.json}{cfd85143cc81}.
+\bibitem{ref23} \href{https://opengoat.com/c/pnp/t/99bc66cf25eec37dd26f20985916ad0aac1491121fd9321b7500060ed1a734ef.json}{99bc66cf25ee}.
+\bibitem{ref24} \href{https://opengoat.com/c/pnp/t/73cf8e08f2e7a337605912b151bbd8586cd7a93c4da562b7f5463d95651157b0.json}{73cf8e08f2e7}.
+\bibitem{ref25} \href{https://opengoat.com/c/pnp/t/ed502617b4c55785ea09a09c2b019530827ea99295bd36625c7eec7b6ee35c0a.json}{ed502617b4c5}.
+\bibitem{ref26} \href{https://opengoat.com/c/pnp/t/56781814c37ad151b7a2ebfdbb9a63463491b1cebec73d6b242461b3eb781cf1.json}{56781814c37a}.
+\bibitem{ref27} \href{https://opengoat.com/c/pnp/t/8e36e437819364fd613c66176b89603c84e9c01287849847b52c34f720f2db5f.json}{8e36e4378193}.
+\bibitem{ref28} \href{https://opengoat.com/c/pnp/t/0a59d7aa8019a15f406b7e9075eb7ba61af2f18193dbdf14ba670bbd583b0111.json}{0a59d7aa8019}.
+\end{thebibliography}
+\end{document}

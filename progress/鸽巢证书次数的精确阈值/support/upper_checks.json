@@ -1,0 +1,50 @@
+[
+  {
+    "holes": 0,
+    "max_row_degree": 0,
+    "row_terms": 1,
+    "collision_terms": 0,
+    "constant_term": 1,
+    "other_nonzero_terms": 0
+  },
+  {
+    "holes": 1,
+    "max_row_degree": 1,
+    "row_terms": 2,
+    "collision_terms": 1,
+    "constant_term": 1,
+    "other_nonzero_terms": 0
+  },
+  {
+    "holes": 2,
+    "max_row_degree": 2,
+    "row_terms": 7,
+    "collision_terms": 8,
+    "constant_term": 1,
+    "other_nonzero_terms": 0
+  },
+  {
+    "holes": 3,
+    "max_row_degree": 3,
+    "row_terms": 40,
+    "collision_terms": 81,
+    "constant_term": 1,
+    "other_nonzero_terms": 0
+  },
+  {
+    "holes": 4,
+    "max_row_degree": 4,
+    "row_terms": 341,
+    "collision_terms": 1024,
+    "constant_term": 1,
+    "other_nonzero_terms": 0
+  },
+  {
+    "holes": 5,
+    "max_row_degree": 5,
+    "row_terms": 3906,
+    "collision_terms": 15625,
+    "constant_term": 1,
+    "other_nonzero_terms": 0
+  }
+]

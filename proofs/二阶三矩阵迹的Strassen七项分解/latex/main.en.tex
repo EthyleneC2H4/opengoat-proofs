@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Strassen's seven-term decomposition of a 2-by-2 trace}
+\hypersetup{pdftitle={Strassen's seven-term decomposition of a 2-by-2 trace},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Over the rational polynomial ring, $T=\operatorname{tr}(XYZ)=\sum_{i,j,k<2}X_{ij}Y_{jk}Z_{ki}$ is a sum of seven products of three linear forms.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Represent linear forms by coefficient vectors}
+Index the variables by $\mathrm{Fin}(3)\times\mathrm{Fin}(2)\times\mathrm{Fin}(2)$. \nolinkurl{e} is a unit coefficient vector and \nolinkurl{lin} sends a vector to its linear polynomial. \nolinkurl{lin_e}, \nolinkurl{lin_add} and \nolinkurl{lin_sub} expand the vector operations.
+
+\subsection{Supply the seven explicit witnesses}
+\nolinkurl{coeff} is a seven-row table of vectors. The first row gives $(X_{00}+X_{11})(Y_{00}+Y_{11})(Z_{00}+Z_{11})$. The second gives $(X_{10}+X_{11})Y_{00}(Z_{01}-Z_{11})$. The last five rows use the same variable groups. The transpose order in the third group comes from $\operatorname{tr}(WZ)=\sum_{i,k}W_{ik}Z_{ki}$.
+
+\subsection{Verify the polynomial identity}
+Supply \nolinkurl{coeff} as the existential witness. Unroll the finite sums and products via \nolinkurl{Fin.sum_univ_succ} and \nolinkurl{Fin.prod_univ_three} and simplify the linear forms. \nolinkurl{ring} checks that all coefficients agree.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S22024a9dbe0496e34ad046223c9199fd} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S22024a9dbe0496e34ad046223c9199fd :
+    let T : MvPolynomial (Fin 3  *  Fin 2  *  Fin 2) Rat := sum  i : Fin 2, sum  j : Fin 2, sum  k : Fin 2, MvPolynomial.X (0, i, j) * MvPolynomial.X (1, j, k) * MvPolynomial.X (2, k, i); let TC : MvPolynomial (Fin 3  *  Fin 2  *  Fin 2) Complex := sum  i : Fin 2, sum  j : Fin 2, sum  k : Fin 2, MvPolynomial.X (0, i, j) * MvPolynomial.X (1, j, k) * MvPolynomial.X (2, k, i);
+
+    exists  c : Fin 7  ->  Fin 3  ->  (Fin 3  *  Fin 2  *  Fin 2  ->  Rat), T = sum  l, prod  m, sum  v, MvPolynomial.C (c l m v) * MvPolynomial.X v
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{8bacd5a75f3d3b387045fca1b31a2d281c7e24fd37e472fd3990b03371dcaea7}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/e9d76e63fdc35f69ac25e95704b20e6427e03fa716045576e85cd4d6244c4eac.json}{Task statement and public record}. \href{https://opengoat.com/blob/8bacd5a75f3d3b387045fca1b31a2d281c7e24fd37e472fd3990b03371dcaea7}{Public source artifact}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,58 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{加权坐标乘积中提取非零项}
+\hypersetup{pdftitle={加权坐标乘积中提取非零项},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+在域 $K$ 上设 $a$ 的系数 $c_a\ne0$。每个坐标 $t$ 的加权和在 $a$ 上等于 $1$，而每个 $i\ne a$ 至少有一坐标上的加权和等于 $0$。存在一次选择 $f:T\to X$ 使 $\sum_i c_i\prod_t E(t,f(t),i)\ne0$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{孤立指定下标}
+引入 $U_{ti}=\sum_x w(t,x)E(t,x,i)$。在 $\sum_i c_i\prod_t U_{ti}$ 中，目标项贡献 $c_a$。对其余项，由零坐标以及 \nolinkurl{Finset.prod_eq_zero} 得乘积为零。
+
+\subsection{把乘积展开为选择函数之和}
+\nolinkurl{Fintype.prod_sum} 将每个坐标独立求和的乘积改写为对所有 $f:T\to X$ 的和。\nolinkurl{Finset.prod_mul_distrib} 提取 $\prod_t w(t,f(t))$，然后交换 $i$ 和 $f$ 的有限和。
+
+\subsection{反证收尾}
+若所有 $f$ 的未加权和都为零，展开后每项也为零，与先算出的 $c_a\ne0$ 冲突。有限空积按 $1$ 处理，论证由原量词覆盖。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.Sba9d97c0ffcbec4dfcc6d3d736a73094}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sba9d97c0ffcbec4dfcc6d3d736a73094 :
+    forall  (I T X K : Type) [Fintype I] [Fintype T] [DecidableEq T] [Fintype X]
+      [Field K] (a : I) (c : I  ->  K) (E : T  ->  X  ->  I  ->  K) (w : T  ->  X  ->  K),
+      c a  !=  0  ->  (forall  t, (sum  x, w t x * E t x a) = 1)  ->
+      (forall  i, i  !=  a  ->  exists  t, (sum  x, w t x * E t x i) = 0)  ->
+      exists  f : T  ->  X, (sum  i, c i * prod  t, E t (f t) i)  !=  0
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{22884e882882f3f9ef440e702a7f9b59506f972a2fd05fadac48f608b20772cb}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/4227af390a80c0f49892919dee907c8dac44f0774922dd848156e7870ca2bbda.json}{题面及公开记录}. \href{https://opengoat.com/blob/22884e882882f3f9ef440e702a7f9b59506f972a2fd05fadac48f608b20772cb}{公开原件}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{两行指定矩阵对秩一逼近的精确距离}
+\hypersetup{pdftitle={两行指定矩阵对秩一逼近的精确距离},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+在列集 $T$ 上固定两行，任意两列对应的 $2\times2$ 余子式非零。任意补全矩阵与任意外积的错位数均大于 $s$，当且仅当 $|T|\ge s+2$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{NathanNT}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{把错位按列投影}
+对任意补全和外积，取错位格集 $E$，再投影到列集 $B$。在 $T\setminus B$ 上两行都符合外积。若该集合有两个不同列，对应余子式因外积分解为零，违反前提。故 $|E|\ge|B|\ge|T|-1$。
+
+\subsection{用枢轴列构造最省错位的补全}
+若所有指定格都为零，零补全直接使全称下界失效。否则选一个非零指定条目作为枢轴，以该列的两行取值构造 $u$，再用枢轴所在行除以该枢轴值构造 $v$。未指定位置统一填零。
+
+\subsection{找出所有可能错位的位置}
+枢轴列与枢轴行均完全匹配，剩余错位只可能在另一指定行及 $T$ 去掉枢轴列的部分。\nolinkurl{pivot} 用有限集包含把错位数压至 $|T|-1$，与前向估计吻合。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S4c19fb6a0e73106a5ba7cf6244adceda}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S4c19fb6a0e73106a5ba7cf6244adceda :
+    forall  (F : Type) [Field F] [DecidableEq F] (n : Nat) (A : Matrix (Fin n) (Fin n) F) (i k : Fin n) (T : Finset (Fin n)) (s : Nat), i  !=  k  ->  (forall  j  in  T, forall  l  in  T, j  !=  l  ->  A i j * A k l  !=  A k j * A i l)  ->  ((forall  (M : Matrix (Fin n) (Fin n) F), (forall  j  in  T, M i j = A i j  /\  M k j = A k j)  ->  forall  u v : Fin n  ->  F, s < (Finset.univ.filter (fun p : Fin n  *  Fin n => M p.1 p.2  !=  u p.1 * v p.2)).card)  <->  s + 2  <=  T.card)
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{17a8262439f435fdd5cb60b8e67f949968a4bafd22b99a78a829c45588a557a5}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/f158db437ceccc46e7ed03f564f8129a15d71ffaac1904db23bf6e9567720325.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{按函数像去重保持可达值}
+\hypersetup{pdftitle={按函数像去重保持可达值},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+设 $R$ 从 $L$ 中删去所有 $f(y)=f(x)$ 的元素。对每个 $z$，$z\in f(x::R)$ 当且仅当 $z\in f(x::L)$，这里 $f$ 逐项作用于列表。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{展开列表成员关系}
+用 \nolinkurl{List.map_cons}、\nolinkurl{List.mem_cons} 和 \nolinkurl{List.mem_map}，把成员关系写成 $z=f(x)$ 或存在尾部原像。\nolinkurl{List.mem_filter} 为筛过的见证加上 $f(y)\ne f(x)$。
+
+\subsection{从筛后传回原列表}
+若命中表头，直接传回。若命中尾部，取同一个 $y$，保留其在 $L$ 中的成员关系与 $f(y)=z$ 即可。
+
+\subsection{按目标值恢复被删见证}
+反方向在尾部命中时对 $z=f(x)$ 分类。等号分支改用表头，另一分支由 $f(y)=z$ 得 $f(y)\ne f(x)$，从而 $y\in R$。这一步使用的是列表成员谓词。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S53998a69e619504feb666b5e81c3d0b4}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S53998a69e619504feb666b5e81c3d0b4 :
+    open PEqualNP.Library.Encodings in
+    forall  (f : List Bool  ->  List Bool), let C := fun x => frame x ++ frame (f x); forall  (L : List (List Bool)) (x : List Bool), let R := L.filter (fun y => decide (f y  !=  f x)); forall  z : List Bool, z  in  (x :: R).map f  <->  z  in  (x :: L).map f
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}, \nolinkurl{PEqualNP.Defs.Encodings}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{3d3b81c9edd83a04d8c4583efe021aafccf24d9801dce21260dca0da4a1d2d59}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/43a0a28e2511c195ed4455cca66cfa6fdd1e2d54c59b4453956c18312f24ad02.json}{题面及公开记录}. \href{https://opengoat.com/blob/3d3b81c9edd83a04d8c4583efe021aafccf24d9801dce21260dca0da4a1d2d59}{公开原件}.
+\end{thebibliography}
+\end{document}

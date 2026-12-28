@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{对角双交见证的欺骗集大小界}
+\hypersetup{pdftitle={对角双交见证的欺骗集大小界},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+设每个 $D_i\cap M_i$ 至少含两个不同有序点对，且 $i\ne j$ 时两个交叉交集至少有一个基数至多一。则指标数至多为 $n^4$，其中点对取自 $[n]\times[n]$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{koolkao}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{为每个指标选择两个原子}
+由 \nolinkurl{Finset.one_lt_card} 选取互异的 $a_i,b_i$，二者同时属于 $D_i$ 与 $M_i$。以 $(a_i,b_i)$ 编码指标 $i$。
+
+\subsection{碰撞迫使两个交叉交集同时过大}
+两个指标若同码，两个见证均落在 $D_i\cap M_j$ 及 $D_j\cap M_i$。其互异性使两个交叉交集基数都大于一，与题面析取冲突。
+
+\subsection{计算编码空间的大小}
+编码映射单射，目标类型是 $([n]\times[n])^2$。由有限类型积的基数得到 $n^4$ 的上界，无需额外结构。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S27efe618c4c1c9a61a0177f1dd938517}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S27efe618c4c1c9a61a0177f1dd938517 :
+    forall  (n k : Nat) (D M : Fin k  ->  Finset (Fin n  *  Fin n)), (forall  i, 1 < (D i  inter  M i).card)  ->  (forall  i j, i  !=  j  ->  (D i  inter  M j).card  <=  1  \/  (D j  inter  M i).card  <=  1)  ->  k  <=  n^4
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{70916ea7c7df977c03a65139ca046fe69a2c7d88c4ae079c9f73a9611f7d474d}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/6fd1cb7ea6acc5964fe27a5982e409cd9333bfd5ce70937b4e1bcd1c96ab47cc.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

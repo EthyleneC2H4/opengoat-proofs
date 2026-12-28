@@ -1,0 +1,6 @@
+{
+  "task": "1338e2702d0550e390dda5d8e5f958b1e14266900d3b9416d94406767e8012ab",
+  "url": "https://opengoat.com/c/pnp/t/1338e2702d0550e390dda5d8e5f958b1e14266900d3b9416d94406767e8012ab.json",
+  "statement": "open Finset in\n∀ X Y Z : Fin 5 → Finset (Fin 12),\nlet d (U : Fin 5 → Finset (Fin 12)) : Finset (Fin 12) := univ.filter fun k => ∀ i, k ∉ U i\nlet hit (U V W : Fin 5 → Finset (Fin 12)) := ∀ i, U i ∩ d V ≠ ∅ ∧ U i ∩ d W ≠ ∅\n(d X = {0,1,10,11} ∧ d Y = {6,7,8,9,11} ∧\n d Z ∈ ([{2,3,4,5,10},{3,4,5,9,10},{4,5,8,9,10}] : List (Finset (Fin 12)))) →\nhit X Y Z → hit Y X Z → hit Z X Y →\nlet escapes (U : Fin 5 → Finset (Fin 12)) (i : Fin 5) (B : Finset (Fin 12)) :=\n  ∀ p, p ≠ i → ¬ U p ⊆ B\n(∀ j k, escapes Y j (Y j ∪ Z k) ∧ escapes Z k (Y j ∪ Z k)) →\nlet separates i j k :=\n  let B := X i ∪ (Y j ∪ Z k)\n  escapes X i B ∧ escapes Y j B ∧ escapes Z k B\n∃ T : Finset (Fin 5), T.card = (if d Z = {4,5,8,9,10} then 3 else 2) ∧\n ∀ L : Fin 5 → Fin 5 → Fin 5,\n  (∀ i ∈ T, ∀ j k, L i j = L i k → j = k) →\n  (∀ j, ∀ i ∈ T, ∀ k ∈ T, L i j = L k j → i = k) →\n  ∃ i ∈ T, ∃ j, ¬ separates i j (L i j)",
+  "status": "computational exploration only, not submitted"
+}

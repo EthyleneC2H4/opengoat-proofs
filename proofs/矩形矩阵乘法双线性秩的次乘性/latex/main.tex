@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{矩形矩阵乘法双线性秩的次乘性}
+\hypersetup{pdftitle={矩形矩阵乘法双线性秩的次乘性},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+记 $\mathrm{BR}(n,m,p,r)$ 表示有理矩阵乘法有 $r$ 项的双线性算法。若两个尺寸组分别有 $r,r'$ 项，则积尺寸 $(nn',mm',pp')$ 有 $rr'$ 项的构造。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{沿积指标重排输入}
+\nolinkurl{finProdFinEquiv} 将巨矩阵行列号分成内外对。固定次指标 $(i',j')$ 后，\nolinkurl{block} 读出一个 $n\times m$ 矩阵。对各小块应用外层线性式 $u_s$，得到一个 $n'\times m'$ 网格。这是 \nolinkurl{grid} 定义的线性映射，线性性逐项核验。
+
+\subsection{组合线性式和输出系数}
+对每对项 $(s,t)$，输入侧取 $u'_t\circ\operatorname{grid}(u_s)$ 与 $v'_t\circ\operatorname{grid}(v_s)$。输出用 \nolinkurl{out} 读取 $w_s$、$w'_t$ 的两个相应条目相乘。用 $\mathrm{Fin}(rr')$ 与项对等价编号。
+
+\subsection{逐输出项验证矩阵等式}
+展开大矩阵乘法的求和，先对外层块使用第一个算法，再交换 $s$ 与内层乘法下标 $j'$ 的和。此时对每个 $s$ 出现一个网格矩阵乘积，应用第二个算法。最后规范化标量因子。有限等价覆盖了尺寸为零的情形。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.Scce617b87579554ea1de8d841f12e92c}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Scce617b87579554ea1de8d841f12e92c :
+    let BR : Nat  ->  Nat  ->  Nat  ->  Nat  ->  Prop := fun n m p r => exists  (u : Fin r  ->  Matrix (Fin n) (Fin m) Rat  -> l[Rat] Rat) (v : Fin r  ->  Matrix (Fin m) (Fin p) Rat  -> l[Rat] Rat) (w : Fin r  ->  Matrix (Fin n) (Fin p) Rat), forall  A B, A * B = sum  i, (u i A * v i B)  *  w i; forall  n m p r n' m' p' r' : Nat, BR n m p r  ->  BR n' m' p' r'  ->  BR (n * n') (m * m') (p * p') (r * r')
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{45b4afe58d556172d94771d727e4fd3ce8c066120e02cbfe1e695a4de00199cd}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/4c5d6bc99288f520455ebcab0be169645a5159763b9ace5963cedea73922133f.json}{题面及公开记录}. \href{https://opengoat.com/blob/45b4afe58d556172d94771d727e4fd3ce8c066120e02cbfe1e695a4de00199cd}{公开原件}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{封闭行集的加权计数上界}
+\hypersetup{pdftitle={封闭行集的加权计数上界},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+设 $S$ 是大小 $5$ 至 $9$ 的封闭行集，$T$ 为其公共零列。对每个 $j\in T$，令 $n_j$ 计数不同于 $j$ 且在 $j$ 之外的入射点都落入 $S$ 的列。则 $8|S|+6|T|+\sum_{j\in T}(n_j+\min(n_j,1))\le102$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{把收费与多点直线关联}
+\nolinkurl{charges} 是 $n_j$ 的有限集。两条不同直线至多有一个交点，故每个被计数的列至少在 $S$ 中命中四点，属于 \nolinkurl{heavy}。令其总数为 $h$，则记号 \nolinkurl{fee} 在每列至多为 $h+1$，且 $h=0$ 时整项为零。
+
+\subsection{把二次矩转成计数约束}
+若 $t_j$ 记一条线命中的点数，按 $t_j=0$、$1\le t_j\le3$、$t_j\ge4$ 验证 $3t_j+2\mathbf1_{t_j=0}+6\mathbf1_{t_j\ge4}\le t_j^2+2$。\nolinkurl{moment} 对三十列求和，并用 $\sum t_j=6r$、$\sum t_j^2=r^2+5r$。
+
+\subsection{用封闭性恢复几何结构}
+若有一条多点直线，\nolinkurl{project} 按其平行线与穿过遗漏点的直线分组。逐组交点计数推动 $r+5c\le25$ 或 $r=4+mn,\ c+m+n=9$。$m,n$ 均至多为四，给出 $r=8,c=5,h=1$ 的特殊分支。
+
+\subsection{处理特殊三元组并代入}
+\nolinkurl{budget} 证明特殊分支至少有一列的收费为零，所以收费总和至多 $2c-2$。其他有多点直线的分支使用 $c(h+1)$，由 \nolinkurl{calcBound} 的有限整数核验完成。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S5c0b2ad18b0eb193ecdfb14b9a38de22}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S5c0b2ad18b0eb193ecdfb14b9a38de22 :
+    let M : List Nat := [34636833,35719234,37884036,42213640,50872848,69345793,71581730,76022852,83921032,68227344,138938625,142643714,151068708,135413832,136578192,276906113,285345026,269748740,271061032,272670800,553914433,538452098,539017476,541132296,545392688]; let z : Fin 25  ->  Fin 30  ->  Prop := fun i j => (M.getD i.val 0).testBit j.val = false; let P:=Fin 25; let J:=Fin 30; let B:=Finset P; let H:=Finset B; let col:=fun S:B => Finset.univ.filter (fun j:J => forall  i in S,z i j); let ok:=fun S:B => 5 <= S.card  /\  S.card <= 9  /\  forall  i,(forall  j in col S,z i j)  ->  i in S; let cost:=fun S:B => 8*S.card+6*(col S).card+sum  j in col S, let n:=(Finset.univ.filter (fun k:J => k != j  /\  forall  i:P,z i j  ->  not  z i k  ->  i in S)).card; n+min n 1; forall  S,ok S  ->  cost S <= 102
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{b4d57b604c72140ff9d5c99157c29cd826df2591615a6cd42597e7e0da238e03}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/5b163333feddacada829b57f3395ce1354abe80746474ccaaf1921a7cb471f22.json}{题面及公开记录}. \href{https://opengoat.com/blob/b4d57b604c72140ff9d5c99157c29cd826df2591615a6cd42597e7e0da238e03}{公开原件}.
+\end{thebibliography}
+\end{document}

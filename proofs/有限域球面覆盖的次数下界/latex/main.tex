@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{有限域球面覆盖的次数下界}
+\hypersetup{pdftitle={有限域球面覆盖的次数下界},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+设 $p$ 为素数。若 $m$ 个方程 $\sum_i(x_i-c_{ji})^2=r_j$ 的零集覆盖 $\mathbb F_p^n$ 中全部非零点且都避开原点，则 $2m\ge n(p-1)$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{把覆盖写成乘积的非零支撑}
+\nolinkurl{SphereCover.degree_budget} 先处理任意有限域和任意例外点 $a$。令 $F=\prod_j f_j$。由 \nolinkurl{map_prod}，$F(a)\ne0$。对 $x\ne a$，覆盖性给出一个零因子，故 $F(x)=0$。
+
+\subsection{用全域求和得到次数预算}
+若总次数小于 $n(q-1)$，则乘积次数也小于该阈值。\par \nolinkurl{MvPolynomial.sum_eval_eq_zero} 给出全域求值和为零。支撑性质又使该和等于 $F(a)$。因此 $\sum_j\deg f_j\ge n(q-1)$。
+
+\subsection{把二次球面代入一般引理}
+令 $f_j=\sum_i(X_i-c_{ji})^2-r_j$。用求和、减法与幂的次数界证明 $\deg f_j\le2$，再用 \nolinkurl{ZMod.card} 识别域基数为 $p$，得到陈述。有限空指标集也由相同求和约定处理。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S3bbd329a859d1e6e4a1b427708e76ea9}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S3bbd329a859d1e6e4a1b427708e76ea9 :
+    forall  (p : Nat), p.Prime  ->  forall  (n m : Nat) (c : Fin m  ->  Fin n  ->  ZMod p) (r : Fin m  ->  ZMod p), (forall  j, sum  i, (c j i) ^ 2  !=  r j)  ->  (forall  x : Fin n  ->  ZMod p, x  !=  0  ->  exists  j, sum  i, (x i - c j i) ^ 2 = r j)  ->  n * (p - 1)  <=  2 * m
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{660439f21afeeb1c7b336c4ad90f5ccd1bcd4c2bfc8668fbd67be55dae12cc1f}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/be3a15bac36b9b3b62b69d53e4402c8afee487924849342f44609f2d080c248d.json}{题面及公开记录}. \href{https://opengoat.com/blob/660439f21afeeb1c7b336c4ad90f5ccd1bcd4c2bfc8668fbd67be55dae12cc1f}{公开原件}.
+\end{thebibliography}
+\end{document}

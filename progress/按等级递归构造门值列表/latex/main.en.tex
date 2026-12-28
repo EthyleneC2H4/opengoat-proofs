@@ -1,0 +1,58 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Rank-guided construction of a gate-value list}
+\hypersetup{pdftitle={Rank-guided construction of a gate-value list},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Given a gate-value list $D$ and a duplicate-free seed list $S$, every nonseed value is obtained from two values of smaller rank. The reference and composition rules give a construction cost $j$ for every $v\in D$ with $|S|+j\le|D|$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{pjscruggs}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Maintain the list and rank invariants}
+\nolinkurl{build} inducts strongly on $r(v)$ and generalizes to any intermediate list $T$. Its output is duplicate-free, contains $S$, stays inside $D$, and has length $|T|+j$. Every newly added value has rank at most the current target rank.
+
+\subsection{Handle references and compositions}
+For a present value, pick its \nolinkurl{List.getElem?} index and reference it at zero cost. Otherwise build the left child and then the right in the updated list. Every new value has smaller rank than $v$, so $v$ is still fresh before composition.
+
+\subsection{Discharge the budget from duplicate-freeness}
+Prepend $v$ after composition, so the cost is the two child costs plus one. Start at $T=S$. The duplicate-free final list lies in $D$, bounding its length by $|D|$, which gives the budget via the length invariant.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S4a9a012538a214c59ca4fdf2a538ea29} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S4a9a012538a214c59ca4fdf2a538ea29 :
+    forall  (A B : Type) (op : B  ->  A  ->  A  ->  A) (D S : List A) (r : A  ->  Nat)
+      (P : List A  ->  A  ->  List A  ->  Nat  ->  Nat  ->  Prop),
+      S.Nodup  ->  S  subset  D  ->
+      (forall  v  in  D, v  in  S  \/  exists  b x y, x  in  D  /\  y  in  D  /\
+        r x < r v  /\  r y < r v  /\  op b x y = v)  ->
+      (forall  T i v, i < D.length  ->  T[i]? = some v  ->  P T v T 0 1)  ->
+      (forall  T U V x y b a c, P T x U a (a+1)  ->  P U y V c (c+1)  ->
+        P T (op b x y) (op b x y :: V) (a+c+1) (a+c+2))  ->
+      forall  v  in  D, exists  T j, S.length+j  <=  D.length  /\  P S v T j (j+1)
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{c554c6fffc1a4824db08eb3190dad3f9e72ced2fe51a75cab0c02ed337dfdab1}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/fcecdbb877fe3432984045b8cedd8271af65e215e4a3a5e87e6828ea2da506bd.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

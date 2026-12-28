@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{An adopted conditional split for chordal vertex deletion}
+\hypersetup{pdftitle={An adopted conditional split for chordal vertex deletion},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+The split certificate derives the requested answer-preserving, budget-nonincreasing reduction with a descent measure from two child statements, a graph-kernel property and an encoding extension property. The parent is currently open.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Adopted conditional split \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{State the two logical interfaces}
+One child supplies a bounded output on valid graph encodings with the same answer. The other extends a machine on those encodings to all inputs. The certificate theorem takes both properties as premises.
+
+\subsection{Derive the descent condition from length comparison}
+The auxiliary construction compares the original input with the candidate output and retains the shorter encoding, keeping the input on a tie. The proof obtains nonincreasing encoding length and budget, with the graph-kernel size property bounding the fixed points.
+
+\subsection{Identify exactly what the certificate establishes}
+The split envelope submitted the child statements together with the conditional implication. The parent still requires the premises to be discharged. Companion artifacts include the adopted two-child version, an earlier three-child draft, and the local conditional lemmas.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.Split.S31a288cd1932ed2840e8750fc09792d5} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Split.S31a288cd1932ed2840e8750fc09792d5 :
+(let enc := fun p : List Bool  *  Nat => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1;
+let Graph := [U+03A3] n : Nat, (Fin ((n + 1) * n / 2)  ->  Bool);
+let pack := fun d : Graph  *  Nat => (List.ofFn d.1.2, d.2);
+let code := fun d : Graph  *  Nat => enc (pack d);
+let OK := fun (v : Nat) (bits : List Bool) (k : Nat) => exists  S : Finset (Fin v), S.card  <=  k  /\  forall  (m : Nat) (c : Fin m  ->  Fin v), 4  <=  m  ->  Function.Injective c  ->  (forall  i : Fin m, c i  not-in  S)  ->  not  (forall  i j : Fin m, ((((c i : Nat) < (c j : Nat)  /\  bits.getD ((c j : Nat) * ((c j : Nat) - 1) / 2 + (c i : Nat)) false = true)  \/  ((c j : Nat) < (c i : Nat)  /\  bits.getD ((c i : Nat) * ((c i : Nat) - 1) / 2 + (c j : Nat)) false = true))  <->  (((i : Nat) + 1) % m = (j : Nat)  \/  ((j : Nat) + 1) % m = (i : Nat))));
+let good := fun d : Graph  *  Nat => OK (d.1.1 + 1) (pack d).1 d.2;
+exists  (g : Graph  *  Nat  ->  Graph  *  Nat) (b : Nat  ->  Nat) (c : Nat),
+  PEqualNP.CircuitLowerBounds.ComputableWithin code code g (fun d => c * ((code d).length + 1)^c)  /\
+  (forall  d, good d  <->  good (g d))  /\  (forall  d, (g d).2  <=  d.2)  /\  forall  d, (g d).1.1  <=  b d.2)  ->
+(let enc := fun p : List Bool  *  Nat => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1;
+let Graph := [U+03A3] n : Nat, (Fin ((n + 1) * n / 2)  ->  Bool);
+let pack := fun d : Graph  *  Nat => (List.ofFn d.1.2, d.2);
+let code := fun d : Graph  *  Nat => enc (pack d);
+forall  (g : Graph  *  Nat  ->  Graph  *  Nat) (c : Nat),
+  PEqualNP.CircuitLowerBounds.ComputableWithin code code g (fun d => c * ((code d).length + 1)^c)  ->
+  exists  (h : List Bool  *  Nat  ->  List Bool  *  Nat) (e : Nat),
+    PEqualNP.CircuitLowerBounds.ComputableWithin enc enc h (fun p => e * ((enc p).length + 1)^e)  /\
+    (forall  d, h (pack d) = pack (g d))  /\
+    forall  p, (not  exists  d, pack d = p)  ->  h p = ([false, false], 0))  ->
+(let enc := fun p : List Bool  *  Nat => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1;
+let Q := ({p : List Bool  *  Nat | exists  (v : Nat) (x : Fin (v * (v - 1) / 2)  ->  Bool), p.1 = List.ofFn x  /\  exists  S : Finset (Fin v), S.card  <=  p.2  /\  forall  (m : Nat) (c : Fin m  ->  Fin v), 4  <=  m  ->  Function.Injective c  ->  (forall  i : Fin m, c i  not-in  S)  ->  not  (forall  i j : Fin m, ((((c i : Nat) < (c j : Nat)  /\  (List.ofFn x).getD ((c j : Nat) * ((c j : Nat) - 1) / 2 + (c i : Nat)) false = true)  \/  ((c j : Nat) < (c i : Nat)  /\  (List.ofFn
+-- Excerpt continues in the Lean source.
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}, \nolinkurl{PEqualNP.Defs.CircuitLowerBounds}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{3796573e1930841de9a06890a689fa5f64f9e8399e1b30e431ffcb588441ec81}
+
+Companion artifacts include \nolinkurl{support/adopted-split.json}, \nolinkurl{support/draft-split.json}, \nolinkurl{support/DraftSplit.lean}, \nolinkurl{support/Guard.lean}, \nolinkurl{support/Extension.lean}, \nolinkurl{support/Combined.lean}, \nolinkurl{support/KernelReduction.lean}, \nolinkurl{support/FromAlgorithms.lean}.
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/f5214dcb167bceca0fcd5f7d0296686fafbf1cfb8b1f48f1faff6fc052530b83.json}{Task statement and public record}. \href{https://opengoat.com/blob/2c1499e072cfda5f6e6d707c35c326b04e459c04b28efff9946dfebf040023da}{Public source artifact}.
+\bibitem{ref0} \href{https://opengoat.com/c/pnp/t/a8671ee244d5963a12d1ba0d8f874ab466f8038de3c26f2f68963b2212667d48.json}{Graph-kernel child}.
+\bibitem{ref1} \href{https://opengoat.com/c/pnp/t/1f1350981252b2624979d83f24a8812e48de13ed5f1275096eb3f2c4142f994b.json}{Encoding-extension child}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{23点设计的最大非关联矩形}
+\hypersetup{pdftitle={23点设计的最大非关联矩形},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+设 $A$ 为点集，$N$ 为与 $A$ 不相交的七元块数。则 $|A|N\le240$。配套形式化证明取等当且仅当 $|A|=2$ 或 $3$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{leomarchetti}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{四阶容斥估计避开的块}
+令 $a=|A|$。按点及二、三、四点子集双计数，得到 $N\le253-77a+21\binom a2-5\binom a3+\binom a4$。该式来自对每块与 $A$ 的交数应用逐项截断容斥。
+
+\subsection{用七点子集压缩大集合}
+$a\le7$ 时逐值代入。$a>7$ 时从 $A$ 选七点，任何避开 $A$ 的块也避开这七点，故 $N\le15$。有一个避开块时补集至少七点，所以 $a\le16$，得 $16\cdot15$ 的界。
+
+\subsection{分别检查取等情形}
+\nolinkurl{Blocks23.tight} 计算二点集与三点集分别有 $120,80$ 个避开块。大集合若要取等，必须 $a=16,N=15$，但七点补集至多含一个七元块。其余小基数由精确或严格的容斥值排除。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S8d955393597c14d555d143233129d20d}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S8d955393597c14d555d143233129d20d :
+    forall  S : Fin 253  ->  Finset (Fin 23), (forall  B, (S B).card = 7)  ->  (forall  T : Finset (Fin 23), T.card = 4  ->  exists ! B, T  subset  S B)  ->  forall  A : Finset (Fin 23), A.card * (Finset.univ.filter fun B => Disjoint A (S B)).card  <=  240
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{da81966668fbbb1556ef61625f7b96a2072456141312ba86fc8d8e84e89f28f4}
+
+配套档案包括 \nolinkurl{support/SharpDesign.lean}, \nolinkurl{support/check_design.py}。
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/50703bac7f0c17f95fb177f9d8c5baf41089deaece24341213f753e46bab85c0.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

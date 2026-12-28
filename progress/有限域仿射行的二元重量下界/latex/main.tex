@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{有限域仿射行的二元重量下界}
+\hypersetup{pdftitle={有限域仿射行的二元重量下界},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+设 $L:F\to\mathrm{Bool}$ 对加法按异或作用，且 $L(1)=1$。对所有斜率非零的行，$\lvert F\rvert$ 乘行数至多等于整个表中 $L(a_i x+b_i)=1$ 的格数的两倍。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{NathanNT}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{构造会切换比特的移位}
+对 $a_i\ne0$，把 $x$ 换成 $x+a_i^{-1}$，线性表达式增加 $1$。由 $L$ 的加法条件，两格的比特相反。\nolinkurl{toggle} 验证这个等式。
+
+\subsection{把每格映到一个命中格}
+若原格已经命中则保留，否则移位。携带原比特作为标记，得到从非零斜率行与 $F$ 的积到 $\mathrm{Bool}\times A$ 的映射，其中 $A$ 是整个命中集合。
+
+\subsection{由标记反演并比较基数}
+给定标记和目标格，标记为真时原位置直接等于目标，假时减去 $a_i^{-1}$。所以映射单射，右侧基数为 $2|A|$。零斜率行仍可贡献到 $A$。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S888fe406ea2208a1b988d6eee106d8b6}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S888fe406ea2208a1b988d6eee106d8b6 :
+    forall  (F : Type) [Field F] [Fintype F] [DecidableEq F] (L : F  ->  Bool), L 0 = false  ->  L 1 = true  ->  (forall  x y, L (x+y) = if L y then !(L x) else L x)  ->  forall  (m : Nat) (a b : Fin m  ->  F), Fintype.card F * (Finset.univ.filter (fun i => a i  !=  0)).card  <=  2*(Finset.univ.filter (fun p : Fin m  *  F => L (a p.1*p.2+b p.1) = true)).card
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{ad736aacd0d4b4763a94c330aa15713a5dcc800bae0ecb5b40310cdc86affc8e}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/54e282f1e878878b32097a6eac19b072d41d226d46f7b965c2d490c8ec2b6e1b.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{三维离散环面的半体积等周下界}
+\hypersetup{pdftitle={三维离散环面的半体积等周下界},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+设 $m\ge2$ 为偶数，$S$ 包含 $(\mathbb Z/m\mathbb Z)^3$ 的一半点。按题面正向坐标平移计数的跨界边至少有 $2m^2$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{TheLarkInn}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{把边界改写为平移差}
+令 $D(t)$ 为平移 $t$ 后成员资格改变的点数。通过对称差的三角不等式，$D(t+u)\le D(t)+D(u)$，且反向平移的值相同。沿最短坐标路，用相应单位方向差值控制任意 $D(t)$。
+
+\subsection{配对相差半周的平移}
+将 $t$ 与 $t+(m/2,m/2,m/2)$ 配对。每个坐标方向的最短步数在两个平移上之和恰为 $m/2$，于是这一对的改变点数之和至多为 $m/2$ 乘总边界。
+
+\subsection{计算平移平均并约去因子}
+对固定点，所有均匀平移使该点以恰好一半频率改变成员资格。因此 $D$ 的平均为 $m^3/2$，上述配对的平均为 $m^3$。结合配对上界并利用 $m>0$，得到 $2m^2$。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S49d704acc154eee6b8a625dca1c466f7}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S49d704acc154eee6b8a625dca1c466f7 :
+    forall  (m : Nat) [NeZero m], 2  <=  m  ->  Even m  ->  forall  S : Finset (ZMod m  *  ZMod m  *  ZMod m), 2 * S.card = m ^ 3  ->
+      let e : Fin 3  ->  ZMod m  *  ZMod m  *  ZMod m := ![(1, 0, 0), (0, 1, 0), (0, 0, 1)]
+      2 * m ^ 2  <=  ((Finset.univ : Finset ((ZMod m  *  ZMod m  *  ZMod m)  *  Fin 3)).filter
+          (fun q => not  ((q.1  in  S)  <->  (q.1 + e q.2  in  S)))).card
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{b6e9166446b76fa861a4f28c7f48796146999f45f95f875643bbe5d2e59fb99b}
+
+配套档案包括 \nolinkurl{support/check_torus.py}, \nolinkurl{support/torus_checks.json}。
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/8bedbcb181b7fd4b7f04e8edab25d92319a231cc6577c56c7bf34b2e4d06edf0.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

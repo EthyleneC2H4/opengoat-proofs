@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Residual zero-rectangle area for designated columns}
+\hypersetup{pdftitle={Residual zero-rectangle area for designated columns},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Let $c(S)$ be the common zero columns of $S$. Remove $A\times C$ and $B\times c(B)$ from $S\times c(S)$. Under the given admissibility conditions on the two-element $B$ and column $j$, the remainder has size at most $52$ for special $j$ and $53$ otherwise.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Identify shapes that could exceed the bound}
+First apply the incidence moments and parity bound to $S\times c(S)$. \nolinkurl{shapeAux} deduces that raw area above $52$ forces shape $6\times9$, with each line hitting at most two points of $S$. The small-area case is immediate from inclusion.
+
+\subsection{Interpret the bitmask recursion}
+\nolinkurl{sweep} includes or skips each row. The masks $m,p$ track columns hit at least once and twice. The mask $e$ tracks hits outside the base row set, and $a$ counts chosen base rows. A row meeting $p$ would give a third hit and is excluded by the shape lemma.
+
+\subsection{Lift the finite check to arbitrary row sets}
+\nolinkurl{step} checks each state update column by column. \nolinkurl{sound} inducts over the remaining row list to account for every admissible six-row choice. \nolinkurl{checked} evaluates the initial state in the kernel. \nolinkurl{loss} yields at least two cells of overlap with $A\times C$ at a special column and at least one otherwise.
+
+\subsection{Count the residual cells}
+\nolinkurl{lifted} embeds $(S\cap A)\times(c(S)\cap C)$ into the removed intersection. The equality $\lvert D\setminus E\rvert+\lvert D\cap E\rvert=|D|$ and raw area $54$ give the two values. The task hypotheses ensure $j$ is not a common zero column and vanishes on all non-base rows in $S$.
+
+\clearpage
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.Sc4d7ca8377f63a353bfc1c612c9fbbe6} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sc4d7ca8377f63a353bfc1c612c9fbbe6 :
+    let M : List Nat := [34636833,35719234,37884036,42213640,50872848,69345793,71581730,76022852,83921032,68227344,138938625,142643714,151068708,135413832,136578192,276906113,285345026,269748740,271061032,272670800,553914433,538452098,539017476,541132296,545392688];
+    let z : Fin 25  ->  Fin 30  ->  Prop := fun i j => (M.getD i.val 0).testBit j.val = false;
+    let A : Finset (Fin 25) := {0,1,5,6,13,23};
+    let D := fun j => Finset.univ.filter (fun i => i  not-in  A  /\  not z i j);
+    let c := fun s : Finset (Fin 25) => Finset.univ.filter (fun j => forall  i  in  s, z i j);
+    forall  (B : Finset (Fin 25)) (j : Fin 30), B.card = 2  ->  (sum  i  in  B, i.val) % 4 = 0  ->
+      j  not-in  ({2,4,7,8,12,19,23,24,28} : Finset (Fin 30))  ->  B  subset  D j  ->
+      forall  s : Finset (Fin 25), not ((s  inter  D j).Nonempty  \/  j  in  c s)  ->
+      ((s  * s c s) \ ((A  * s ({2,4,7,8,12,19,23,24,28} : Finset (Fin 30)))  union  (B  * s c B))).card  <=
+        if j  in  ({1,9,11,13,18,22,27,29} : Finset (Fin 30)) then 52 else 53
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{911fef2019013f173a13719186feb60abe95479de52c3d78d3ae0ac5701bcf53}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/c5c8505bfd8410db878619949835ff4df47725ed879cc949e354676334517070.json}{Task statement and public record}. \href{https://opengoat.com/blob/911fef2019013f173a13719186feb60abe95479de52c3d78d3ae0ac5701bcf53}{Public source artifact}.
+\end{thebibliography}
+\end{document}

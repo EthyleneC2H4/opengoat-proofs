@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{四阶积和式指定零点处的Hessian非退化}
+\hypersetup{pdftitle={四阶积和式指定零点处的Hessian非退化},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+取 $M_0$ 除左上角为 $-3$ 外处处为 $1$。按题面定义的四阶积和式 Hessian $H$ 以十六个位置为指标，结论为 $\det H\ne0$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{计算混合偏导所剩的二乘二积和式}
+同一行或同一列的两个位置不能同时出现在排列项中，故对应条目为零。其余条目对剩余两行两列的排列求和。若删去位置的行列覆盖第零行或第零列，剩余条目全为一，值为 $2$。否则包含 $-3$，值为 $-2$。
+
+\subsection{从有理证书验证右逆}
+\nolinkurl{FullH.H} 实现上述分段常数表。\nolinkurl{FullH.K} 以 $4i+j$ 编号矩阵位置，读出整数表再除以 $18$。\nolinkurl{FullH.inv} 核内核验每个矩阵乘积条目，把 $16\times16$ 的有限等式用 \nolinkurl{Matrix.ext} 合成。
+
+\subsection{从题面定义搬运非零行列式}
+第二次逐项检查把题面按排列定义的 $H$ 化为 \nolinkurl{FullH.H}。应用 \nolinkurl{Matrix.det_ne_zero_of_right_inverse}，直接从右逆得行列式不为零。所有证书条目在 $\mathbb Q$ 中精确计算。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S593c842fe57adb97570ded45e4f67943}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S593c842fe57adb97570ded45e4f67943 :
+    let M0 : Matrix (Fin 4) (Fin 4) Rat := fun i j => if i = 0  /\  j = 0 then -3 else 1; let H : Matrix (Fin 4  *  Fin 4) (Fin 4  *  Fin 4) Rat := fun p q => if p.1 = q.1  \/  p.2 = q.2 then 0 else sum  sigma  in  Finset.univ.filter (fun sigma : Equiv.Perm (Fin 4) => sigma p.1 = p.2  /\  sigma q.1 = q.2), prod  r  in  (Finset.univ.erase p.1).erase q.1, M0 r (sigma r); H.det  !=  0
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{3fe82c2cdb176be3216eb629fcbdf09e9c4158c72b1645e5e18698015cc88ed6}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/da5c3aab8bebf3c1eda20363c1768ac5dcc011387c8bef2a467f7deffc09e82e.json}{题面及公开记录}. \href{https://opengoat.com/blob/3fe82c2cdb176be3216eb629fcbdf09e9c4158c72b1645e5e18698015cc88ed6}{公开原件}.
+\end{thebibliography}
+\end{document}

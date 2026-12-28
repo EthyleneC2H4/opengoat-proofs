@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{转弯上界的精确余量与取等路径}
+\hypersetup{pdftitle={转弯上界的精确余量与取等路径},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+对零一方向序列，$2v_n=t_n+b_n+b_0+2\sum_{i<n}b_ib_{i+1}$。从水平方向起步的交替路径给出原上界的取等例。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地补证 \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{核验四个相邻方向对}
+逐相邻对有 $\mathbf1_{b_i\ne b_{i+1}}+2b_ib_{i+1}=b_i+b_{i+1}$。\nolinkurl{turn_identity} 将两个自然数位各拆成 $0$ 或 $1$，用化简完成四种情况。
+
+\subsection{沿前缀长度保存精确等式}
+用 \nolinkurl{Finset.sum_range_succ} 将相邻乘积和拆出最后一项，并代入 $v,t$ 更新。相邻对恒等式使新增量精确匹配。初始端点项为 $2b_0=2v_0$。
+
+\subsection{刻画取等并构造序列}
+当起点 $b_0=0$ 且没有相邻双 $1$ 时余量为零。\nolinkurl{sharp} 按奇偶定义交替路径，\nolinkurl{sharpAll} 给出任意长度版本。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{R12.turn_identity}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem turn_identity (n : Nat) (v t b : Nat  ->  Nat) (hv : v 0 = b 0) (ht : t 0 = 0)
+    (bit : forall  i, i  <=  n  ->  b i  <=  1)
+    (step : forall  i, i < n  ->  v (i+1) = v i + b (i+1)  /\
+      t (i+1) = t i + (if b i = b (i+1) then 0 else 1)) :
+    t n + b n + b 0 + 2 * (sum  i  in  Finset.range n, b i * b (i+1)) = 2 * v n
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{cde36d2ffc37c47f144e5552b9c7bdaf6b781323c1d45c6e3a2c5c39e1997cf8}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/0dab92e9694ca810a20e0031b6913fbd10429d716cb28ef05ce7191fef52639c.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

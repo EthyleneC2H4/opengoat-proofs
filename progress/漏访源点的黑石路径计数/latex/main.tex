@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{漏访源点的黑石路径计数}
+\hypersetup{pdftitle={漏访源点的黑石路径计数},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+每个互不相交的区域 $A_i$ 含靶点 $y_i$，区内源点只能是 $x_i$，非源点有区内前驱。若合法黑石路径访问所有靶点，则没有在后续配置中出现的指定源点数至多为初始石子数。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{HatBat}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{反向追踪区域中的石子}
+固定一个漏访源点。向后归纳路径后缀。若下一个配置以后才访问靶点，由归纳得到下一个配置已命中区域。若就在该配置访问，使用靶点自身。
+
+\subsection{用合法步保证前一配置命中}
+删除或保留的步可直接读回。若新放的石子使区域第一次命中，它不能是唯一允许的源点，因为该源点在后续配置均缺席。放置规则要求其所有前驱先有石子，取区域中的前驱即可。
+
+\subsection{建立到初始配置的单射}
+反向归纳给每个漏访指标一个初始石子见证。区域两两不交，两个指标不能选到同一顶点，从而由有限基数比较得结论。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S987a61ecf5712301eb35dd03bd413eaf}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S987a61ecf5712301eb35dd03bd413eaf :
+    open PEqualNP.Pebble in
+    forall  {n k : Nat} (G : GateGraph n) (A : Fin k  ->  Finset (Fin n)) (x y : Fin k  ->  Fin n) (P : Finset (Fin n)), (forall  i, y i  in  A i)  ->  (forall  i, forall  v  in  A i, G.src v = true  ->  v = x i)  ->  (forall  i, forall  v  in  A i, G.src v = false  ->  exists  u  in  A i, G.Edge u v)  ->  (forall  i j v, v  in  A i  ->  v  in  A j  ->  i = j)  ->  forall  L : List (Finset (Fin n)), List.IsChain (Step G.BlackMove) (P :: L)  ->  (forall  i, exists  Q  in  L, y i  in  Q)  ->  forall  I : Finset (Fin k), (forall  i  in  I, forall  Q  in  L, x i  not-in  Q)  ->  I.card  <=  P.card
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}, \nolinkurl{PEqualNP.Defs.Pebble}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{2c53c0a5cbe6159c9a11b33f8f83f24b2037681c906f8bf0a84b34077fc46fa1}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/7f53385a9621b055bbe279ade682c01e77f39a9fc8b2d2f056f46dbc2e4859ab.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

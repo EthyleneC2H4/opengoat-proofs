@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{有符号矩形分区的半秩误差界}
+\hypersetup{pdftitle={有符号矩形分区的半秩误差界},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+令 $H$ 为 $N$ 阶正交符号矩阵，$m$ 个带符号矩形精确分区，错误总数为 $E$。证明 $(N^2-2E)^2\le\lfloor(m+1)/2\rfloor N^3$，并存档严格原界与若干取等例。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{Finn-Fengming}。
+
+本地同名声明通过离线预检，原加强提案获采纳并生成此任务。平台正式裁决的作者见题卡。
+
+\section{命题推导与形式化步骤}
+
+\subsection{利用精确覆盖控制两个因子的秩}
+以指示矩阵 $U_{xi}=\mathbf1_{x\in S_i}$、$V_{iy}=\mathbf1_{y\in T_i}$ 编码矩形。唯一覆盖使 $UV$ 为全一矩阵。由乘积秩不等式 $\operatorname{rank}U+\operatorname{rank}V\le m+1$。预测矩阵 $Z=U\,\operatorname{diag}(s)\,V$ 的秩至多为二者的较小值。
+
+\subsection{把错误数转成迹和能量}
+取 $W=HZ^{\mathsf T}$。对每格预测正确贡献 $1$、错误贡献 $-1$，给 $\operatorname{tr}W=N^2-2E$。正交和 $Z$ 的符号条目给 $\lVert W\rVert_F^2=N^3$。
+
+\subsection{在列空间上投影并比较}
+向 $W$ 的列空间投影为 $P$，于是 $PW=W$ 且 $\|P\|_F^2=\operatorname{rank}W$。Frobenius 内积的 Cauchy--Schwarz 与 $\operatorname{rank}W\le\operatorname{rank}Z$ 给正式误差界。配套文件另核验三个取等例，以及 $N>0,m\ge2$ 时的严格原界。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S519aa7685adbf7b825277cbf566ae4fe}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S519aa7685adbf7b825277cbf566ae4fe :
+    forall  (X I : Type) [Fintype X] [DecidableEq X] [Fintype I] (S T : I  ->  Finset X), (forall  x y : X, exists ! i : I, x  in  S i  /\  y  in  T i)  ->  forall  (H : X  ->  X  ->  Int) (s : I  ->  Int), (forall  x y, H x y ^ 2 = 1)  ->  (forall  i, s i ^ 2 = 1)  ->  (forall  y z, (sum  x, H x y * H x z) = if y = z then (Fintype.card X : Int) else 0)  ->  ((Fintype.card X : Int) ^ 2 - 2 * (sum  i, (sum  x  in  S i, sum  y  in  T i, (if H x y = s i then (0 : Int) else 1)))) ^ 2  <=  ([U+2191]((Fintype.card I + 1) / 2) : Int) * (Fintype.card X : Int) ^ 3
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{f4e64d0549d7deed3b2dcbd18d169cf1d0fe69f44fc8b3f1976eaa37b467c4e0}
+
+\noindent 配套档案。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines]
+support/HalfRank.lean
+support/Standalone.lean
+support/StrictPartition.lean
+support/SharpExamples.lean
+support/SignedRectangle.lean
+\end{Verbatim}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/163b13c33e4a136c0e90580db8ec6e904854be3a571a82fc250bff83aebdcaaa.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

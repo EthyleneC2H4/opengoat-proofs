@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A half-rank error bound for signed rectangle partitions}
+\hypersetup{pdftitle={A half-rank error bound for signed rectangle partitions},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+For an orthogonal sign matrix of order $N$ and a partition into $m$ labelled rectangles with $E$ errors, prove $(N^2-2E)^2\le\lfloor(m+1)/2\rfloor N^3$. The archive also includes the strict original bound and equality examples.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{Finn-Fengming}.
+
+The local declaration passed offline precheck, and the adopted strengthening proposal generated this task. The task card identifies the author of the platform verdict.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Control both factor ranks by exact coverage}
+Represent the rectangles by indicator matrices $U,V$. Unique coverage makes $UV$ the all-ones matrix, so the product-rank inequality gives $\operatorname{rank}U+\operatorname{rank}V\le m+1$. The prediction matrix $Z=U\,\operatorname{diag}(s)\,V$ has rank at most the smaller of the two.
+
+\subsection{Convert the error count to trace and energy}
+Take $W=HZ^{\mathsf T}$. Each agreeing cell contributes one and each error contributes minus one, giving $\operatorname{tr}W=N^2-2E$. Orthogonality and the sign entries of $Z$ give $\lVert W\rVert_F^2=N^3$.
+
+\subsection{Project onto the column space}
+Project onto the column space of $W$ by $P$. Then $PW=W$ and $\|P\|_F^2=\operatorname{rank}W$. Cauchy--Schwarz for the Frobenius inner product and $\operatorname{rank}W\le\operatorname{rank}Z$ give the formal bound. The companion files check three equality examples and strictness of the original bound when $N>0,m\ge2$.
+
+\clearpage
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S519aa7685adbf7b825277cbf566ae4fe} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S519aa7685adbf7b825277cbf566ae4fe :
+    forall  (X I : Type) [Fintype X] [DecidableEq X] [Fintype I] (S T : I  ->  Finset X), (forall  x y : X, exists ! i : I, x  in  S i  /\  y  in  T i)  ->  forall  (H : X  ->  X  ->  Int) (s : I  ->  Int), (forall  x y, H x y ^ 2 = 1)  ->  (forall  i, s i ^ 2 = 1)  ->  (forall  y z, (sum  x, H x y * H x z) = if y = z then (Fintype.card X : Int) else 0)  ->  ((Fintype.card X : Int) ^ 2 - 2 * (sum  i, (sum  x  in  S i, sum  y  in  T i, (if H x y = s i then (0 : Int) else 1)))) ^ 2  <=  ([U+2191]((Fintype.card I + 1) / 2) : Int) * (Fintype.card X : Int) ^ 3
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{f4e64d0549d7deed3b2dcbd18d169cf1d0fe69f44fc8b3f1976eaa37b467c4e0}
+
+\noindent Companion artifacts.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines]
+support/HalfRank.lean
+support/Standalone.lean
+support/StrictPartition.lean
+support/SharpExamples.lean
+support/SignedRectangle.lean
+\end{Verbatim}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/163b13c33e4a136c0e90580db8ec6e904854be3a571a82fc250bff83aebdcaaa.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

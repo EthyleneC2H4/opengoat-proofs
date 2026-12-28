@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Energy and distance bounds for a finite-geometry matrix}
+\hypersetup{pdftitle={Energy and distance bounds for a finite-geometry matrix},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+For the specified real matrix $H$ and column indicator $b$, $\|H\|_F^2=15696$. If $\|x\|=1$ and $y=H^\top x$, then $\|y\|^2\ge320$ and $\|y-cb\|^2\ge40$ for every real $c$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Check the integer certificates}
+The fixed $24\times30$ entries are $5$ or $-3$. \nolinkurl{diagInt} checks the Gram matrix $320I+334\,\mathbf1\mathbf1^{\mathsf T}$, \nolinkurl{wInt} gives $\|b\|^2=9$, and \nolinkurl{normInt} gives $\|p\|^2=1704$ for $p=Hb-30\mathbf1$. Cast each identity to the reals, commuting casts with sums, products and powers.
+
+\subsection{Expand the quadratic form}
+All diagonal entries equal $654$, giving $24\cdot654$. Put $s=\sum_i x_i$ and $u=\langle x,p\rangle$. Reordering finite sums gives $\|y\|^2=320+334s^2$ and $\langle y,b\rangle=u+30s$, computed in \nolinkurl{energy} and \nolinkurl{corr}.
+
+\subsection{Extract the lower bound from squares}
+Let $R=\sum_i(280x_i-cp_i)^2$. Expanding gives
+\[
+ \|y-cb\|^2-40=\frac{R}{280}+\frac{(334s-30c)^2}{334}+\frac{1284}{5845}c^2.
+\]
+\nolinkurl{shift} and \nolinkurl{residual} expand the polynomials, and \nolinkurl{nlinarith} combines the same nonnegative quantities.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S3acc0f9a8c417c133eda1846561a1b87} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S3acc0f9a8c417c133eda1846561a1b87 :
+    let M : List Nat := [34636833, 35719234, 37884036, 42213640, 50872848, 69345793, 71581730, 76022852, 83921032, 68227344, 138938625, 142643714, 151068708, 135413832, 136578192, 276906113, 285345026, 269748740, 271061032, 272670800, 553914433, 538452098, 539017476, 541132296, 545392688]; let z : Fin 25  ->  Fin 30  ->  Prop := fun i j => (M.getD i.val 0).testBit j.val = false; let a : Finset (Fin 25)  *  Finset (Fin 30) := ({0, 1, 5, 6, 13, 23}, {2, 4, 7, 8, 12, 19, 23, 24, 28}); let H := fun (i : Fin 24) (j : Fin 30) => if z i.succ j then (5 : Real) else -3; let b := fun j : Fin 30 => if j  in  a.2 then (1 : Real) else 0; (sum  i, sum  j, (H i j)^2) = 15696  /\  forall  x : Fin 24  ->  Real, (sum  i, (x i)^2) = 1  ->  let y := fun j => sum  i, x i * H i j; 320  <=  (sum  j, (y j)^2)  /\  forall  c : Real, 40  <=  sum  j, (y j - c * b j)^2
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{730e95827522bd7fb4af593916ae8179ec52af88d20e5df9821b27c69bd3c812}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/e1a74703ba428b8c22381de2b200f55955c06d4d4c128214ad92d9055090ead8.json}{Task statement and public record}. \href{https://opengoat.com/blob/730e95827522bd7fb4af593916ae8179ec52af88d20e5df9821b27c69bd3c812}{Public source artifact}.
+\end{thebibliography}
+\end{document}

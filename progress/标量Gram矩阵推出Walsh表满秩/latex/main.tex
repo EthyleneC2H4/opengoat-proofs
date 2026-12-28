@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{标量Gram矩阵推出Walsh表满秩}
+\hypersetup{pdftitle={标量Gram矩阵推出Walsh表满秩},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+若以布尔字为行列指标的有理矩阵 $T$ 满足 $TT^{\mathsf T}=2^k I$，则其秩恰等于 $2^k$。本地辅助引理允许任意非零标量。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{willakone}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{用外延性形成矩阵等式}
+把题面每两行的内积写成 \nolinkurl{Matrix.mul_apply}。转置访问第二行，逐项等于非零标量乘单位矩阵，故由 \nolinkurl{Matrix.ext} 得到整个 Gram 等式。
+
+\subsection{以Gram秩下界原表的秩}
+\nolinkurl{Matrix.rank_mul_le_left} 给 $\operatorname{rank}(TT^{\mathsf T})\le\operatorname{rank}T$。非零标量保持单位矩阵的秩，因此下界为指标类型基数。列数本身又是秩上界。
+
+\subsection{专门化到布尔字}
+幂 $2^k$ 在有理数域非零，布尔函数类型的基数由 \nolinkurl{Fintype.card_fun} 给出。套用 \nolinkurl{rank_from_gram} 后化简得到 $2^k$。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S9dfa24b9c922d1d9adfced16122b5235}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S9dfa24b9c922d1d9adfced16122b5235 :
+    forall  (k : Nat) (table : Matrix (Fin k  ->  Bool) (Fin k  ->  Bool) Rat), (forall  row other, (sum  col, table row col * table other col) = if row = other then (2 : Rat)^k else 0)  ->  table.rank = 2^k
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{61795d5cd3e840da34634cba8a5506c1efb1df48a795b5f1f6ed50d1adfeb8e1}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/d185ddb8fd9069b1ebab3a77be27cf2de543b672531a5e3a2e377058883404ee.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

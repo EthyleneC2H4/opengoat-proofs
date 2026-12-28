@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A circuit agreement bound after removing disagreement points}
+\hypersetup{pdftitle={A circuit agreement bound after removing disagreement points},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Let $b$ count disagreements between $f$ and $g$ on finite $H$. Under $(t+2)b\le|H|$ and the task's agreement bound against $f$ for all size-bounded circuits, the agreement set $K$ satisfies $|K|+b=|H|$ and each circuit's agreement count $a$ against $g$ on $K$ obeys $2ta\le(t+2)|K|$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{xx-luozi-xx}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Construct the complementary filters}
+Set $K=\{x\in H:f(x)=g(x)\}$ and let $B$ be the complementary filter. \nolinkurl{Finset.card_filter_add_card_filter_not} gives the cardinality identity, and membership in $K$ supplies pointwise equality.
+
+\subsection{Compare agreement counts by inclusion}
+Every point where a circuit agrees with $g$ on $K$ is also an agreement with $f$ on $H$. Filter membership and \nolinkurl{Finset.card_le_card} transfer the circuit's given bound.
+
+\subsection{Rearrange the scaling without division}
+Use $(t+2)b\le|H|=|K|+b$ to obtain $(t+1)b\le|K|$ and hence $(t+1)|H|\le(t+2)|K|$. The division-free inequalities also cover $t=0$ and empty sets.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S50aa765d42286de9d1bc99aaac2d6731} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S50aa765d42286de9d1bc99aaac2d6731 :
+    open PEqualNP.Library in
+    forall  (n : Nat) (f g : (Fin n  ->  Bool)  ->  Bool) (H : Finset (Fin n  ->  Bool)) (s t : Nat), (t + 2) * (H.filter (fun x => f x  !=  g x)).card  <=  H.card  ->  (forall  C, PEqualNP.MetaComplexity.HasCircuitSize n C s  ->  2 * t * (H.filter (fun x => C x = f x)).card  <=  (t + 1) * H.card)  ->  exists  K : Finset (Fin n  ->  Bool), K.card + (H.filter (fun x => f x  !=  g x)).card = H.card  /\  (forall  x  in  K, f x = g x)  /\  forall  C, PEqualNP.MetaComplexity.HasCircuitSize n C s  ->  2 * t * (K.filter (fun x => C x = g x)).card  <=  (t + 2) * K.card
+\end{Verbatim}
+
+\noindent Source imports.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines]
+import Mathlib
+import PEqualNP.Defs.CircuitLowerBounds
+import PEqualNP.Defs.MetaComplexity
+\end{Verbatim}
+
+Source SHA-256.\par
+\noindent\nolinkurl{1eea348ca1fd54b22b7f5ec1dcff66ff88eb0702931f54eee7da30c76859b8ba}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/b114f2dd4bd2edf018a1fae065df06fb5a57f6bd4e423d7686fac4df18622928.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

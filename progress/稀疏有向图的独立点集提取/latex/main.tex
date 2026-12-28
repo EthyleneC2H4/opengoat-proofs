@@ -1,0 +1,58 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{稀疏有向图的独立点集提取}
+\hypersetup{pdftitle={稀疏有向图的独立点集提取},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+有向图每点出邻居至多 $d$。当 $r(2d+1)\le n$ 时，可以抽取大小恰为 $r$ 的两两无边相连的点集，并给出从 $\mathrm{Fin}(r)$ 到顶点的单射。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地补证 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{willakone}。
+
+收录的是一般有向图的辅助引理。公开题卡所录证明有独立归属。
+
+\section{命题推导与形式化步骤}
+
+\subsection{从平均入度找到低度点}
+对非空剩余集合内部的有向边双计数，出边总数至多为 $d$ 乘剩余点数。因此存在内部入度至多 $d$ 的点。
+
+\subsection{删除相邻点并维持预算}
+选取该点，删除它及其入邻居和出邻居，删除总数至多 $2d+1$。\nolinkurl{independentSet} 对剩余选择数归纳，利用预算保证下一步仍有足够顶点。
+
+\subsection{将有限集视为带编号的单射像}
+取回被选点时，它与递归所得各点双向无边。用大小等式建立从 $\mathrm{Fin}(r)$ 到子类型的等价，再复合包含映射，得 \nolinkurl{independentMap}。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{DirectedExtraction.independentMap}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem independentMap {n d r : Nat} (U : Fin n  ->  Finset (Fin n))
+    (bound : forall  i, (U i).card  <=  d) (room : r * (2*d+1)  <=  n) :
+    exists  e : Fin r  ->  Fin n, Function.Injective e  /\
+      forall  i j, i  !=  j  ->  e j  not-in  U (e i)
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{86a213b0e05a73017312355e54bea0510b0d56e99bf69ac18674193cbaa718fc}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/7711941ac707c1a8d690189be807ff5085f90641e3511dbcdf64790fc062b9d7.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

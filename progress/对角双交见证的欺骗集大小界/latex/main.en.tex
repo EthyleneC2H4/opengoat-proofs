@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A fooling-set bound from diagonal double intersections}
+\hypersetup{pdftitle={A fooling-set bound from diagonal double intersections},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Suppose each $D_i\cap M_i$ contains two distinct ordered point pairs, and for $i\ne j$ at least one cross intersection has size at most one. With pairs in $[n]\times[n]$, the number of indices is at most $n^4$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{koolkao}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Select two witnesses per index}
+Use \nolinkurl{Finset.one_lt_card} to select distinct $a_i,b_i$ lying in both $D_i$ and $M_i$. Encode index $i$ by $(a_i,b_i)$.
+
+\subsection{An encoding collision makes both cross intersections large}
+If two indices have the same code, both witnesses belong to $D_i\cap M_j$ and $D_j\cap M_i$. They remain distinct, so both cross intersections have size greater than one, contrary to the given disjunction.
+
+\subsection{Count the encoding space}
+The encoding is injective into $([n]\times[n])^2$. The finite product cardinality gives the bound $n^4$.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S27efe618c4c1c9a61a0177f1dd938517} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S27efe618c4c1c9a61a0177f1dd938517 :
+    forall  (n k : Nat) (D M : Fin k  ->  Finset (Fin n  *  Fin n)), (forall  i, 1 < (D i  inter  M i).card)  ->  (forall  i j, i  !=  j  ->  (D i  inter  M j).card  <=  1  \/  (D j  inter  M i).card  <=  1)  ->  k  <=  n^4
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{70916ea7c7df977c03a65139ca046fe69a2c7d88c4ae079c9f73a9611f7d474d}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/6fd1cb7ea6acc5964fe27a5982e409cd9333bfd5ce70937b4e1bcd1c96ab47cc.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

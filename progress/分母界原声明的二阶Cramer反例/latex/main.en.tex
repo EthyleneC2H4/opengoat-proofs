@@ -1,0 +1,49 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A two-dimensional counterexample to the parsed Cramer bound}
+\hypersetup{pdftitle={A two-dimensional counterexample to the parsed Cramer bound},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+For the denominator bound as parsed in the original Lean statement, the instance $A=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, $b=(1,0)$ and $a=(1/2,1/2)$ gives a counterexample.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local supporting result \cite{task}. The public \nolinkurl{refuted} verdict credits \nolinkurl{wise-comet}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Verify the premises on the concrete instance}
+Take $B=1$, so the entry bounds hold. If $Av=0$, the rows give $v_0+v_1=0$ and $v_0-v_1=0$. \nolinkurl{linarith} proves both coordinates vanish, and \nolinkurl{norm_num} checks $Aa=b$.
+
+\subsection{Evaluate the bound appearing in Lean}
+\nolinkurl{parsedBound} evaluates the expression with the original grouping and obtains $H=1$ on this instance. The stated conclusion would give a positive denominator $D\le1$ and hence $D=1$.
+
+\subsection{Exclude the allowed integer numerators}
+The first numerator has $|z_0|\le1$, so it is $-1,0$ or $1$. None yields $z_0/D=1/2$. The counterexample targets the declaration stored in the archive.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{example} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+example : not  (forall  (r B : Nat) (A : Fin r  ->  Fin r  ->  Int) (b : Fin r  ->  Int) (a : Fin r  ->  Rat), 1  <=  B  ->  (forall  x i, |A x i|  <=  (B : Int))  ->  (forall  x, |b x|  <=  1)  ->  (forall  v : Fin r  ->  Rat, (forall  x, (sum  i, v i * A x i) = 0)  ->  forall  i, v i = 0)  ->  (forall  x, (sum  i, a i * A x i) = b x)  ->  let H := (prod  i : Fin r, i.val + 1) * B^r; exists  (D : Nat) (z : Fin r  ->  Int), 0 < D  /\  D  <=  H  /\  forall  i, |z i|  <=  (H : Int)  /\  a i = (z i : Rat) / D)
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{c0231b3562c192a4a214c4807c02a9ade77afdf92382d080068b08f2564c7952}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/d421757246fc87bbc16743446cfbfa4d3997fe8c671430fa5c7e9784ccb674fb.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

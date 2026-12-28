@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A size bound for zero rectangles in the order-five affine plane}
+\hypersetup{pdftitle={A size bound for zero rectangles in the order-five affine plane},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+In the specified $25\times30$ incidence matrix, the row and column counts $r,c$ of every all-zero rectangle satisfy $3rc+13r+10c\le330$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Check the finite incidence data}
+Define incidence $b_{ij}$ from the row masks. \nolinkurl{rows} and \nolinkurl{cols} check the degrees six and five, \nolinkurl{pairs} checks unique collinearity of two points, and \nolinkurl{dual} checks the line-intersection bound. \nolinkurl{decide +kernel} certifies these fixed data.
+
+\subsection{Turn zero entries into moment inequalities}
+Set $t_j=\sum_{i\in S}b_{ij}$. Changing the order of summation gives $\sum_jt_j=6r$ and $\sum_jt_j^2=r^2+5r$. On the chosen columns $t_j=0$. Summing $(t_j-a)(t_j-a-1)\ge0$ over the other columns yields a family of constraints indexed by integer $a$. The row analogue uses $u_i=\sum_{j\in T}b_{ij}$.
+
+\subsection{Use incidence parity at the boundary}
+Let $O=\{j:t_j\text{ is odd}\}$. The number of lines of $O$ through point $i$ is congruent to $r+5\mathbf1_{i\in S}$ modulo two. \nolinkurl{par} and \nolinkurl{sectionSum} turn this parity constraint into inequalities for the moments. Odd $r$ gives one extra inequality, while finer pointwise constraints force $c<7$ at $r=8$.
+
+\subsection{Check the remaining integer range}
+\nolinkurl{bound} checks the numeric implication for $0\le r\le25$, $0\le c\le30$, and $a=0,\ldots,5$. \nolinkurl{main} supplies the premises for arbitrary finite sets, so the final check ranges over cardinalities.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S34c1362c2a42bf1313c8839cacd0088a} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S34c1362c2a42bf1313c8839cacd0088a :
+    let M : List Nat := [34636833,35719234,37884036,42213640,50872848,69345793,71581730,76022852,83921032,68227344,138938625,142643714,151068708,135413832,136578192,276906113,285345026,269748740,271061032,272670800,553914433,538452098,539017476,541132296,545392688]
+    forall  r : Finset (Fin 25)  *  Finset (Fin 30),
+      (forall  i  in  r.1, forall  j  in  r.2, (M.getD i.val 0).testBit j.val = false)  ->
+      3*(r.1.card*r.2.card) + 13*r.1.card + 10*r.2.card  <=  330
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{a3e56e981bac8db8182611dfead787a3e190442d90bfcc344d3fe70f5ab4dc5a}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/ee79e8ff0f5a83e4efa17b46734150c83af8517e1cb6c7d61fccfde70fb9dfe2.json}{Task statement and public record}. \href{https://opengoat.com/blob/a3e56e981bac8db8182611dfead787a3e190442d90bfcc344d3fe70f5ab4dc5a}{Public source artifact}.
+\end{thebibliography}
+\end{document}

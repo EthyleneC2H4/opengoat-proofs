@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Residual area bound at column 22}
+\hypersetup{pdftitle={Residual area bound at column 22},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+For the six specified choices $B=\{2,u\}$, assume $S$ avoids rows $10,19$ and column $22$ is outside $c(S)$. Then $(S\times c(S))\setminus(A\cup(B\times c(B)))$ has at most $52$ cells.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Reduce the large-area case to 54 cells}
+The incidence argument in \nolinkurl{shape} shows that raw area above $52$ forces six rows and nine columns, with at most two hits per column. It remains to remove at least two cells from area $54$.
+
+\subsection{Use the second block when row 2 is present}
+If $2\in S$, set $W=c(\{u\})$, which has size $24$. Since $c(S)$ has size $9$ inside a $30$-column universe, $|c(S)\cap W|\ge3$. Every such column vanishes at both $2$ and $u$, so at least three cells in row $2$ belong to the removed block $B\times c(B)$.
+
+\subsection{Use the designated-column certificate when row 2 is absent}
+The checked mask places every hit of column $22$ outside the base rows at $2,10,19$, now all excluded. Because $22$ belongs to \nolinkurl{spec}, \nolinkurl{lifted} and \nolinkurl{checked} give the two-cell loss and hence $52$.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S43cb0a68d6a2f3f3c9fd49657d242ddf} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S43cb0a68d6a2f3f3c9fd49657d242ddf :
+    let M : List Nat := [34636833,35719234,37884036,42213640,50872848,69345793,71581730,76022852,83921032,68227344,138938625,142643714,151068708,135413832,136578192,276906113,285345026,269748740,271061032,272670800,553914433,538452098,539017476,541132296,545392688]
+    let P := Fin 25
+    let J := Fin 30
+    let c := fun s : Finset P => Finset.univ.filter fun j : J => forall  i  in  s, (M.getD i.val 0).testBit j.val = false
+    let A : Finset (P  *  J) := ({0,1,5,6,13,23} : Finset P)  * s ({2,4,7,8,12,19,23,24,28} : Finset J)
+    forall  B : Finset P, (B = {2,7}  \/  B = {2,8}  \/  B = {2,9}  \/  B = {2,11}  \/  B = {2,14}  \/  B = {2,18})  ->
+      forall  s : Finset P, not (10  in  s  \/  19  in  s  \/  22  in  c s)  ->  ((s  * s c s) \ (A  union  (B  * s c B))).card  <=  52
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{716dc6226164d3ccf39d6d48e9bf2d6f8e0c3844429fe52d986767d97bc2bb26}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/b14524cda0e840da77b8613a7972d3fa6a5b75fc1c2bde7b1f097b02a1e6b646.json}{Task statement and public record}. \href{https://opengoat.com/blob/716dc6226164d3ccf39d6d48e9bf2d6f8e0c3844429fe52d986767d97bc2bb26}{Public source artifact}.
+\end{thebibliography}
+\end{document}

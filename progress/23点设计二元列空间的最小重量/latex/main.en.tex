@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Minimum weight in the binary column space of the 23-point design}
+\hypersetup{pdftitle={Minimum weight in the binary column space of the 23-point design},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+The binary column space of any $S(4,7,23)$ incidence matrix has minimum nonzero weight seven, and the vectors of weight seven are exactly the block indicators.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local supporting result \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Prove constancy of block inner products}
+The block intersections are odd. Thus a generating column pairs identically with every column, and linearity preserves this property for any vector in the column space. \nolinkurl{constant_parity} supplies it for an arbitrary codeword.
+
+\subsection{Identify the support from a small symmetric difference}
+Let nonzero support $U$ have size at most seven. The small-set odd-intersection lemma excludes common inner product zero, so $U$ meets every block oddly. Choose a block $B$ containing up to four prescribed points of $U$. Then $U\triangle B$ has size at most seven and meets every block evenly, which forces $U=B$.
+
+\subsection{Read the minimum from the support classification}
+\nolinkurl{short_iff} characterizes all short nonzero vectors. Conversely each block indicator belongs to the generating column family and has weight seven. \nolinkurl{minimum_weight} combines the lower bound and attaining witness.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{Blocks23.minimum_weight} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem minimum_weight :
+    IsLeast {k : Nat | exists  v  in  LinearMap.range (mat S).mulVecLin, v  !=  0  /\  weight v = k} 7
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{b1d88475c0fbe8a6552c2957b136ead7f8ee7ac1c5a667bfa226d57a70d559cc}
+
+Companion artifacts include \nolinkurl{support/design.json}.
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/48ea36bf2d0a43a42b9e6638824bdfbe4caeb3856a8dc7cd120b4cea96d2796f.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

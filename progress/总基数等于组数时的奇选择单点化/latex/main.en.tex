@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Odd selectors collapse to singletons at the minimum total cardinality}
+\hypersetup{pdftitle={Odd selectors collapse to singletons at the minimum total cardinality},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Select an odd number of admissible sets in every group, with total size equal to the number of groups. Such selections satisfying the incidence parity condition are equivalent to taking the single admissible local intersection in every group, preserving the underlying set.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{willakone}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Force each group to have size one}
+An odd cardinality is at least one. If any group had larger cardinality, summing the lower bounds for the rest would exceed the prescribed total. Thus \nolinkurl{one} yields exactly one choice in every group.
+
+\subsection{Identify each singleton by incidence parity}
+A singleton filtered by a given element has cardinality one or zero, according as that element belongs to the selected set. The parity condition therefore identifies the unique choice with the local intersection of the underlying set.
+
+\subsection{Build both maps of the equivalence}
+Map the underlying set to the family of singleton intersections and recover it by forgetting the family, using uniqueness to recover admissibility. Extensionality and subtype equality establish both inverse laws and preservation of the first projection.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S71913d9520fc49bf840d8378fa3a5adf} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S71913d9520fc49bf840d8378fa3a5adf :
+    forall  {G W : Type} [Fintype G] [DecidableEq W]
+        (I : G  ->  Finset W) (P : G  ->  Finset W  ->  Prop),
+        exists  e : {x : Finset W // forall  g, P g (x  inter  I g)}  equiv
+          {y : Finset W  *  (G  ->  Finset (Finset W)) //
+            (forall  g, Odd (y.2 g).card)  /\  (sum  g, (y.2 g).card) = Fintype.card G  /\
+            (forall  g, forall  r  in  y.2 g, P g r)  /\
+            (forall  g w, w  in  y.1  inter  I g  <->  Odd ((y.2 g).filter (fun r => w  in  r)).card)},
+        forall  x, (e x).val.1 = x.val
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{fc83263446a437e0bfee9f90bb741c528467613428c001aba35ac559d75959b2}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/b3b9b8d7ba24f907fbed0bff94777661cb4725676c4799bda59e6d7c7b6afbd9.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

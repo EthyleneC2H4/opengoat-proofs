@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Hastad's switching bound for rational independent restrictions}
+\hypersetup{pdftitle={Hastad's switching bound for rational independent restrictions},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+In a width-$w$ DNF, leave each variable unset with probability $p$ and otherwise choose its Boolean value uniformly. The probability of minimum decision-tree depth above $s$ is at most $(10pw)^{s+1}$. A companion proof obtains the base $(8w+1)p$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{MiguelTorresPerez}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Choose queries along a deep branch}
+Set $d=s+1$. Scan the first term not falsified by the restriction, and query its unset variables in order. If remaining depth is at least $d$, one answer leaves depth at least $d-1$, since otherwise both branches combine into a shallower tree. Repeat until $d$ queries are recorded.
+
+\subsection{Make the filling and tags invertible}
+Fix each queried variable to satisfy its current term. A tag records the term position, branch answer, and continuation bit, at most $4w$ choices per query. The decoder finds the first surviving term, restores the branch answer, and finally unsets the recorded variables. This recovers the original restriction.
+
+\subsection{Compare the restriction weights}
+Filling each bit replaces a factor $p$ by $(1-p)/2$. Injectivity and the tag count give $(1-p)^d\Pr(B_d)\le(8pw)^d$. Combine this with the probability bound one. The accompanying proof gives the finer constant calculation.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S4628db3ae4ce64b87595261ba4237b01} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S4628db3ae4ce64b87595261ba4237b01 :
+    forall  (n w s : Nat) (p : Rat) (F : List (List (Fin n  *  Bool))), 0  <=  p  ->  p  <=  1  ->  (forall  T  in  F, T.length  <=  w)  ->  (sum  rho  in  @Finset.filter (Fin n  ->  Option Bool) (fun rho => not  PEqualNP.Library.DTreeDepthLE n s (fun x => F.any (fun T => T.all (fun l => (rho l.1).getD (x l.1) == l.2)))) (Classical.decPred _) Finset.univ, prod  i, Option.elim (rho i) p (fun _ => (1 - p) / 2))  <=  (10 * p * w) ^ (s + 1)
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}, \nolinkurl{PEqualNP.Defs.BooleanMeasuresDecisionTree}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{5c446adf2dd5a98a590ff7db39ef8a88f2a435737ad54306967887d56afccbab}
+
+Companion artifacts include \nolinkurl{support/SwSharper.lean}, \nolinkurl{support/check_switch.py}, \nolinkurl{support/switch_checks.json}.
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/8e25fc9095156f99a14627eb9862de949a41a06f11550b3ab9c51b421964be4a.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

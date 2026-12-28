@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{单更新对两个布尔分支共用读出泛函}
+\hypersetup{pdftitle={单更新对两个布尔分支共用读出泛函},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+在题设的秩一更新模板中，若颜色 $c$ 满足 $r_c=p_c=1$，则两种布尔分支的算子差均能写成 $v'(x)b_d$，并共用同一个线性泛函 $v'$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{TheLarkInn}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{选取唯一保留的读出泛函}
+解包模板中的 $u,v,b_i,a_i,h_i$。由于秩与分配参数都为一，$\mathrm{Fin}(2)$ 中只留下下标零的更新。两个分支共取 $v'=a_0$。
+
+\subsection{分别化简两个分支}
+假分支差为 $a_0(x)b_0$。真分支中对颜色的矢量修正和为空，原有 $v(x)u$ 在差中消去，新增项为 $h_0a_0(x)u$，故方向向量为 $b_0+h_0u$。
+
+\subsection{按模板顺序重写}
+先重写颜色真分支，再重写颜色假分支和全局基线。用 \nolinkurl{Fin.sum_univ_two} 展开两个索引，最后由 \nolinkurl{module} 合并标量与向量的加法。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S6fef7815f309f4b8bf9d97f5b7f46c66}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S6fef7815f309f4b8bf9d97f5b7f46c66 :
+    let C := Fin 3
+    let L := Option C  *  Bool
+    let V := fun n : Nat => Fin n  ->  Rat
+    let fits := fun (n : Nat) (A : L  ->  Module.End Rat (V n)) (r p : C  ->  Nat) =>
+      exists  (u : V n) (v : V n  -> l[Rat] Rat),
+        (forall  x, A (none,true) x = A (none,false) x + v x  *  u)  /\
+        forall  c : C, exists  (b : Fin 2  ->  V n) (a : Fin 2  ->  V n  -> l[Rat] Rat) (h : Fin 2  ->  Rat),
+          forall  x, A (some c,false) x = A (none,false) x +
+            (sum  i : Fin 2, if i.val < r c then a i x  *  b i else 0)  /\
+          A (some c,true) x = A (some c,false) x +
+            (v x + sum  i : Fin 2, if i.val < p c then h i * a i x else 0)  *
+            (u + sum  i : Fin 2, if p c  <=  i.val  /\  i.val < r c then h i  *  b i else 0)
+    forall  (m : Nat) (A : L  ->  Module.End Rat (V m)) (r p : C  ->  Nat), fits m A r p  ->
+    forall  c : C, r c = 1  ->  p c = 1  ->  exists  v : V m  -> l[Rat] Rat, forall  d : Bool, exists  b : V m, forall  x, A (some c,d) x - A (none,d) x = v x  *  b
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{3bfb792c4c8d062b27286c7366f466750ed9b3bea12f71a1bf7d8d37ea288fa2}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/8e1c027a7441519c872431a82b729885deb3fba1e67fa42dbdfac01a5c46d9c0.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

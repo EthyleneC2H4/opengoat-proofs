@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{互不相交二元项析取的残余函数计数}
+\hypersetup{pdftitle={互不相交二元项析取的残余函数计数},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+$m$ 个互不相交二元合取项以及至少一个单元项的析取，在任意固定侧划分后的残余函数数至多 $2^m+1$，题面给定划分取等。配套定理给任意划分的精确 $2^r+\delta$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{TheLarkInn}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{逐项分类固定侧的状态}
+两端在自由侧的项保持原样。跨侧项只需记住它在固定侧的那个比特。固定侧完整包含的项一旦为真，整式变成恒真。固定侧单元项也以同样方式触发恒真。
+
+\subsection{构造上界见证并分离各状态}
+对每个长度 $m$ 的布尔描述组合给一个残余模板，再补恒真函数。指定划分让所有二元项恰跨两侧，并可用固定侧单元项触发恒真。把某个自由端单独置真即可区分两份描述。
+
+\subsection{计算任意划分的精确基数}
+\nolinkurl{exact_count} 以跨侧项数 $r$ 建立模板族的注入，再逐个实现模板。只有固定侧有完整项或单元项时，额外的恒真函数才可实现，故加上指示量 $\delta$。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S4ec301a7d4517d6bcdfc7d68ef43b7db}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S4ec301a7d4517d6bcdfc7d68ef43b7db :
+    forall  m d : Nat, 0 < d  ->
+      let X := Nat  ->  Prop
+      let F := X  ->  Prop
+      let f : F := fun x => (exists  j < m, x j  /\  x (m+d+j))  \/  (exists  j, m  <=  j  /\  j < m+d  /\  x j)
+      let cover := fun (P : X) (R : Finset F) => forall  x : X,
+        (fun y : X => f (fun j => @ite Prop (P j) (Classical.propDecidable _) (x j) (y j)))  in  R
+      (forall  P, exists  R, cover P R  /\  R.card  <=  2^m+1)  /\
+        forall  R, cover (fun i => i < m+d) R  ->  2^m+1  <=  R.card
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{620ba91b6c08a230c684de9048be63d0cdea2f9f996a034a792cceff49500150}
+
+配套档案包括 \nolinkurl{support/ResidualCount.lean}, \nolinkurl{support/residual_small.py}, \nolinkurl{support/residual_cases.json}。
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/13c0cf227ffdbf531554bb3ba9a1e15358ae417338fec0693832f0c8ca652c37.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

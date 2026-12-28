@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Exact rank-three approximation threshold for a rational matrix}
+\hypersetup{pdftitle={Exact rank-three approximation threshold for a rational matrix},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+For the specified $4\times4$ matrix $D$, there is a sum of three outer products approximating every entry within $e$ if and only if $e\ge1/6$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{koolkao}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Take a common null vector}
+Stack the three right factors into a $3\times4$ matrix and use the dimension gap to obtain a nonzero null vector $z$. Then $Az=0$. Write $N=\sum_j|z_j|>0$ and bound each $|(Dz)_i|=|((D-A)z)_i|\le eN$.
+
+\subsection{Use differences of the specific rows}
+The four rows give $z_0,z_0+z_1,z_2,z_0+z_1+z_3$. Triangle inequalities yield $|z_0|,|z_2|\le eN$ and $|z_1|,|z_3|\le2eN$. Summing and cancelling $N$ gives the lower bound.
+
+\subsection{Supply a matching witness}
+Take $s=(1,-1,1,1)$ and $A=D-ss^{\mathsf T}/6$, with entrywise error $1/6$. The last three columns of $A$ are the left factors, and the right factors are $(2,1,0,0),(-1,0,1,0),(-2,0,0,1)$. \nolinkurl{fin_cases} and \nolinkurl{norm_num} verify the reconstruction.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S07e244eda121bed6eeda220dd498e68e} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S07e244eda121bed6eeda220dd498e68e :
+    let D := (fun i j : Fin 4 => if i = j  \/  (i = 1  /\  j = 0)  \/  (i = 3  /\  (j = 0  \/  j = 1)) then (1 : Rat) else 0); forall  e : Rat, (exists  A : Fin 4  ->  Fin 4  ->  Rat, (forall  i j, |A i j - D i j|  <=  e)  /\  (exists  u v w f g h : Fin 4  ->  Rat, forall  i j, A i j = u i*f j + v i*g j + w i*h j))  <->  1/6  <=  e
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{ec642b22dc5c9f30ae17157cb6544c2ffa4603d88e888642a9ddfcb549715585}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/1de899a47f89f8045622b7aaf0faa5ba4c5b309a8c0f4cf6600aac6658f87caf.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

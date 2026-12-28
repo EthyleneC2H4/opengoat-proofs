@@ -92,6 +92,17 @@ OpenGoat 的题面给出电路计数中的一项自然数估计 \cite{task}。
 Lean 声明 \nolinkurl{OG.S74dc9849a6d9ef36574064cf066405ef} 位于 \texttt{Main.lean}。\par
 平台裁决为 \texttt{proved} \cite{task}。Lean 形式化和本文撰写使用了 Codex 辅助。
 
+\section{Lean 证明过程详解}
+
+\subsection{归纳平方界}
+在 \nolinkurl{square_le_power_of_two} 中用 $k+4$ 作为归纳变量。恒等式 $2(k+4)^2=(k+5)^2+(k^2+6k+7)$ 允许把下一步平方夹在前一步的两倍之下，再用 \nolinkurl{pow_succ} 改写下一次幂。
+
+\subsection{用升阶乘完成组合估计}
+\nolinkurl{power_le_factorial_mul_four_power} 先把 $(s+1)^s$ 与升阶乘比较，再以 \nolinkurl{Nat.ascFactorial_eq_factorial_mul_choose} 得到 $s!\binom{2s}{s}$。随后将上指标扩大一并应用中央二项式系数界。
+
+\subsection{从自然数消去到严格式}
+主证明取 $N=8c+4$，先用 \nolinkurl{Nat.sub_add_cancel} 将 $(c-1)+1$ 恢复成 $c$。对 $cn$ 的缩放链用单调性反证消去，得到 $(n+8)s<2^n$。\nolinkurl{baseBound} 吸收平方项，\nolinkurl{powerFour} 把 $4$ 并入二的指数，最后用阶乘正性保持严格。
+
 \begin{thebibliography}{9}
 
 \bibitem{task}

@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{四阶积和式仿射行列式表示的线性无关性}
+\hypersetup{pdftitle={四阶积和式仿射行列式表示的线性无关性},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+若对所有四阶复矩阵 $X$，$\operatorname{perm}_4(X)=\det(A+\sum_{ij}X_{ij}B_{ij})$，则十六个系数矩阵 $B_{ij}$ 在 $\mathbb C$ 上线性无关。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{把线性关系变成不变方向}
+由 \nolinkurl{Fintype.linearIndependent_iff}，只需证 $\sum_{ij}c_{ij}B_{ij}=0$ 蕴含各系数为零。设 $C=(c_{ij})$，表示右端在 $X$ 改为 $X+tC$ 时保持不变，故积和式沿这些直线恒定。
+
+\subsection{用缺行的置换矩阵提取一个系数}
+对位置 $(i,j)$ 选择 $\tau(i)=j$ 的置换，保留其置换矩阵中除了第 $i$ 行之外的项。对每个排列项，把第 $i$ 行因子 $tC_{i,\sigma(i)}$ 提出。于 $t=0$ 的导数只在其他行的因子全为一时存活。排列若在其他行同 $\tau$，在最后一行也相同。
+
+\subsection{比较导数并逐个消去系数}
+\nolinkurl{NoDirection.detect} 用 \nolinkurl{HasDerivAt.fun_sum} 合并排列项的导数，结果为 $C_{ij}$。恒定方向的导数为零，导数唯一性给 $C_{ij}=0$。位置任意，故全部系数为零。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S62c6a4b6b0049e5bc26ec06302150842}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S62c6a4b6b0049e5bc26ec06302150842 :
+    forall  (n : Nat) (A : Matrix (Fin n) (Fin n) Complex) (B : Fin 4  ->  Fin 4  ->  Matrix (Fin n) (Fin n) Complex), (forall  X : Matrix (Fin 4) (Fin 4) Complex, (sum  sigma : Equiv.Perm (Fin 4), prod  i, X i (sigma i)) = (A + sum  i, sum  j, X i j  *  B i j).det)  ->  LinearIndependent Complex (fun p : Fin 4  *  Fin 4 => B p.1 p.2)
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{14af4321025b41054f77a4a59b205b6a0da56b081ec32e1cd991f65789931264}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/422252886553db2a3c3d55bb9debf0e4c22aa624264eae504109b4ab0e0de7ef.json}{题面及公开记录}. \href{https://opengoat.com/blob/14af4321025b41054f77a4a59b205b6a0da56b081ec32e1cd991f65789931264}{公开原件}.
+\end{thebibliography}
+\end{document}

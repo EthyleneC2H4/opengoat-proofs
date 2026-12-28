@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Counting residuals of a disjunction of disjoint pairs}
+\hypersetup{pdftitle={Counting residuals of a disjunction of disjoint pairs},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+A disjunction of $m$ disjoint two-variable conjunctions and at least one unit term has at most $2^m+1$ residual functions under any partition, attained by the given partition. The companion theorem gives the exact $2^r+\delta$ for arbitrary partitions.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{TheLarkInn}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Classify terms under a fixed-side assignment}
+Pairs entirely on the free side stay intact. A split pair needs only the bit at its fixed endpoint. A pair entirely fixed and true makes the whole function constant true, as does a true unit term on the fixed side.
+
+\subsection{Construct the cover and distinguish residuals}
+Give one residual template per Boolean description of length $m$, plus the constant true function. The prescribed partition splits all $m$ pairs and permits a fixed unit term to trigger true. Making a single free endpoint true distinguishes descriptions that differ there.
+
+\subsection{Count exactly for an arbitrary partition}
+\nolinkurl{exact_count} proves injectivity of the template family indexed by the $r$ split pairs and realizes every template. A fully fixed pair or fixed unit is precisely the trigger for the additional constant true function, yielding the indicator $\delta$.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S4ec301a7d4517d6bcdfc7d68ef43b7db} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S4ec301a7d4517d6bcdfc7d68ef43b7db :
+    forall  m d : Nat, 0 < d  ->
+      let X := Nat  ->  Prop
+      let F := X  ->  Prop
+      let f : F := fun x => (exists  j < m, x j  /\  x (m+d+j))  \/  (exists  j, m  <=  j  /\  j < m+d  /\  x j)
+      let cover := fun (P : X) (R : Finset F) => forall  x : X,
+        (fun y : X => f (fun j => @ite Prop (P j) (Classical.propDecidable _) (x j) (y j)))  in  R
+      (forall  P, exists  R, cover P R  /\  R.card  <=  2^m+1)  /\
+        forall  R, cover (fun i => i < m+d) R  ->  2^m+1  <=  R.card
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{620ba91b6c08a230c684de9048be63d0cdea2f9f996a034a792cceff49500150}
+
+Companion artifacts include \nolinkurl{support/ResidualCount.lean}, \nolinkurl{support/residual_small.py}, \nolinkurl{support/residual_cases.json}.
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/13c0cf227ffdbf531554bb3ba9a1e15358ae417338fec0693832f0c8ca652c37.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{重排行列式表示必须保持置换支撑}
+\hypersetup{pdftitle={重排行列式表示必须保持置换支撑},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+若单个经变量双射重排和标量缩放的 $n$ 阶行列式等于积和式，则重排把每个排列图支撑送到另一个排列图支撑。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{TheLarkInn}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{在排列图上作布尔指示求值}
+固定积和式中的排列图，对支撑内置 $1$、外置 $0$。积和式恰留下一个排列项，求值为 $1$。因此重排行列式也有某个非零排列项。
+
+\subsection{把非零项的包含关系升级为等号}
+非零项的每个变量必须在选定图内。重排是双射，使这 $n$ 个变量互不相同。二者基数均为 $n$，故支撑相等。\nolinkurl{match_all} 将这一结果对每个积和式支撑实例化。
+
+\subsection{用有限单射反转匹配方向}
+选择每个被命中的行列式排列，得到从排列集合到自身的映射。不同图不能同码，故映射单射，从而满射。对给定行列式排列使用其原像并调整逆排列的索引，得到正式的像等式。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S5e6e9bada64f19ecbe54df303bafa006}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S5e6e9bada64f19ecbe54df303bafa006 :
+    forall  (K : Type) [Field K] (n : Nat) (a : Fin n  ->  Fin n  ->  K) (pi : Equiv.Perm (Fin n  *  Fin n)), Matrix.permanent (Matrix.of fun j k : Fin n => (MvPolynomial.X (j, k) : MvPolynomial (Fin n  *  Fin n) K)) = Matrix.det (Matrix.of fun j k : Fin n => MvPolynomial.C (a j k) * (MvPolynomial.X (pi (j, k)) : MvPolynomial (Fin n  *  Fin n) K))  ->  forall  tau : Equiv.Perm (Fin n), exists  sigma : Equiv.Perm (Fin n), Finset.univ.image (fun j : Fin n => pi (j, tau j)) = Finset.univ.image (fun j : Fin n => (j, sigma j))
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{a1f0ebf71473b6280ff64a0fc16eceaa7842b55e1d6a48af4e87ebc52480aa8d}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/815ee3f4cad6f9c90702fef3e526cb2f8c0f4bbb157ab614e9fbdb6fab4c918f.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

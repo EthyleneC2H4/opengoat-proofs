@@ -1,0 +1,51 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Preserving reachable values under image deduplication}
+\hypersetup{pdftitle={Preserving reachable values under image deduplication},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Filter $L$ to a list $R$ by removing entries $y$ with $f(y)=f(x)$. For each $z$, membership in the mapped list $f(x::R)$ is equivalent to membership in $f(x::L)$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Unfold list membership}
+Use \nolinkurl{List.map_cons}, \nolinkurl{List.mem_cons} and \nolinkurl{List.mem_map} to say either $z=f(x)$ or a tail witness maps to $z$. \nolinkurl{List.mem_filter} adds $f(y)\ne f(x)$ for a filtered witness.
+
+\subsection{Transport a filtered witness}
+The head case transfers directly. In the tail case, use the same $y$ and retain its membership in $L$ and equality $f(y)=z$.
+
+\subsection{Recover reachability by the target value}
+For the reverse tail case split on $z=f(x)$. Equality is witnessed by the head. Otherwise $f(y)=z$ ensures $f(y)\ne f(x)$ and hence $y\in R$. The target is the list-membership predicate.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S53998a69e619504feb666b5e81c3d0b4} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S53998a69e619504feb666b5e81c3d0b4 :
+    open PEqualNP.Library.Encodings in
+    forall  (f : List Bool  ->  List Bool), let C := fun x => frame x ++ frame (f x); forall  (L : List (List Bool)) (x : List Bool), let R := L.filter (fun y => decide (f y  !=  f x)); forall  z : List Bool, z  in  (x :: R).map f  <->  z  in  (x :: L).map f
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}, \nolinkurl{PEqualNP.Defs.Encodings}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{3d3b81c9edd83a04d8c4583efe021aafccf24d9801dce21260dca0da4a1d2d59}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/43a0a28e2511c195ed4455cca66cfa6fdd1e2d54c59b4453956c18312f24ad02.json}{Task statement and public record}. \href{https://opengoat.com/blob/3d3b81c9edd83a04d8c4583efe021aafccf24d9801dce21260dca0da4a1d2d59}{Public source artifact}.
+\end{thebibliography}
+\end{document}

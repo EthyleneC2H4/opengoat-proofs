@@ -1,0 +1,51 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Counting omitted sources along black-pebble paths}
+\hypersetup{pdftitle={Counting omitted sources along black-pebble paths},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Each disjoint region $A_i$ contains a target $y_i$, has only $x_i$ as a possible source, and gives each nonsource an internal predecessor. If a legal black-pebble path visits every target, the number of designated sources absent from its later configurations is at most the initial number of pebbles.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{HatBat}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Trace an occupied region backward}
+Fix an omitted source and induct backward on the path suffix. If a target visit occurs later, use induction to find an occupied vertex in the next configuration. If the visit is immediate, use the target itself.
+
+\subsection{Use legality to transfer occupancy to the previous state}
+Deletion or persistence transfers an occupied vertex directly. If a placement creates the only occupied vertex in the region, it cannot be the designated source because that source is absent. The legal placement requires its predecessors to be pebbled, and one lies in the region.
+
+\subsection{Inject omitted sources into the initial configuration}
+Backward induction supplies an initial pebble for each omitted index. Disjoint regions make these chosen vertices distinct, giving the cardinality bound.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S987a61ecf5712301eb35dd03bd413eaf} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S987a61ecf5712301eb35dd03bd413eaf :
+    open PEqualNP.Pebble in
+    forall  {n k : Nat} (G : GateGraph n) (A : Fin k  ->  Finset (Fin n)) (x y : Fin k  ->  Fin n) (P : Finset (Fin n)), (forall  i, y i  in  A i)  ->  (forall  i, forall  v  in  A i, G.src v = true  ->  v = x i)  ->  (forall  i, forall  v  in  A i, G.src v = false  ->  exists  u  in  A i, G.Edge u v)  ->  (forall  i j v, v  in  A i  ->  v  in  A j  ->  i = j)  ->  forall  L : List (Finset (Fin n)), List.IsChain (Step G.BlackMove) (P :: L)  ->  (forall  i, exists  Q  in  L, y i  in  Q)  ->  forall  I : Finset (Fin k), (forall  i  in  I, forall  Q  in  L, x i  not-in  Q)  ->  I.card  <=  P.card
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}, \nolinkurl{PEqualNP.Defs.Pebble}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{2c53c0a5cbe6159c9a11b33f8f83f24b2037681c906f8bf0a84b34077fc46fa1}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/7f53385a9621b055bbe279ade682c01e77f39a9fc8b2d2f056f46dbc2e4859ab.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

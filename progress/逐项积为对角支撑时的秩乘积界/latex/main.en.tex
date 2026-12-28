@@ -1,0 +1,58 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A rank-product bound for diagonal Hadamard support}
+\hypersetup{pdftitle={A rank-product bound for diagonal Hadamard support},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+For rational $3\times3$ matrices $P,Q$ whose entrywise product is supported on the diagonal with nonzero diagonal, their column-space dimensions satisfy $3\le r(P)r(Q)$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{davidmacro}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Linearize coordinatewise multiplication}
+Regard the columns as elements of their spans $U,W$. Restrict \nolinkurl{LinearMap.mul} to these spaces and use \nolinkurl{TensorProduct.lift} to obtain $F:U\otimes W\to\mathbb Q^3$.
+
+\subsection{Construct a preimage one coordinate at a time}
+For target $x$, lift $\sum_j\frac{x_j}{P_{jj}Q_{jj}}p_j\otimes q_j$. Its image at coordinate $i$ retains only $j=i$ because off-diagonal products vanish. The nonzero diagonal cancels the denominator.
+
+\subsection{Convert surjectivity to the dimension bound}
+\nolinkurl{LinearMap.finrank_le_finrank_of_surjective} bounds the three-dimensional codomain by the tensor-product dimension. \nolinkurl{Module.finrank_tensorProduct} identifies that dimension with the product of column-space dimensions.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S3a930f2e62c15ac52c01b8e7262c33e1} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S3a930f2e62c15ac52c01b8e7262c33e1 :
+    let C := Fin 3
+    let V := C  ->  Rat
+    let T := C  ->  C  ->  Rat
+    let rel := fun (P : T) (a : V) => forall  j : C, (sum  i : C, a i * P i j) = 0
+    let allLive := fun a : V => forall  i : C, a i  !=  0
+    let diagSupport := fun (P Q : T) => forall  i j : C, P i j * Q i j  !=  0  <->  i = j
+    forall  (P Q : T) (a b : V), diagSupport P Q  ->
+    let r := fun A : T => Module.finrank Rat (Submodule.span Rat (Set.range fun j : C => fun i : C => A i j))
+    3  <=  r P * r Q
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{0e3036b786a8c4b0173a89b66553976e4bca2aeecbdc7ac8aab643bfb20afd54}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/956cbb6b5ecb03524c1ca2b678917b4261855cc27fe37b59e30e255ca3444491.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

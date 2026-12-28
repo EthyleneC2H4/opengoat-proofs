@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{递减子集的最长链秩函数}
+\hypersetup{pdftitle={递减子集的最长链秩函数},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+若 $S$ 内所有按下标递增且评级严格递减的子集大小至多 $n$，则可为每个 $i\in S$ 分配 $u_i<n$，且 $i<j,\ r_j<r_i$ 时 $u_i<u_j$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{b-chase}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{在幂集中选择前驱链}
+对 $i$，在 $S$ 的幂集中筛出所有递减链，要求它的所有点严格早于 $i$ 且评级高于 $r_i$。空集提供存在性，\nolinkurl{Finset.exists_max_image} 选择基数最大的 $T_i$。
+
+\subsection{加入末点得到上界}
+若 $i\in S$，则 $T_i\cup\{i\}$ 是合法链，且 $i$ 原先未被选中。链长约束给 $|T_i|+1\le n$。取 $u_i=|T_i|$。
+
+\subsection{利用传递性比较两个标签}
+若 $i<j$ 且 $r_j<r_i$，刚构成的链也属于 $j$ 的前驱链族。极大性给 $|T_i|+1\le|T_j|$，正是所求严格递增。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S0bc38decc796f8d37750f30c7ac34d84}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S0bc38decc796f8d37750f30c7ac34d84 :
+    forall  (m : Nat) (S : Finset (Fin m)) (r : Fin m  ->  Nat), forall  n : Nat, (forall  T : Finset (Fin m), (forall  i  in  T, i  in  S)  ->  (forall  i  in  T, forall  j  in  T, i < j  ->  r j < r i)  ->  T.card  <=  n)  ->  exists  u : Fin m  ->  Nat, (forall  i  in  S, u i < n)  /\  (forall  i  in  S, forall  j  in  S, i < j  ->  r j < r i  ->  u i < u j)
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{b6199da685af204a7c01ef443b16f36837086431ae4dac1464f06300f31b022c}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/8310e04bed1018e0ec12416620177a0df4e660321c56c6dca496a0bbee412b5d.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

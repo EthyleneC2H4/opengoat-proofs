@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{逐项积为对角支撑时的秩乘积界}
+\hypersetup{pdftitle={逐项积为对角支撑时的秩乘积界},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+若两个 $3\times3$ 有理矩阵 $P,Q$ 的逐项乘积在对角条目非零、其他条目为零，且 $r(P),r(Q)$ 是列张成空间的维数，则 $3\le r(P)r(Q)$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{davidmacro}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{在线性空间上实现逐坐标乘法}
+把两个矩阵的列分别视为子空间 $U,W$ 的元素。\nolinkurl{LinearMap.mul} 限制到 $U\times W$，再经 \nolinkurl{TensorProduct.lift} 得线性映射 $F:U\otimes W\to\mathbb Q^3$。
+
+\subsection{按坐标构造每个向量的原像}
+对目标 $x$，取 $\sum_j \frac{x_j}{P_{jj}Q_{jj}}p_j\otimes q_j$。其第 $i$ 个像坐标只保留 $j=i$，因为其余逐项积为零。对角非零允许消去分母。
+
+\subsection{把满射转成维数比较}
+\nolinkurl{LinearMap.finrank_le_finrank_of_surjective} 给三维目标空间的维数不超过张量积。再用 \nolinkurl{Module.finrank_tensorProduct} 将右边识别为两个列空间维数的乘积。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S3a930f2e62c15ac52c01b8e7262c33e1}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S3a930f2e62c15ac52c01b8e7262c33e1 :
+    let C := Fin 3
+    let V := C  ->  Rat
+    let T := C  ->  C  ->  Rat
+    let rel := fun (P : T) (a : V) => forall  j : C, (sum  i : C, a i * P i j) = 0
+    let allLive := fun a : V => forall  i : C, a i  !=  0
+    let diagSupport := fun (P Q : T) => forall  i j : C, P i j * Q i j  !=  0  <->  i = j
+    forall  (P Q : T) (a b : V), diagSupport P Q  ->
+    let r := fun A : T => Module.finrank Rat (Submodule.span Rat (Set.range fun j : C => fun i : C => A i j))
+    3  <=  r P * r Q
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{0e3036b786a8c4b0173a89b66553976e4bca2aeecbdc7ac8aab643bfb20afd54}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/956cbb6b5ecb03524c1ca2b678917b4261855cc27fe37b59e30e255ca3444491.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{An obstruction to shared leading coefficients in ternary quadratic slices}
+\hypersetup{pdftitle={An obstruction to shared leading coefficients in ternary quadratic slices},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Two quadratic forms on ternary inputs share their $x^2$ coefficient. There is a contradiction if a predicate of the first value detects precisely the origin and a predicate of the second detects precisely $y=0$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{thatoneguy006}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Exclude a zero shared coefficient}
+If the shared coefficient $a$ were zero, the finite check \nolinkurl{hasRoot} gives a nonorigin zero for every choice of the four remaining coefficients. The origin implies $P(0)$, which would also detect that nonorigin point.
+
+\subsection{Compare values on and off the axis}
+For nonzero $a$, the finite check \nolinkurl{collision} produces $x,z$ giving equal values of the second polynomial at $(x,0)$ and $(z,1)$. The axis point forces $Q$ of this value, so the off-axis equivalence forces $1=0$.
+
+\subsection{Connect the fixed checks to the logic}
+\nolinkurl{decide} handles the fixed finite coefficient combinations on $\mathrm{Fin}(3)$. The arbitrary predicates $P,Q$ are handled outside the computations through the two equivalences.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S72359414925ca5a733f038a7dec55055} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S72359414925ca5a733f038a7dec55055 :
+    forall  (a b c d e f g h i : Fin 3) (P Q : Fin 3  ->  Prop), (forall  x y, P (a*x*x+b*x*y+c*y*y+d*x+e*y)  <->  x = 0  /\  y = 0)  ->  (forall  x y, Q (a*x*x+f*x*y+g*y*y+h*x+i*y)  <->  y = 0)  ->  False
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{9a1cfc4094e0acc36f5619a620e5c7690a91145036e9eaac7cebe0ddd0fc1665}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/ee46d7463fdbe4419da67f1eeeba44722fa386422304de2273efe1e61f95e005.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

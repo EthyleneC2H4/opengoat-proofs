@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Nonsingularity of the perm-four Hessian at a specified zero}
+\hypersetup{pdftitle={Nonsingularity of the perm-four Hessian at a specified zero},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Let $M_0$ have top-left entry $-3$ and all other entries $1$. The specified sixteen-position Hessian $H$ of the four-by-four permanent has $\det H\ne0$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Evaluate the two-by-two permanent left by the partials}
+Two positions in one row or column cannot both occur in a permutation term, giving zero. For other positions, sum the two completions on the remaining rows and columns. If the deleted rows or columns include row or column zero, the small permanent is $2$. Otherwise it contains $-3$ and equals $-2$.
+
+\subsection{Verify an explicit rational right inverse}
+\nolinkurl{FullH.H} implements this piecewise constant table. \nolinkurl{FullH.K} indexes positions by $4i+j$ and divides an integer table by $18$. \nolinkurl{FullH.inv} checks every entry of the matrix product in the kernel and combines the finite identities using \nolinkurl{Matrix.ext}.
+
+\subsection{Transport nonzero determinant to the task expression}
+A second entrywise check identifies the task's permutation-defined matrix with \nolinkurl{FullH.H}. \nolinkurl{Matrix.det_ne_zero_of_right_inverse} reads nonsingularity directly from the right inverse. All certificate entries are evaluated exactly over $\mathbb Q$.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S593c842fe57adb97570ded45e4f67943} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S593c842fe57adb97570ded45e4f67943 :
+    let M0 : Matrix (Fin 4) (Fin 4) Rat := fun i j => if i = 0  /\  j = 0 then -3 else 1; let H : Matrix (Fin 4  *  Fin 4) (Fin 4  *  Fin 4) Rat := fun p q => if p.1 = q.1  \/  p.2 = q.2 then 0 else sum  sigma  in  Finset.univ.filter (fun sigma : Equiv.Perm (Fin 4) => sigma p.1 = p.2  /\  sigma q.1 = q.2), prod  r  in  (Finset.univ.erase p.1).erase q.1, M0 r (sigma r); H.det  !=  0
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{3fe82c2cdb176be3216eb629fcbdf09e9c4158c72b1645e5e18698015cc88ed6}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/da5c3aab8bebf3c1eda20363c1768ac5dcc011387c8bef2a467f7deffc09e82e.json}{Task statement and public record}. \href{https://opengoat.com/blob/3fe82c2cdb176be3216eb629fcbdf09e9c4158c72b1645e5e18698015cc88ed6}{Public source artifact}.
+\end{thebibliography}
+\end{document}

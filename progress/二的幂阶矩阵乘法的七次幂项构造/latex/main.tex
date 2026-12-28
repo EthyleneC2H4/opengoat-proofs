@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{二的幂阶矩阵乘法的七次幂项构造}
+\hypersetup{pdftitle={二的幂阶矩阵乘法的七次幂项构造},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+对每个 $d\in\mathbb N$，两个 $2^d\times2^d$ 有理矩阵的乘法可用 $7^d$ 项的双线性分解表示。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地补证 \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{从迹分解抽取有序的输入输出因子}
+读取七组三因子系数。前两因子各只读一个输入矩阵。第三因子的 $Z_{ji}$ 系数成为输出矩阵第 $(i,j)$ 个条目，因为 $\operatorname{tr}(WZ)=\sum_{i,j}W_{ij}Z_{ji}$。\nolinkurl{StrassenPowers} 中的二阶计算逐项核验。
+
+\subsection{从一阶起步作张量递推}
+$d=0$ 时一阶矩阵只需一项。将当前大小的算法与二阶七项算法代入矩形乘法的次乘性引理，三个尺寸各乘二，项数乘七。
+
+\subsection{化简幂次与整理量词}
+用后继幂公式将递推输出化为指定尺寸与项数，得到对所有自然数 $d$ 的存在结论。计数对象是双线性分解的秩一项数。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{Consequence.powers}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem powers (d : Nat) : BR (2^d) (2^d) (2^d) (7^d)
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{8dc1790cf8e473dc4c880203ff4de57f808541383aa3e74c2a1bdc8b055d4998}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/4c5d6bc99288f520455ebcab0be169645a5159763b9ace5963cedea73922133f.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

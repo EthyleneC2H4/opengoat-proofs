@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{二元滑动路径的转弯上界}
+\hypersetup{pdftitle={二元滑动路径的转弯上界},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+令 $b_i$ 为方向位，$v_i$ 为到位置 $i$ 为止的 $1$ 数，$t_i$ 为方向改变数。题面给定初值与两个递推式，结论为 $t_n+b_n\le2v_n$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{建立带边界的归纳不变量}
+对每个 $i\le n$ 证明同一不等式。$i=0$ 时用 $v_0=b_0,\ t_0=0$，归于自然数不等式 $b_0\le2b_0$。
+
+\subsection{按相邻方向分类}
+在 $i+1\le n$ 时取得两条更新等式。若 $b_i=b_{i+1}$，改变次数不增加，新左端等于旧左端，而右端增加 $2b_{i+1}$。若不同，则 $b_i+b_{i+1}\ge1$，故左端变化 $1+b_{i+1}-b_i\le 2b_{i+1}$。
+
+\subsection{在终点代入不变量}
+\nolinkurl{bound} 先把归纳假设限制到 $i\le n$，用 \nolinkurl{ite_eq_left} 或 \nolinkurl{ite_eq_right} 展开转弯指示，再由 \nolinkurl{omega} 处理上述两个算术分支。以 \nolinkurl{le_rfl} 取 $i=n$。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.Sed4d083d7d1708b9428c0aa2143bfe82}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sed4d083d7d1708b9428c0aa2143bfe82 :
+    forall  (n : Nat) (v t b : Nat  ->  Nat), v 0 = b 0  ->  t 0 = 0  ->  (forall  i, i  <=  n  ->  b i  <=  1)  ->  (forall  i, i < n  ->  v (i+1) = v i + b (i+1)  /\  t (i+1) = t i + (if b i = b (i+1) then 0 else 1))  ->  t n + b n  <=  2 * v n
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{4f262128c2117980b13111ac99f8f1e9d03815d903d82e3d5b310ddc90060279}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/0dab92e9694ca810a20e0031b6913fbd10429d716cb28ef05ce7191fef52639c.json}{题面及公开记录}. \href{https://opengoat.com/blob/4f262128c2117980b13111ac99f8f1e9d03815d903d82e3d5b310ddc90060279}{公开原件}.
+\end{thebibliography}
+\end{document}

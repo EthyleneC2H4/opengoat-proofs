@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A turn bound for binary step paths}
+\hypersetup{pdftitle={A turn bound for binary step paths},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Let $b_i$ be the direction bit, $v_i$ the number of ones through position $i$, and $t_i$ the number of changes. The given initial values and recurrences imply $t_n+b_n\le2v_n$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{State the bounded induction invariant}
+Prove the same inequality for every $i\le n$. At $i=0$, the equations $v_0=b_0$ and $t_0=0$ reduce the goal to $b_0\le2b_0$.
+
+\subsection{Split on consecutive directions}
+At $i+1\le n$ use both update equations. If $b_i=b_{i+1}$, the left side stays fixed and the right side increases by $2b_{i+1}$. If they differ, $b_i+b_{i+1}\ge1$, so the left increment $1+b_{i+1}-b_i$ is at most $2b_{i+1}$.
+
+\subsection{Evaluate the invariant at the endpoint}
+\nolinkurl{bound} supplies the predecessor bound, simplifies the change indicator by \nolinkurl{ite_eq_left} or \nolinkurl{ite_eq_right}, and uses \nolinkurl{omega} in both arithmetic branches. Evaluate at $i=n$ using \nolinkurl{le_rfl}.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.Sed4d083d7d1708b9428c0aa2143bfe82} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sed4d083d7d1708b9428c0aa2143bfe82 :
+    forall  (n : Nat) (v t b : Nat  ->  Nat), v 0 = b 0  ->  t 0 = 0  ->  (forall  i, i  <=  n  ->  b i  <=  1)  ->  (forall  i, i < n  ->  v (i+1) = v i + b (i+1)  /\  t (i+1) = t i + (if b i = b (i+1) then 0 else 1))  ->  t n + b n  <=  2 * v n
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{4f262128c2117980b13111ac99f8f1e9d03815d903d82e3d5b310ddc90060279}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/0dab92e9694ca810a20e0031b6913fbd10429d716cb28ef05ce7191fef52639c.json}{Task statement and public record}. \href{https://opengoat.com/blob/4f262128c2117980b13111ac99f8f1e9d03815d903d82e3d5b310ddc90060279}{Public source artifact}.
+\end{thebibliography}
+\end{document}

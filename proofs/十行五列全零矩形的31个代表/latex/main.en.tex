@@ -1,0 +1,51 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Thirty-one representatives of ten-by-five zero rectangles}
+\hypersetup{pdftitle={Thirty-one representatives of ten-by-five zero rectangles},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Let $B$ be a ten-by-five zero rectangle in the given $25\times30$ matrix overlapping a fixed block $A$ in at least three cells. If its column mask is minimum under the incidence-preserving permutations fixing $A$, the mask lies in the displayed list of thirty-one values.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Deduce the structure of the five lines}
+The five supports have total size $25$ and their union has at most $15$ points. Pairwise intersections are at most one, and two-term inclusion-exclusion gives the lower bound $25-\binom52=15$. Equality forces every pair to meet and excludes triple concurrence. \nolinkurl{rules} supplies the structural constraints used by the formal search.
+
+\subsection{Check the symmetries actually used}
+\nolinkurl{valid} checks the row and column maps as finite bijections preserving incidence and fixing $A$. \nolinkurl{Equiv.ofBijective} packages them as the permitted permutations. Minimality gives $\operatorname{code}(B_2)\le\operatorname{moved}(g,B_2)$ for each checked motion.
+
+\subsection{Prove completeness of the list}
+\nolinkurl{complete} inducts over the unprocessed columns, maintaining the chosen subset, its mask and incidence state. It uses the concurrence constraints, overlap condition and checked symmetry inequalities. \nolinkurl{checked} evaluates the recursion from the empty choice, and the conclusion is membership in one of the four lists in the task.
+
+\clearpage
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S41de9c669b496b6e9302c39a33877975} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S41de9c669b496b6e9302c39a33877975 :
+    forall  B : (Finset (Fin 25)  *  Finset (Fin 30)), let A : Finset (Fin 25)  *  Finset (Fin 30) := ({0,1,5,6,13,23}, {2,4,7,8,12,19,23,24,28}); let M : List Nat := [34636833, 35719234, 37884036, 42213640, 50872848, 69345793, 71581730, 76022852, 83921032, 68227344, 138938625, 142643714, 151068708, 135413832, 136578192, 276906113, 285345026, 269748740, 271061032, 272670800, 553914433, 538452098, 539017476, 541132296, 545392688]; let z : Fin 25  ->  Fin 30  ->  Prop := fun i j => (M.getD i.val 0).testBit j.val = false; let least := fun D : Finset (Fin 25)  *  Finset (Fin 30) => forall  (e : Equiv.Perm (Fin 25)) (f : Equiv.Perm (Fin 30)), (forall  i j, z (e i) (f j)  <->  z i j)  ->  (A.1.map e.toEmbedding, A.2.map f.toEmbedding) = A  ->  (sum  j  in  D.2, 2^j.val : Nat)  <=  sum  j  in  D.2.map f.toEmbedding, 2^j.val; least B  ->  B.1.card = 10  ->  B.2.card = 5  ->  (forall  i  in  B.1, forall  j  in  B.2, z i j)  ->  3  <=  (A.1  inter  B.1).card * (A.2  inter  B.2).card  ->  (sum  j  in  B.2, 2^j.val : Nat)  in  ([35692672, 134252612, 134750728, 1115268, 1314952, 1577473, 8520840, 33628304, 34079880] : List Nat)  \/  (sum  j  in  B.2, 2^j.val : Nat)  in  ([1085508, 1097872, 1188100, 1574152, 1589284, 2134145, 33621252, 33820720, 34080804, 35131456] : List Nat)  \/  (sum  j  in  B.2, 2^j.val : Nat)  in  ([8652930, 33589520, 8524033, 34083074] : List Nat)  \/  (sum  j  in  B.2, 2^j.val : Nat)  in  ([2623620, 8422672, 8429700, 42469504, 134484228, 134746192, 151523456, 8917136] : List Nat)
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{c11062c68a757139ab8f4b78051d0f903a29e91ffd679b344033e20973214a4a}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/f720cae381f0192d86891336fb36a205e11aa40ab27a7ccabdcfed3ab7784889.json}{Task statement and public record}. \href{https://opengoat.com/blob/c11062c68a757139ab8f4b78051d0f903a29e91ffd679b344033e20973214a4a}{Public source artifact}.
+\end{thebibliography}
+\end{document}

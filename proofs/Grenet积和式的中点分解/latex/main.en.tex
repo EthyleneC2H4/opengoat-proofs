@@ -82,6 +82,15 @@ The declaration \nolinkurl{OG.S4b25c477f57c18b9961b172f871f7e35} appears in \tex
 OpenGoat recorded \texttt{proved} \cite{task}.
 Codex assisted with formalization and drafting.
 
+\clearpage
+\section{Lean proof walkthrough}
+
+\subsection{Build the bijection with filtered permutations}
+\nolinkurl{assemble} combines two permutations into an eight-position permutation satisfying the prefix condition. Injectivity of the row and column reindexings recovers the two components pointwise. Conversely a reordered eligible permutation maps the left summand to itself. The finite sum-type permutation lemma recovers its two components.
+
+\subsection{Move from the filtered sum to the subtype}
+\nolinkurl{Finset.sum_subtype} moves the filtered sum to the subtype. Reindex it along the bijection, split each product at the fourth row using \nolinkurl{Fin.prod_univ_add}, and use distributivity to separate the two sums.
+
 \begin{thebibliography}{9}
 
 \bibitem{grenet}

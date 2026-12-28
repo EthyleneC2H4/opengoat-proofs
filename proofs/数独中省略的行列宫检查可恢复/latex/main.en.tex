@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Recovering omitted Sudoku row, column and box checks}
+\hypersetup{pdftitle={Recovering omitted Sudoku row, column and box checks},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+For the four-index Sudoku model with $n^2$ symbols, each band can omit at most one row check and each stack at most one column and one box check, with a stack containing an omitted column having no omitted box. The remaining injectivity checks imply all rows, columns and boxes.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Turn a complete group check into surjectivity}
+Each group is indexed by $\mathrm{Fin}(n)\times\mathrm{Fin}(n)$ and the symbols form $\mathrm{Fin}(n^2)$. Equal cardinalities turn injectivity into surjectivity, so a symbol occurs exactly once in each complete group. \nolinkurl{Fintype.bijective_iff_injective_and_card} performs the conversion.
+
+\subsection{Prove the transfer lemma}
+\nolinkurl{GridRecovery.transfer} fixes a symbol and chooses its unique position in each source group. Project this position to its target-group index. Surjectivity of the other target groups and a witness in the missing group make this projection onto $\mathrm{Fin}(n)$, hence injective. Two equal-symbol positions in the missing group come from one source group and coincide by its uniqueness.
+
+\subsection{Apply transfer in dependency order}
+First recover missing columns from the completed boxes in their stacks. The full column checks then recover any missing box. Finally use full box checks to recover missing rows in each band. \nolinkurl{Equiv.prodComm} preserves injectivity through the index swaps.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S1cc7dbe8dae4f104a61c35949a7f8cb5} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S1cc7dbe8dae4f104a61c35949a7f8cb5 :
+    forall  (n : Nat) (g : Fin n  ->  Fin n  ->  Fin n  ->  Fin n  ->  Fin (n * n)) (R C D : Fin n  ->  Fin n  ->  Prop), let A := fun i a  =>  Function.Injective (fun p : Fin n  *  Fin n  =>  g i a p.1 p.2); let L := fun j b  =>  Function.Injective (fun p : Fin n  *  Fin n  =>  g p.1 p.2 j b); let B := fun j i  =>  Function.Injective (fun p : Fin n  *  Fin n  =>  g i p.1 j p.2); let U := fun H : Fin n  ->  Fin n  ->  Prop  =>  forall  i a b, H i a  ->  H i b  ->  a = b; U R  ->  U C  ->  U D  ->  (forall  j b i, C j b  ->  not  D j i)  ->  (forall  i a, not  R i a  ->  A i a)  ->  (forall  j b, not  C j b  ->  L j b)  ->  (forall  j i, not  D j i  ->  B j i)  ->  (forall  i a, A i a)  /\  (forall  j b, L j b)  /\  (forall  j i, B j i)
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{59a2f3736855e98bfd29abd82fc5d92e0a6c22b1d7ff0b20534cff21c557d6a1}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/90a68c8441bfdc769af7c2d2d2ed45dabf55a9f8d2076105110ce0dfc599f5c5.json}{Task statement and public record}. \href{https://opengoat.com/blob/59a2f3736855e98bfd29abd82fc5d92e0a6c22b1d7ff0b20534cff21c557d6a1}{Public source artifact}.
+\end{thebibliography}
+\end{document}

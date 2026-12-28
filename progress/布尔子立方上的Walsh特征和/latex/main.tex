@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{布尔子立方上的Walsh特征和}
+\hypersetup{pdftitle={布尔子立方上的Walsh特征和},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+在固定坐标集 $J$ 上要求 $x|_J=a|_J$。频率 $S$ 的整系数 Walsh 特征在该子立方上的总和为 $2^{n-|J|}\chi_S(a)$，若 $S$ 含 $J$ 外的坐标则为零。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{willakone}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{逐坐标写出带指示的因子}
+每个坐标乘两个因子：固定坐标不匹配时为零的指示，以及频率所需的符号。\nolinkurl{Finset.prod_boole} 识别所有固定坐标的合取。乘积恰是子立方指示乘 $\chi_S(x)$。
+
+\subsection{将总和分离为两个取值的乘积}
+经 \nolinkurl{Fintype.prod_sum} 交换对全体布尔输入的和与坐标积。固定坐标只有赋值 $a_i$ 产生贡献。自由且在 $S$ 中的坐标贡献 $1+(-1)=0$，其余自由坐标贡献二。
+
+\subsection{收集固定符号与自由坐标数}
+若 $S\subseteq J$，固定坐标符号乘积为 $\chi_S(a)$，自由坐标数为 $n-|J|$。另一分支从 $S\setminus J$ 取零因子。计算在整数上进行，无归一化除法。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.Sc2446e23a9061d5b36490269a33f1f1d}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sc2446e23a9061d5b36490269a33f1f1d :
+    forall  (n : Nat) (S J : Finset (Fin n)) (a : Fin n  ->  Bool), let chi := fun x : Fin n  ->  Bool => prod  i  in  S, if x i then (-1 : Int) else 1; (sum  x  in  Finset.univ.filter (fun x : Fin n  ->  Bool => forall  j  in  J, x j = a j), chi x) = if S  subset  J then (2 : Int) ^ (n - J.card) * chi a else 0
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{e41d796fbc591e5c5adb98cb361cef127a8c62ae5c078f30d8961328ff740b95}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/3d108c9f86063d89df0cfc50383d176b7e39c0cc9ed3c16c5acde64600c174e6.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

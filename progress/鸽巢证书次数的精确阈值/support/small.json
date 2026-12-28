@@ -1,0 +1,32 @@
+[
+  {
+    "n": 1,
+    "sets": 1,
+    "row_checks": 2,
+    "assignments": 1
+  },
+  {
+    "n": 2,
+    "sets": 7,
+    "row_checks": 21,
+    "assignments": 8
+  },
+  {
+    "n": 3,
+    "sets": 79,
+    "row_checks": 316,
+    "assignments": 81
+  },
+  {
+    "n": 4,
+    "sets": 1351,
+    "row_checks": 6755,
+    "assignments": 1024
+  },
+  {
+    "n": 5,
+    "sets": 31931,
+    "row_checks": 191586,
+    "assignments": 15625
+  }
+]

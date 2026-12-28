@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{The maximum nonincidence rectangle of the 23-point design}
+\hypersetup{pdftitle={The maximum nonincidence rectangle of the 23-point design},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Let $A$ be a point set and $N$ the number of septads disjoint from it. Then $|A|N\le240$. The companion formalization proves equality exactly at $|A|=2$ or $3$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{leomarchetti}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Apply fourth-order inclusion-exclusion}
+Write $a=|A|$. Counting incidences with subsets of sizes one through four gives $N\le253-77a+21\binom a2-5\binom a3+\binom a4$. The bound applies the truncated inclusion-exclusion inequality to each block intersection.
+
+\subsection{Reduce large sets to seven points}
+For $a\le7$, check the seven-point range directly. For $a>7$, a seven-point subset of $A$ gives $N\le15$. If any block avoids $A$, its complement has at least seven points, so $a\le16$ and the product is at most $16\cdot15$.
+
+\subsection{Determine the equality cases}
+\nolinkurl{Blocks23.tight} obtains $120$ avoiding blocks for two points and $80$ for three. For a large set equality would require $a=16,N=15$, but a seven-point complement contains at most one septad. The remaining small cardinalities are excluded by the inclusion-exclusion counts.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S8d955393597c14d555d143233129d20d} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S8d955393597c14d555d143233129d20d :
+    forall  S : Fin 253  ->  Finset (Fin 23), (forall  B, (S B).card = 7)  ->  (forall  T : Finset (Fin 23), T.card = 4  ->  exists ! B, T  subset  S B)  ->  forall  A : Finset (Fin 23), A.card * (Finset.univ.filter fun B => Disjoint A (S B)).card  <=  240
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{da81966668fbbb1556ef61625f7b96a2072456141312ba86fc8d8e84e89f28f4}
+
+Companion artifacts include \nolinkurl{support/SharpDesign.lean}, \nolinkurl{support/check_design.py}.
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/50703bac7f0c17f95fb177f9d8c5baf41089deaece24341213f753e46bab85c0.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

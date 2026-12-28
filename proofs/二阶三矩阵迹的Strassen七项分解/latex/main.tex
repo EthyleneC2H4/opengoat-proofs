@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{二阶三矩阵迹的Strassen七项分解}
+\hypersetup{pdftitle={二阶三矩阵迹的Strassen七项分解},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+在有理多项式环中，$T=\operatorname{tr}(XYZ)=\sum_{i,j,k<2}X_{ij}Y_{jk}Z_{ki}$ 可以表示成七个乘积之和，每个乘积含三个一次式。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{将一次式表示为系数向量}
+变量用 $\mathrm{Fin}(3)\times\mathrm{Fin}(2)\times\mathrm{Fin}(2)$ 编号。\nolinkurl{e} 是只取一个条目的单位系数向量，\nolinkurl{lin} 把向量送到相应多项式。\nolinkurl{lin_e}、\nolinkurl{lin_add} 和 \nolinkurl{lin_sub} 把向量的加减转换成多项式加减。
+
+\subsection{给出七组显式见证}
+\nolinkurl{coeff} 是一个七行向量表。首行为 $(X_{00}+X_{11})(Y_{00}+Y_{11})(Z_{00}+Z_{11})$。第二行为 $(X_{10}+X_{11})Y_{00}(Z_{01}-Z_{11})$。后面的五行按相同的三组变量索引读取。第三因子的转置顺序来自 $\operatorname{tr}(WZ)=\sum_{i,k}W_{ik}Z_{ki}$。
+
+\subsection{验证多项式系数}
+把 \nolinkurl{coeff} 作为存在量词的见证。通过 \nolinkurl{Fin.sum_univ_succ}、\nolinkurl{Fin.prod_univ_three} 展开有限和积并化简一次式。\nolinkurl{ring} 核验两端的系数完全相等。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S22024a9dbe0496e34ad046223c9199fd}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S22024a9dbe0496e34ad046223c9199fd :
+    let T : MvPolynomial (Fin 3  *  Fin 2  *  Fin 2) Rat := sum  i : Fin 2, sum  j : Fin 2, sum  k : Fin 2, MvPolynomial.X (0, i, j) * MvPolynomial.X (1, j, k) * MvPolynomial.X (2, k, i); let TC : MvPolynomial (Fin 3  *  Fin 2  *  Fin 2) Complex := sum  i : Fin 2, sum  j : Fin 2, sum  k : Fin 2, MvPolynomial.X (0, i, j) * MvPolynomial.X (1, j, k) * MvPolynomial.X (2, k, i);
+
+    exists  c : Fin 7  ->  Fin 3  ->  (Fin 3  *  Fin 2  *  Fin 2  ->  Rat), T = sum  l, prod  m, sum  v, MvPolynomial.C (c l m v) * MvPolynomial.X v
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{8bacd5a75f3d3b387045fca1b31a2d281c7e24fd37e472fd3990b03371dcaea7}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/e9d76e63fdc35f69ac25e95704b20e6427e03fa716045576e85cd4d6244c4eac.json}{题面及公开记录}. \href{https://opengoat.com/blob/8bacd5a75f3d3b387045fca1b31a2d281c7e24fd37e472fd3990b03371dcaea7}{公开原件}.
+\end{thebibliography}
+\end{document}

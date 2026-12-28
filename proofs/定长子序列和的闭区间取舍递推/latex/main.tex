@@ -84,6 +84,15 @@ Lean 用 \nolinkurl{List.sublist_cons_iff} 分解前向见证，反向用
 Lean 声明 \nolinkurl{OG.S3ff4d28bcb15d984744b048e8015b1e5} 位于 \texttt{Main.lean}。\par
 平台裁决为 \texttt{proved} \cite{task}。Lean 形式化和本文撰写使用了 Codex 辅助。
 
+\clearpage
+\section{Lean 证明过程详解}
+
+\subsection{前向见证的结构分解}
+\nolinkurl{List.sublist_cons_iff} 的两个分支分别为 $u\preceq L$ 和 $u=a::v$，$v\preceq L$。保留见证时，\nolinkurl{List.length_cons} 与 \nolinkurl{List.sum_cons} 把长度和和式的两个约束降为尾表约束。
+
+\subsection{反向构造与边界}
+第一支用 \nolinkurl{List.Sublist.cons} 把原见证放回较长表。第二支用 \nolinkurl{List.Sublist.cons_cons} 同时添加表头。三个独立目标分别恢复长度、下端点和上端点，后两者在整数上由 \nolinkurl{omega} 做平移。重复数值不会改变对位置的选择。
+
 \begin{thebibliography}{9}
 
 \bibitem{task}

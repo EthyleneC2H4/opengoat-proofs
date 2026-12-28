@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{弦图顶点删除的已采纳条件分解}
+\hypersetup{pdftitle={弦图顶点删除的已采纳条件分解},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+分解证书以图核性质和编码扩展性质为两个子命题，证明它们蕴含题面要求的保答案、预算不增且具下降度量的缩减步骤。母题当前仍开放。
+\end{abstract}
+\maketitle
+\section{归档状态}
+平台采纳的条件分解 \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{给出两个逻辑接口}
+一个子命题在合法图编码上提供有规模界的输出并保持答案，另一个把这种机器扩展到所有输入。证书的正式定理以这两项为假设。
+
+\subsection{从长度比较得到下降条件}
+辅助构造读出原输入和候选输出，选编码更短者，等长时保留原输入。证明因而得到每步编码长度与预算不增，并利用图核的规模界约束保留不动的实例。
+
+\subsection{记录证书满足的结论}
+分解封装中的子命题与条件蕴含是一并提交的。母题仍需要子命题的实现。配套档案包含被采纳两项版、早期三项草稿以及本地条件引理。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.Split.S31a288cd1932ed2840e8750fc09792d5}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Split.S31a288cd1932ed2840e8750fc09792d5 :
+(let enc := fun p : List Bool  *  Nat => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1;
+let Graph := [U+03A3] n : Nat, (Fin ((n + 1) * n / 2)  ->  Bool);
+let pack := fun d : Graph  *  Nat => (List.ofFn d.1.2, d.2);
+let code := fun d : Graph  *  Nat => enc (pack d);
+let OK := fun (v : Nat) (bits : List Bool) (k : Nat) => exists  S : Finset (Fin v), S.card  <=  k  /\  forall  (m : Nat) (c : Fin m  ->  Fin v), 4  <=  m  ->  Function.Injective c  ->  (forall  i : Fin m, c i  not-in  S)  ->  not  (forall  i j : Fin m, ((((c i : Nat) < (c j : Nat)  /\  bits.getD ((c j : Nat) * ((c j : Nat) - 1) / 2 + (c i : Nat)) false = true)  \/  ((c j : Nat) < (c i : Nat)  /\  bits.getD ((c i : Nat) * ((c i : Nat) - 1) / 2 + (c j : Nat)) false = true))  <->  (((i : Nat) + 1) % m = (j : Nat)  \/  ((j : Nat) + 1) % m = (i : Nat))));
+let good := fun d : Graph  *  Nat => OK (d.1.1 + 1) (pack d).1 d.2;
+exists  (g : Graph  *  Nat  ->  Graph  *  Nat) (b : Nat  ->  Nat) (c : Nat),
+  PEqualNP.CircuitLowerBounds.ComputableWithin code code g (fun d => c * ((code d).length + 1)^c)  /\
+  (forall  d, good d  <->  good (g d))  /\  (forall  d, (g d).2  <=  d.2)  /\  forall  d, (g d).1.1  <=  b d.2)  ->
+(let enc := fun p : List Bool  *  Nat => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1;
+let Graph := [U+03A3] n : Nat, (Fin ((n + 1) * n / 2)  ->  Bool);
+let pack := fun d : Graph  *  Nat => (List.ofFn d.1.2, d.2);
+let code := fun d : Graph  *  Nat => enc (pack d);
+forall  (g : Graph  *  Nat  ->  Graph  *  Nat) (c : Nat),
+  PEqualNP.CircuitLowerBounds.ComputableWithin code code g (fun d => c * ((code d).length + 1)^c)  ->
+  exists  (h : List Bool  *  Nat  ->  List Bool  *  Nat) (e : Nat),
+    PEqualNP.CircuitLowerBounds.ComputableWithin enc enc h (fun p => e * ((enc p).length + 1)^e)  /\
+    (forall  d, h (pack d) = pack (g d))  /\
+    forall  p, (not  exists  d, pack d = p)  ->  h p = ([false, false], 0))  ->
+(let enc := fun p : List Bool  *  Nat => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1;
+let Q := ({p : List Bool  *  Nat | exists  (v : Nat) (x : Fin (v * (v - 1) / 2)  ->  Bool), p.1 = List.ofFn x  /\  exists  S : Finset (Fin v), S.card  <=  p.2  /\  forall  (m : Nat) (c : Fin m  ->  Fin v), 4  <=  m  ->  Function.Injective c  ->  (forall  i : Fin m, c i  not-in  S)  ->  not  (forall  i j : Fin m, ((((c i : Nat) < (c j : Nat)  /\  (List.ofFn x).getD ((c j : Nat) * ((c j : Nat) - 1) / 2 + (c i : Nat)) false = true)  \/  ((c j : Nat) < (c i : Nat)  /\  (List.ofFn
+-- Excerpt continues in the Lean source.
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}, \nolinkurl{PEqualNP.Defs.CircuitLowerBounds}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{3796573e1930841de9a06890a689fa5f64f9e8399e1b30e431ffcb588441ec81}
+
+配套档案包括 \nolinkurl{support/adopted-split.json}, \nolinkurl{support/draft-split.json}, \nolinkurl{support/DraftSplit.lean}, \nolinkurl{support/Guard.lean}, \nolinkurl{support/Extension.lean}, \nolinkurl{support/Combined.lean}, \nolinkurl{support/KernelReduction.lean}, \nolinkurl{support/FromAlgorithms.lean}。
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/f5214dcb167bceca0fcd5f7d0296686fafbf1cfb8b1f48f1faff6fc052530b83.json}{题面及公开记录}. \href{https://opengoat.com/blob/2c1499e072cfda5f6e6d707c35c326b04e459c04b28efff9946dfebf040023da}{公开原件}.
+\bibitem{ref0} \href{https://opengoat.com/c/pnp/t/a8671ee244d5963a12d1ba0d8f874ab466f8038de3c26f2f68963b2212667d48.json}{图核子题}.
+\bibitem{ref1} \href{https://opengoat.com/c/pnp/t/1f1350981252b2624979d83f24a8812e48de13ed5f1275096eb3f2c4142f994b.json}{编码扩展子题}.
+\end{thebibliography}
+\end{document}

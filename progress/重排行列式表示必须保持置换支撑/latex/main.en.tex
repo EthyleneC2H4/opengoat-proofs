@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Permutation supports under variable-permuted determinant representations}
+\hypersetup{pdftitle={Permutation supports under variable-permuted determinant representations},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+If a single $n$-by-$n$ determinant with bijectively permuted and scaled variables equals the permanent, the variable permutation sends every permutation-graph support to another such support.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{TheLarkInn}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Evaluate on a Boolean support indicator}
+Evaluate at one on the chosen permanent permutation graph and zero off it. Exactly one permanent term survives, with value one. Thus the permuted determinant has a nonzero permutation term under the same evaluation.
+
+\subsection{Turn inclusion of a nonzero term into support equality}
+Every variable in the nonzero term must lie in the chosen graph. Bijective variable relabeling preserves the $n$ distinct positions, so containment between sets of equal size is equality. \nolinkurl{match_all} applies this to every permanent support.
+
+\subsection{Reverse the matching direction by finite injectivity}
+Choose a matching determinant permutation for each graph. Distinct graphs cannot choose the same permutation, so this self-map of the finite permutation set is injective and onto. Taking a preimage and adjusting inverse-permutation indexing gives the task's image equality.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S5e6e9bada64f19ecbe54df303bafa006} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S5e6e9bada64f19ecbe54df303bafa006 :
+    forall  (K : Type) [Field K] (n : Nat) (a : Fin n  ->  Fin n  ->  K) (pi : Equiv.Perm (Fin n  *  Fin n)), Matrix.permanent (Matrix.of fun j k : Fin n => (MvPolynomial.X (j, k) : MvPolynomial (Fin n  *  Fin n) K)) = Matrix.det (Matrix.of fun j k : Fin n => MvPolynomial.C (a j k) * (MvPolynomial.X (pi (j, k)) : MvPolynomial (Fin n  *  Fin n) K))  ->  forall  tau : Equiv.Perm (Fin n), exists  sigma : Equiv.Perm (Fin n), Finset.univ.image (fun j : Fin n => pi (j, tau j)) = Finset.univ.image (fun j : Fin n => (j, sigma j))
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{a1f0ebf71473b6280ff64a0fc16eceaa7842b55e1d6a48af4e87ebc52480aa8d}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/815ee3f4cad6f9c90702fef3e526cb2f8c0f4bbb157ab614e9fbdb6fab4c918f.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

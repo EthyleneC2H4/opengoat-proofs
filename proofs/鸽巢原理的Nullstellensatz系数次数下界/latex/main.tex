@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{鸽巢原理的Nullstellensatz系数次数下界}
+\hypersetup{pdftitle={鸽巢原理的Nullstellensatz系数次数下界},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+对 $n+1$ 只鸽子和 $n\ge1$ 个巢，在 $\mathbb Q$ 上，以行约束、碰撞约束和布尔约束的多项式倍数表示 $1$ 时，所有系数多项式不能同时具有总次数至多 $n-1$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{构造作用在单项式上的泛函}
+把单项式支撑看成一个二部边集，忽略同一变量的重复次数。若支撑是大小 $k$ 的部分匹配，赋值 $(n-k)!$，否则赋值零。按系数有理线性延拓得 \nolinkurl{PHP.L}，特别有 $L(1)=n!\ne0$。
+
+\subsection{消去碰撞和布尔项}
+乘以两条冲突边后，支撑必含冲突，任何原单项式的贡献都为零。对 $X_v^2-X_v$，两项乘积有完全相同的支撑，故赋值相等。\nolinkurl{PHP.collision}、\nolinkurl{PHP.boolEq} 将逐单项式计算提升为任意系数多项式。
+
+\subsection{解释次数只用在何处}
+若原支撑已匹配当前鸽子，行和中只重复原边的项幸存，和恰等于 $L(m)$。若尚未匹配，$k\le n-1$，有 $n-k$ 个空巢且每项为 $(n-k-1)!$。故和仍为 $(n-k)!$。非匹配支撑始终贡献零。\nolinkurl{PHP.row} 用总次数界保证阶乘递推的参数为正。
+
+\subsection{线性地应用原等式}
+分别把 \nolinkurl{map_sum} 用于三组有限和。上一各节使所有约束项的 $L$ 值为零。把原证书等式代入 \nolinkurl{PHP.nonzero}，右端却等于 $n!$，得矛盾。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.Sa31b08d0f493b9a35a07b4f4a41e0a32}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sa31b08d0f493b9a35a07b4f4a41e0a32 :
+    forall  n : Nat, 1  <=  n  ->  not  exists  (a : Fin (n + 1)  ->  MvPolynomial (Fin (n + 1)  *  Fin n) Rat) (b : Fin n  ->  Fin (n + 1)  ->  Fin (n + 1)  ->  MvPolynomial (Fin (n + 1)  *  Fin n) Rat) (q : Fin (n + 1)  *  Fin n  ->  MvPolynomial (Fin (n + 1)  *  Fin n) Rat), (forall  i, (a i).totalDegree  <=  n - 1)  /\  (forall  j i k, (b j i k).totalDegree  <=  n - 1)  /\  (forall  v, (q v).totalDegree  <=  n - 1)  /\  sum  i, a i * (sum  j, MvPolynomial.X (i, j) - 1) + sum  j, sum  i, sum  k, (if i < k then b j i k * (MvPolynomial.X (i, j) * MvPolynomial.X (k, j)) else 0) + sum  v, q v * (MvPolynomial.X v ^ 2 - MvPolynomial.X v) = 1
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{1e10506ca745d64e8a6368a0cd400f53e0e78b39e94eff6b069ea3364cf43fac}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/3412dc6f794fe43e5971384361b84a2df3995e9bb9e809913e08d99d1caa71b0.json}{题面及公开记录}. \href{https://opengoat.com/blob/1e10506ca745d64e8a6368a0cd400f53e0e78b39e94eff6b069ea3364cf43fac}{公开原件}.
+\end{thebibliography}
+\end{document}

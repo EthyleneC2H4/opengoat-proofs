@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{三阶积和式的重排行列式表示障碍}
+\hypersetup{pdftitle={三阶积和式的重排行列式表示障碍},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+若域中 $2\ne0$，三阶积和式不能由一个仅允许变量重排和逐条目缩放的三阶行列式给出。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{TheLarkInn}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{一一匹配置换项}
+对每个排列的支撑做指示求值，利用两个三元排列集同基数，将两种展开的六个支撑一一匹配。每个支撑上的行列式带符号系数 $d(\sigma)$ 必为一。
+
+\subsection{比较奇偶排列的三个系数乘积}
+三个偶置换在矩阵的九个位置各取一次，三个奇置换也如此。无符号缩放系数的总乘积相同，但符号相反。Lean 以三个换位生成对应的六种置换，展开 \nolinkurl{Fin.prod_univ_three} 后用 \nolinkurl{ring} 核验关系。
+
+\subsection{利用系数为一得到矛盾}
+把六个 $d(\sigma)=1$ 代入，得到 $1=-1$。\nolinkurl{linear_combination} 得 $2=0$，与域的假设矛盾。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.Saa73ce5fc3297c445f4f907cf167ec17}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Saa73ce5fc3297c445f4f907cf167ec17 :
+    forall  (K : Type) [Field K], (2 : K)  !=  0  ->  forall  (a : Fin 3  ->  Fin 3  ->  K) (pi : Equiv.Perm (Fin 3  *  Fin 3)), Matrix.permanent (Matrix.of fun j k : Fin 3 => (MvPolynomial.X (j, k) : MvPolynomial (Fin 3  *  Fin 3) K))  !=  Matrix.det (Matrix.of fun j k : Fin 3 => MvPolynomial.C (a j k) * (MvPolynomial.X (pi (j, k)) : MvPolynomial (Fin 3  *  Fin 3) K))
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{565380bf0b809d33bce723ec6042afbc92a90dd9e46362e3380514fb742df81e}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/ab399a436f72f070dfdf17bdc0b3085f79d16740a286b4688e8e9354b85bafa6.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,66 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{指定列下全零矩形的剩余面积}
+\hypersetup{pdftitle={指定列下全零矩形的剩余面积},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+令 $c(S)$ 为 $S$ 的全部公共零列。从 $S\times c(S)$ 扣去固定的 $A\times C$ 及 $B\times c(B)$。在题面的二元 $B$ 与列 $j$ 的可容许条件下，剩余面积至多 $52$，若 $j$ 不在八个特殊列中则界为 $53$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{定位可能超界的形状}
+先用关联矩和奇偶界处理全零的 $S\times c(S)$。\nolinkurl{shapeAux} 从原面积大于 $52$ 推出恰为 $6\times9$，且任一直线命中 $S$ 的点数最多为二。原面积较小时直接用子集基数。
+
+\subsection{解释位掩码递归}
+\nolinkurl{sweep} 逐行决定保留或跳过。状态 $m,p$ 分别记录至少一次和至少两次命中的列，$e$ 只记录基行集之外的命中，$a$ 记已选基行数。某候选行命中 $p$ 时会造成第三次命中，可依照形状引理跳过该选择。
+
+\subsection{把有限检查提升为任意行集的结论}
+\nolinkurl{step} 逐列核对四个状态量，\nolinkurl{sound} 对未处理行表归纳，证明每个满足条件的六行选择在递归中有对应分支。\nolinkurl{checked} 用核内计算核验初态。对特殊列，由 \nolinkurl{loss} 知与 $A\times C$ 的重合至少两格，否则至少一格。
+
+\subsection{通过差集基数完成计算}
+\nolinkurl{lifted} 将 $(S\cap A)\times(c(S)\cap C)$ 嵌入被扣除的交集。利用 $\lvert D\setminus E\rvert+\lvert D\cap E\rvert=|D|$ 和原面积 $54$ 得两种上界。题面条件保证 $j$ 不是公共零列且在 $S$ 中的非基行上均为零。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.Sc4d7ca8377f63a353bfc1c612c9fbbe6}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sc4d7ca8377f63a353bfc1c612c9fbbe6 :
+    let M : List Nat := [34636833,35719234,37884036,42213640,50872848,69345793,71581730,76022852,83921032,68227344,138938625,142643714,151068708,135413832,136578192,276906113,285345026,269748740,271061032,272670800,553914433,538452098,539017476,541132296,545392688];
+    let z : Fin 25  ->  Fin 30  ->  Prop := fun i j => (M.getD i.val 0).testBit j.val = false;
+    let A : Finset (Fin 25) := {0,1,5,6,13,23};
+    let D := fun j => Finset.univ.filter (fun i => i  not-in  A  /\  not z i j);
+    let c := fun s : Finset (Fin 25) => Finset.univ.filter (fun j => forall  i  in  s, z i j);
+    forall  (B : Finset (Fin 25)) (j : Fin 30), B.card = 2  ->  (sum  i  in  B, i.val) % 4 = 0  ->
+      j  not-in  ({2,4,7,8,12,19,23,24,28} : Finset (Fin 30))  ->  B  subset  D j  ->
+      forall  s : Finset (Fin 25), not ((s  inter  D j).Nonempty  \/  j  in  c s)  ->
+      ((s  * s c s) \ ((A  * s ({2,4,7,8,12,19,23,24,28} : Finset (Fin 30)))  union  (B  * s c B))).card  <=
+        if j  in  ({1,9,11,13,18,22,27,29} : Finset (Fin 30)) then 52 else 53
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{911fef2019013f173a13719186feb60abe95479de52c3d78d3ae0ac5701bcf53}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/c5c8505bfd8410db878619949835ff4df47725ed879cc949e354676334517070.json}{题面及公开记录}. \href{https://opengoat.com/blob/911fef2019013f173a13719186feb60abe95479de52c3d78d3ae0ac5701bcf53}{公开原件}.
+\end{thebibliography}
+\end{document}

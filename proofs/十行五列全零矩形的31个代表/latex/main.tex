@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{十行五列全零矩形的31个代表}
+\hypersetup{pdftitle={十行五列全零矩形的31个代表},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+设 $B$ 为题包 $25\times30$ 矩阵中 $10\times5$ 的全零矩形，与固定 $A$ 重叠至少三格。若列集的二进制编码在保持关联和 $A$ 的所有置换下最小，则编码属于题面列出的 $31$ 个值。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{提取五条线的结构}
+五列的支撑总大小为 $25$，而至少有十个公共零行，故并集至多 $15$。两列至多一交点，二阶容斥给并集至少 $25-\binom52=15$。取等迫使每个线对相交且没有三条线共点。\nolinkurl{rules} 在正式证明中提供这些结构所需的约束。
+
+\subsection{验证所用的对称变换}
+\nolinkurl{valid} 验证给出的行、列映射是有限双射，保持关联且把 $A$ 映回自身。用 \nolinkurl{Equiv.ofBijective} 变成题面允许的两个置换，最小性给 $\operatorname{code}(B_2)\le\operatorname{moved}(g,B_2)$。
+
+\subsection{检查列表的覆盖性}
+\nolinkurl{complete} 以未处理列为归纳变量，维护选中列、掩码与入射状态，同时使用共点约束、重叠条件与已验证的对称不等式。\nolinkurl{checked} 核内核验从空选择开始的布尔递归。最后按题面的四段清单给出成员关系的析取。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S41de9c669b496b6e9302c39a33877975}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S41de9c669b496b6e9302c39a33877975 :
+    forall  B : (Finset (Fin 25)  *  Finset (Fin 30)), let A : Finset (Fin 25)  *  Finset (Fin 30) := ({0,1,5,6,13,23}, {2,4,7,8,12,19,23,24,28}); let M : List Nat := [34636833, 35719234, 37884036, 42213640, 50872848, 69345793, 71581730, 76022852, 83921032, 68227344, 138938625, 142643714, 151068708, 135413832, 136578192, 276906113, 285345026, 269748740, 271061032, 272670800, 553914433, 538452098, 539017476, 541132296, 545392688]; let z : Fin 25  ->  Fin 30  ->  Prop := fun i j => (M.getD i.val 0).testBit j.val = false; let least := fun D : Finset (Fin 25)  *  Finset (Fin 30) => forall  (e : Equiv.Perm (Fin 25)) (f : Equiv.Perm (Fin 30)), (forall  i j, z (e i) (f j)  <->  z i j)  ->  (A.1.map e.toEmbedding, A.2.map f.toEmbedding) = A  ->  (sum  j  in  D.2, 2^j.val : Nat)  <=  sum  j  in  D.2.map f.toEmbedding, 2^j.val; least B  ->  B.1.card = 10  ->  B.2.card = 5  ->  (forall  i  in  B.1, forall  j  in  B.2, z i j)  ->  3  <=  (A.1  inter  B.1).card * (A.2  inter  B.2).card  ->  (sum  j  in  B.2, 2^j.val : Nat)  in  ([35692672, 134252612, 134750728, 1115268, 1314952, 1577473, 8520840, 33628304, 34079880] : List Nat)  \/  (sum  j  in  B.2, 2^j.val : Nat)  in  ([1085508, 1097872, 1188100, 1574152, 1589284, 2134145, 33621252, 33820720, 34080804, 35131456] : List Nat)  \/  (sum  j  in  B.2, 2^j.val : Nat)  in  ([8652930, 33589520, 8524033, 34083074] : List Nat)  \/  (sum  j  in  B.2, 2^j.val : Nat)  in  ([2623620, 8422672, 8429700, 42469504, 134484228, 134746192, 151523456, 8917136] : List Nat)
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{c11062c68a757139ab8f4b78051d0f903a29e91ffd679b344033e20973214a4a}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/f720cae381f0192d86891336fb36a205e11aa40ab27a7ccabdcfed3ab7784889.json}{题面及公开记录}. \href{https://opengoat.com/blob/c11062c68a757139ab8f4b78051d0f903a29e91ffd679b344033e20973214a4a}{公开原件}.
+\end{thebibliography}
+\end{document}

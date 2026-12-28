@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{四阶积和式的仿射行列式尺寸至少九}
+\hypersetup{pdftitle={四阶积和式的仿射行列式尺寸至少九},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+若 $\operatorname{perm}_4(X)=\det(A+D(X))$ 对任意复矩阵 $X$ 成立，其中 $D$ 复线性，则表示的尺寸 $n\ge9$。本地文件还保持形式题面中 $n\le8$ 时的否定量词。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{从非退化Hessian取得八阶下界}
+取指定零点 $M$，有理右逆证书经标量扩张保证 Hessian 非退化。令 $L=A+D(M)$，对非零 $v\in\ker L$ 定义 $F_v(X)=D(X)v$，$W=\ker F_v$。积和式在 $M+W$ 上恒为零，混合求导得 $H_M(W,W)=0$。因而 $16-n\le\dim W\le8$。
+
+\subsection{分析八阶取等时的核向量}
+八阶时 $F_v$ 满射且 $W$ 八维。对每个邻近且 Hessian 非退化的零点 $Y$，积和式的齐次性把零子空间延到 $W+\mathbb C Y$。最大维数不允许扩展，故 $Y\in W$，进而 $Av=0$。
+
+\subsection{沿经过零点的曲线取差商}
+取单位方向 $E$ 对应左上角，并以 $Z(t)=M+tX+g(t)E$ 调整积和式为零。$g$ 的分母在 $0$ 的值为 $6$，从而可微。令 $v(t)=\operatorname{adj}(A+D(Z(t)))b$，选择 $b$ 使 $v(0)\ne0$。连续性保证邻近 Hessian 仍非退化，从而 $Av(t)=0$。用核方程、差商及 $L(\ker A)$ 的闭性，得到 $F_v(X)+g'(0)F_v(E)\in L(\ker A)$。
+
+\subsection{用秩零度和齐次次数排除八阶}
+$F_v$ 满射使 $(u,c)\mapsto Lu+cF_v(E)$ 从 $\ker A\times\mathbb C$ 满射到八维空间，核又含非零 $(v,0)$。秩零度公式迫使 $A=0$。对同一个非零积和式值将 $X$ 乘 $2$，左边按 $2^4$ 缩放，八阶行列式按 $2^8$ 缩放，矛盾。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S48d1f4f184cb29ab9024f1eab07a5154}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S48d1f4f184cb29ab9024f1eab07a5154 :
+    forall  n : Nat, n  <=  8  ->  forall  (A : Matrix (Fin n) (Fin n) Complex) (B : Fin 4  ->  Fin 4  ->  Matrix (Fin n) (Fin n) Complex), not  forall  X : Matrix (Fin 4) (Fin 4) Complex, (sum  sigma : Equiv.Perm (Fin 4), prod  i, X i (sigma i)) = (A + sum  i, sum  j, X i j  *  B i j).det
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{0e19d25b8b602ec344cbade615dcd4b9d219d8f5ee495e1808179fdac4a698ed}
+
+配套档案包括 \nolinkurl{support/PermanentBound.lean}, \nolinkurl{support/PermanentNine.lean}。
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/f0247713f02cb374d29bfabff986de5bdf28954fe4e849606aa86967268ef840.json}{题面及公开记录}.
+\bibitem{ref0} \href{https://opengoat.com/c/pnp/t/da5c3aab8bebf3c1eda20363c1768ac5dcc011387c8bef2a467f7deffc09e82e.json}{指定点的有理 Hessian 证书}.
+\end{thebibliography}
+\end{document}

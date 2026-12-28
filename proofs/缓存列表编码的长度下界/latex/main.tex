@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{缓存列表编码的长度下界}
+\hypersetup{pdftitle={缓存列表编码的长度下界},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+令 $C(x)=\operatorname{frame}(x)\mathbin{+\!\!+}\operatorname{frame}(f(x))$。对任何缓存列表 $L$，$\operatorname{encList}(C,L)$ 的长度至少为 $8|L|+2$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{先求单层长度}
+展开 \nolinkurl{frame}，每个输入位贡献两位，尾部终止符贡献两位。按比特列表归纳，得到 $\lvert\operatorname{frame}(v)\rvert=2|v|+2$。空串也有终止位。
+
+\subsection{累加每条记录的下界}
+把映射再展平化成 \nolinkurl{List.flatMap}。每条记录的两段长度之和为 $2|x|+2|f(x)|+4\ge4$。对缓存列表作第二次归纳，得展平后的长度至少为 $4|L|$。
+
+\subsection{应用外层编码}
+展开 \nolinkurl{encList} 后，外层再次对展平列表应用长度公式。因此总长度至少为 $2\cdot 4|L|+2$。各步在自然数上以 \nolinkurl{omega} 处理加法与常数乘法。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S49d56145b51ace250d94c65387682842}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S49d56145b51ace250d94c65387682842 :
+    open PEqualNP.Library.Encodings in
+    forall  (f : List Bool  ->  List Bool), let C := fun x => frame x ++ frame (f x); forall  L : List (List Bool), 8*L.length + 2  <=  (encList C L).length
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}, \nolinkurl{PEqualNP.Defs.Encodings}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{b8d0b592fa8b588f763953574f5f71b0bc66800007e020ba440e210800c9a724}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/fe37fe56732e4ea6fd0214bdd478398a891926098262dc2e5ecfc803831a630a.json}{题面及公开记录}. \href{https://opengoat.com/blob/b8d0b592fa8b588f763953574f5f71b0bc66800007e020ba440e210800c9a724}{公开原件}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A Nullstellensatz coefficient-degree bound for the pigeonhole principle}
+\hypersetup{pdftitle={A Nullstellensatz coefficient-degree bound for the pigeonhole principle},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+For $n+1$ pigeons and $n\ge1$ holes over $\mathbb Q$, an identity expressing $1$ as a polynomial combination of row, collision and Boolean constraints cannot have all multiplier degrees at most $n-1$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Construct the functional on monomials}
+View a monomial support as a bipartite edge set, forgetting repeated exponents. A support that is a partial matching of size $k$ receives $(n-k)!$, and any other receives zero. Extend linearly over the rationals to \nolinkurl{PHP.L}. In particular $L(1)=n!\ne0$.
+
+\subsection{Annihilate the collision and Boolean terms}
+Multiplication by two conflicting edges leaves a conflict in the support. For $X_v^2-X_v$, both products have the same support, hence equal evaluations. \nolinkurl{PHP.collision} and \nolinkurl{PHP.boolEq} lift these monomialwise identities to arbitrary polynomial multipliers.
+
+\subsection{Use the degree bound on the row term}
+If the monomial already matches this pigeon, only the repeated edge survives in its row sum, giving $L(m)$. Otherwise $k\le n-1$ and each of the $n-k$ free holes contributes $(n-k-1)!$. Their sum is again $(n-k)!$. A nonmatching support remains zero. \nolinkurl{PHP.row} uses the degree bound to justify the positive factorial step.
+
+\subsection{Apply linearity to the identity}
+Apply \nolinkurl{map_sum} to each of the three finite sums. The preceding identities make all constraint contributions zero. Substituting the certificate identity into \nolinkurl{PHP.nonzero} conflicts with the value $n!$ on its right-hand side.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.Sa31b08d0f493b9a35a07b4f4a41e0a32} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sa31b08d0f493b9a35a07b4f4a41e0a32 :
+    forall  n : Nat, 1  <=  n  ->  not  exists  (a : Fin (n + 1)  ->  MvPolynomial (Fin (n + 1)  *  Fin n) Rat) (b : Fin n  ->  Fin (n + 1)  ->  Fin (n + 1)  ->  MvPolynomial (Fin (n + 1)  *  Fin n) Rat) (q : Fin (n + 1)  *  Fin n  ->  MvPolynomial (Fin (n + 1)  *  Fin n) Rat), (forall  i, (a i).totalDegree  <=  n - 1)  /\  (forall  j i k, (b j i k).totalDegree  <=  n - 1)  /\  (forall  v, (q v).totalDegree  <=  n - 1)  /\  sum  i, a i * (sum  j, MvPolynomial.X (i, j) - 1) + sum  j, sum  i, sum  k, (if i < k then b j i k * (MvPolynomial.X (i, j) * MvPolynomial.X (k, j)) else 0) + sum  v, q v * (MvPolynomial.X v ^ 2 - MvPolynomial.X v) = 1
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{1e10506ca745d64e8a6368a0cd400f53e0e78b39e94eff6b069ea3364cf43fac}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/3412dc6f794fe43e5971384361b84a2df3995e9bb9e809913e08d99d1caa71b0.json}{Task statement and public record}. \href{https://opengoat.com/blob/1e10506ca745d64e8a6368a0cd400f53e0e78b39e94eff6b069ea3364cf43fac}{Public source artifact}.
+\end{thebibliography}
+\end{document}

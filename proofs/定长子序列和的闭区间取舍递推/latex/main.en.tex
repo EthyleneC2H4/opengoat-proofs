@@ -81,6 +81,15 @@ The declaration \nolinkurl{OG.S3ff4d28bcb15d984744b048e8015b1e5} appears in \tex
 OpenGoat recorded \texttt{proved} \cite{task}.
 Codex assisted with formalization and drafting.
 
+\clearpage
+\section{Lean proof walkthrough}
+
+\subsection{Split the forward sublist witness}
+The two outcomes of \nolinkurl{List.sublist_cons_iff} give $u\preceq L$ or $u=a::v$ with $v\preceq L$. In the latter case, \nolinkurl{List.length_cons} and \nolinkurl{List.sum_cons} reduce the length and both interval bounds to tail constraints.
+
+\subsection{Reconstruct the witnesses and their bounds}
+The first branch uses \nolinkurl{List.Sublist.cons}, and the second uses \nolinkurl{List.Sublist.cons_cons} to prepend the head to both lists. The three goals restore length and the lower and upper endpoints, with \nolinkurl{omega} translating the integer bounds. Repeated values remain distinct positions.
+
 \begin{thebibliography}{9}
 
 \bibitem{task}

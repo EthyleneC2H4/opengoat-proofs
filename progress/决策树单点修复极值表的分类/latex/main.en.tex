@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Classifying extremal single-entry repair tables}
+\hypersetup{pdftitle={Classifying extremal single-entry repair tables},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+In positive dimension $n$ at an $n$-leaf budget, a rejected table has exactly $n+1$ single-entry repairs if and only if it differs from a constant table at one entry.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{MiguelTorresPerez}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Identify a center from repair edges}
+Each repair gives an edge in an unread coordinate. Square consistency forces the edges to intersect pairwise, and the triangle-free cube gives a center. Every repair lies in its closed neighborhood, which is exhausted at $n+1$ repairs.
+
+\subsection{Show constancy after changing the center}
+Repair the center. For every coordinate the corresponding neighbor has a repair witness. Comparing the unread edges shows the center-repaired table is invariant in that coordinate. Coordinatewise connectivity makes it constant everywhere.
+
+\subsection{Show a single exception yields the full neighborhood}
+Changing the exceptional cell gives the constant table. Changing a neighbor leaves two exceptional entries on an edge, recognizable by checking the remaining $n-1$ bits. The explicit tree has at most $n$ leaves. The resulting $n+1$ witnesses and the general bound establish equality.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.Sade8441f5bde704dda7a200aaaa9a6c5} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sade8441f5bde704dda7a200aaaa9a6c5 :
+    forall  n : Nat, 0 < n  ->
+      let X := Fin n  ->  Bool
+      let T := X  ->  Bool
+      let flip := fun (f : T) (x : X) (y : X) => if y = x then !(f y) else f y
+      let P := fun f : T =>
+        forall  R : T  ->  Nat  ->  Prop, (forall  b, R (fun _ => b) 1)  ->
+          (forall  (i : Fin n) g h u v, R g u  ->  R h v  ->
+            R (fun x => if x i then g x else h x) (u+v))  ->
+          exists  l, l  <=  n  /\  R f l
+      forall  f : T, (not  P f  /\  exists  S : Finset X, S.card = n+1  /\  forall  x  in  S, P (flip f x))  <->
+        exists  (b : Bool) (x : X), f = flip (fun _ => b) x
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{9329f71f6cab57ae24b895ca5bf935bf2dccd7a393230a8bb32c781e3999d2cc}
+
+Companion artifacts include \nolinkurl{support/verify_small.py}, \nolinkurl{support/checks.json}.
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/7173c0a091ffa1d4f73e2f5e1c3bd5dbe9b510d0dbb41dc52cd4d1a4647b59a5.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

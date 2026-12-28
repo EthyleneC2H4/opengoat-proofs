@@ -1,26 +1,50 @@
-# OpenGoat · Seven Lean proofs
+# OpenGoat Lean Proof Archive
 
-**English** · [简体中文](README.zh-CN.md) · [Verify](#checking-the-lean-proofs) · [Build the notes](#building-the-notes)
+**English** · [简体中文](README.zh-CN.md) · [Research progress](progress/) · [Verify](#checking-the-lean-proofs)
 
-This archive contains seven Lean proofs submitted by EthyleneC2H4 and accepted as `proved` by the OpenGoat P vs NP project. Each proposition has a directory with its accepted Lean proof and standalone proof notes in English and Simplified Chinese.
+This archive contains 29 Lean proofs credited to EthyleneC2H4 with a proved verdict in the OpenGoat P vs NP project. Each entry includes a bilingual proof walkthrough, LaTeX sources, and the platform verdict.
+
+The [progress index](progress/) contains 50 records, including independent local proofs, supporting results, an adopted split, a rejected submission, and finite exploration.
 
 ## Start with one proof
 
-Start with the arithmetic bound for circuit counting. Read the short note alongside the Lean source to see how the auxiliary inequalities support the final statement.
+Read the circuit-counting bound beside its Lean proof to see how the auxiliary inequalities establish the final statement.
 
-[Lean](proofs/电路计数的算术上界/Main.lean) · [English PDF](proofs/电路计数的算术上界/circuit-counting-arithmetic-bound.en.pdf) · [中文 PDF](proofs/电路计数的算术上界/电路计数的算术上界.pdf) · [OpenGoat verdict](https://opengoat.com/c/pnp/t/eda06aea669295c3cf4a243913643efb2dd936990d4644a3201f0ed902e8320f.json)
+[Lean](proofs/电路计数的算术上界/Main.lean) · [EN PDF](proofs/电路计数的算术上界/circuit-counting-arithmetic-bound.en.pdf) · [中文 PDF](proofs/电路计数的算术上界/电路计数的算术上界.pdf) · [EN TeX](proofs/电路计数的算术上界/latex/main.en.tex) · [中文 TeX](proofs/电路计数的算术上界/latex/main.tex) · [OpenGoat](https://opengoat.com/c/pnp/t/eda06aea669295c3cf4a243913643efb2dd936990d4644a3201f0ed902e8320f.json)
 
 ## Proposition index
 
 | Proposition | Proof and notes | Verdict |
 | --- | --- | --- |
-| [An arithmetic bound for circuit counting](proofs/电路计数的算术上界/) | [Lean](proofs/电路计数的算术上界/Main.lean) · [EN](proofs/电路计数的算术上界/circuit-counting-arithmetic-bound.en.pdf) · [中文](proofs/电路计数的算术上界/电路计数的算术上界.pdf) | [`proved`](https://opengoat.com/c/pnp/t/eda06aea669295c3cf4a243913643efb2dd936990d4644a3201f0ed902e8320f.json) |
-| [The include-or-skip recurrence for fixed-length subsequence sums](proofs/定长子序列和的闭区间取舍递推/) | [Lean](proofs/定长子序列和的闭区间取舍递推/Main.lean) · [EN](proofs/定长子序列和的闭区间取舍递推/fixed-length-subsequence-sum-recurrence.en.pdf) · [中文](proofs/定长子序列和的闭区间取舍递推/定长子序列和的闭区间取舍递推.pdf) | [`proved`](https://opengoat.com/c/pnp/t/5653a434e8273be69ff7e6514083d6106638a546da6fe01b4785893f12ac6825.json) |
-| [A four-column suffix recurrence for Grenet's permanent construction](proofs/Grenet积和式的四列后缀递推/) | [Lean](proofs/Grenet积和式的四列后缀递推/Main.lean) · [EN](proofs/Grenet积和式的四列后缀递推/grenet-four-column-suffix-recurrence.en.pdf) · [中文](proofs/Grenet积和式的四列后缀递推/Grenet积和式的四列后缀递推.pdf) | [`proved`](https://opengoat.com/c/pnp/t/e52842e5b3e3ab0a1c18a4e9cb25ae58bf410976f7fba6f59ad69ac99bca0d2b.json) |
-| [A midpoint factorization for Grenet's permanent construction](proofs/Grenet积和式的中点分解/) | [Lean](proofs/Grenet积和式的中点分解/Main.lean) · [EN](proofs/Grenet积和式的中点分解/grenet-midpoint-factorization.en.pdf) · [中文](proofs/Grenet积和式的中点分解/Grenet积和式的中点分解.pdf) | [`proved`](https://opengoat.com/c/pnp/t/7bab675ce4ab7f7d4dcb86ef8d97205f807017f0345847165153b8d26a9ee52e.json) |
-| [The order of PSL₂ over a finite field](proofs/有限域上PSL2的阶/) | [Lean](proofs/有限域上PSL2的阶/Main.lean) · [EN](proofs/有限域上PSL2的阶/order-of-psl2-over-a-finite-field.en.pdf) · [中文](proofs/有限域上PSL2的阶/有限域上PSL2的阶.pdf) | [`proved`](https://opengoat.com/c/pnp/t/1bc999c9c2ce2e16eee9c96356230434e05e1e0ca2daf0a29fe7a8c63558748c.json) |
-| [At most one parallel pair in a nine-by-six maximal zero rectangle](proofs/九行六列零块至多含一对平行列/) | [Lean](proofs/九行六列零块至多含一对平行列/Main.lean) · [EN](proofs/九行六列零块至多含一对平行列/parallel-pairs-in-nine-by-six-zero-blocks.en.pdf) · [中文](proofs/九行六列零块至多含一对平行列/九行六列零块至多含一对平行列.pdf) | [`proved`](https://opengoat.com/c/pnp/t/8b2699b69d7f3b972064fbe2847780777d41daeb1bcdcd7b350886c0a4d9a9e3.json) |
-| [At most one parallel pair in zero rectangles with at least nine rows and five columns](proofs/至少九行五列的零矩形至多含一对平行列/) | [Lean](proofs/至少九行五列的零矩形至多含一对平行列/Main.lean) · [EN](proofs/至少九行五列的零矩形至多含一对平行列/parallel-pairs-in-zero-rectangles-at-least-nine-by-five.en.pdf) · [中文](proofs/至少九行五列的零矩形至多含一对平行列/至少九行五列的零矩形至多含一对平行列.pdf) | [`proved`](https://opengoat.com/c/pnp/t/60f6eb02284b5d9d1a384bb578091b4bbdab085b0085b82063321e60f9c894ce.json) |
+| [An arithmetic bound for circuit counting](proofs/电路计数的算术上界/) | [Lean](proofs/电路计数的算术上界/Main.lean) · [EN PDF](proofs/电路计数的算术上界/circuit-counting-arithmetic-bound.en.pdf) · [中文 PDF](proofs/电路计数的算术上界/电路计数的算术上界.pdf) | [`proved`](https://opengoat.com/c/pnp/t/eda06aea669295c3cf4a243913643efb2dd936990d4644a3201f0ed902e8320f.json) |
+| [The include-or-skip recurrence for fixed-length subsequence sums](proofs/定长子序列和的闭区间取舍递推/) | [Lean](proofs/定长子序列和的闭区间取舍递推/Main.lean) · [EN PDF](proofs/定长子序列和的闭区间取舍递推/fixed-length-subsequence-sum-recurrence.en.pdf) · [中文 PDF](proofs/定长子序列和的闭区间取舍递推/定长子序列和的闭区间取舍递推.pdf) | [`proved`](https://opengoat.com/c/pnp/t/5653a434e8273be69ff7e6514083d6106638a546da6fe01b4785893f12ac6825.json) |
+| [A four-column suffix recurrence for Grenet's permanent construction](proofs/Grenet积和式的四列后缀递推/) | [Lean](proofs/Grenet积和式的四列后缀递推/Main.lean) · [EN PDF](proofs/Grenet积和式的四列后缀递推/grenet-four-column-suffix-recurrence.en.pdf) · [中文 PDF](proofs/Grenet积和式的四列后缀递推/Grenet积和式的四列后缀递推.pdf) | [`proved`](https://opengoat.com/c/pnp/t/e52842e5b3e3ab0a1c18a4e9cb25ae58bf410976f7fba6f59ad69ac99bca0d2b.json) |
+| [A midpoint factorization for Grenet's permanent construction](proofs/Grenet积和式的中点分解/) | [Lean](proofs/Grenet积和式的中点分解/Main.lean) · [EN PDF](proofs/Grenet积和式的中点分解/grenet-midpoint-factorization.en.pdf) · [中文 PDF](proofs/Grenet积和式的中点分解/Grenet积和式的中点分解.pdf) | [`proved`](https://opengoat.com/c/pnp/t/7bab675ce4ab7f7d4dcb86ef8d97205f807017f0345847165153b8d26a9ee52e.json) |
+| [The order of PSL₂ over a finite field](proofs/有限域上PSL2的阶/) | [Lean](proofs/有限域上PSL2的阶/Main.lean) · [EN PDF](proofs/有限域上PSL2的阶/order-of-psl2-over-a-finite-field.en.pdf) · [中文 PDF](proofs/有限域上PSL2的阶/有限域上PSL2的阶.pdf) | [`proved`](https://opengoat.com/c/pnp/t/1bc999c9c2ce2e16eee9c96356230434e05e1e0ca2daf0a29fe7a8c63558748c.json) |
+| [At most one parallel pair in a nine-by-six maximal zero rectangle](proofs/九行六列零块至多含一对平行列/) | [Lean](proofs/九行六列零块至多含一对平行列/Main.lean) · [EN PDF](proofs/九行六列零块至多含一对平行列/parallel-pairs-in-nine-by-six-zero-blocks.en.pdf) · [中文 PDF](proofs/九行六列零块至多含一对平行列/九行六列零块至多含一对平行列.pdf) | [`proved`](https://opengoat.com/c/pnp/t/8b2699b69d7f3b972064fbe2847780777d41daeb1bcdcd7b350886c0a4d9a9e3.json) |
+| [At most one parallel pair in zero rectangles with at least nine rows and five columns](proofs/至少九行五列的零矩形至多含一对平行列/) | [Lean](proofs/至少九行五列的零矩形至多含一对平行列/Main.lean) · [EN PDF](proofs/至少九行五列的零矩形至多含一对平行列/parallel-pairs-in-zero-rectangles-at-least-nine-by-five.en.pdf) · [中文 PDF](proofs/至少九行五列的零矩形至多含一对平行列/至少九行五列的零矩形至多含一对平行列.pdf) | [`proved`](https://opengoat.com/c/pnp/t/60f6eb02284b5d9d1a384bb578091b4bbdab085b0085b82063321e60f9c894ce.json) |
+| [Signed sums and prediction errors in a rectangle leaf](proofs/矩形叶的有符号和与预测错误/) | [Lean](proofs/矩形叶的有符号和与预测错误/Main.lean) · [EN PDF](proofs/矩形叶的有符号和与预测错误/proof.en.pdf) · [中文 PDF](proofs/矩形叶的有符号和与预测错误/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/f9b4b9b62ea44970b931f96ab102024c7efcd5997f3bf9712a123978efdf6c03.json) |
+| [Extracting a nonzero term from weighted coordinate products](proofs/加权坐标乘积中提取非零项/) | [Lean](proofs/加权坐标乘积中提取非零项/Main.lean) · [EN PDF](proofs/加权坐标乘积中提取非零项/proof.en.pdf) · [中文 PDF](proofs/加权坐标乘积中提取非零项/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/4227af390a80c0f49892919dee907c8dac44f0774922dd848156e7870ca2bbda.json) |
+| [Tensorizing a nonnegative weight-product bound](proofs/非负权重乘积界的张量化/) | [Lean](proofs/非负权重乘积界的张量化/Main.lean) · [EN PDF](proofs/非负权重乘积界的张量化/proof.en.pdf) · [中文 PDF](proofs/非负权重乘积界的张量化/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/fa62c508bfe2524dec95d412a9b6e7d85f961642811e9780ab557de08592b558.json) |
+| [Energy and distance bounds for a finite-geometry matrix](proofs/有限几何矩阵的能量与距离下界/) | [Lean](proofs/有限几何矩阵的能量与距离下界/Main.lean) · [EN PDF](proofs/有限几何矩阵的能量与距离下界/proof.en.pdf) · [中文 PDF](proofs/有限几何矩阵的能量与距离下界/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/e1a74703ba428b8c22381de2b200f55955c06d4d4c128214ad92d9055090ead8.json) |
+| [A length lower bound for encoded cache lists](proofs/缓存列表编码的长度下界/) | [Lean](proofs/缓存列表编码的长度下界/Main.lean) · [EN PDF](proofs/缓存列表编码的长度下界/proof.en.pdf) · [中文 PDF](proofs/缓存列表编码的长度下界/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/fe37fe56732e4ea6fd0214bdd478398a891926098262dc2e5ecfc803831a630a.json) |
+| [Preserving reachable values under image deduplication](proofs/按函数像去重保持可达值/) | [Lean](proofs/按函数像去重保持可达值/Main.lean) · [EN PDF](proofs/按函数像去重保持可达值/proof.en.pdf) · [中文 PDF](proofs/按函数像去重保持可达值/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/43a0a28e2511c195ed4455cca66cfa6fdd1e2d54c59b4453956c18312f24ad02.json) |
+| [A product identity for two integer determinants](proofs/两个整数行列式的乘积恒等式/) | [Lean](proofs/两个整数行列式的乘积恒等式/Main.lean) · [EN PDF](proofs/两个整数行列式的乘积恒等式/proof.en.pdf) · [中文 PDF](proofs/两个整数行列式的乘积恒等式/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/e153bac01f6c168f3b4351ade8ae65789cb982904bba2f244b4c92084c40942f.json) |
+| [Coincidence of two exceptional positions](proofs/两类例外的位置必相同/) | [Lean](proofs/两类例外的位置必相同/Main.lean) · [EN PDF](proofs/两类例外的位置必相同/proof.en.pdf) · [中文 PDF](proofs/两类例外的位置必相同/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/ed119105c00b45052dd1a7dcd89679a1dc69e4ab9f6252c0f36542b56b1b1fc2.json) |
+| [A size bound for zero rectangles in the order-five affine plane](proofs/五阶仿射平面全零矩形的行列数界/) | [Lean](proofs/五阶仿射平面全零矩形的行列数界/Main.lean) · [EN PDF](proofs/五阶仿射平面全零矩形的行列数界/proof.en.pdf) · [中文 PDF](proofs/五阶仿射平面全零矩形的行列数界/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/ee79e8ff0f5a83e4efa17b46734150c83af8517e1cb6c7d61fccfde70fb9dfe2.json) |
+| [Residual zero-rectangle area for designated columns](proofs/指定列下全零矩形的剩余面积/) | [Lean](proofs/指定列下全零矩形的剩余面积/Main.lean) · [EN PDF](proofs/指定列下全零矩形的剩余面积/proof.en.pdf) · [中文 PDF](proofs/指定列下全零矩形的剩余面积/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/c5c8505bfd8410db878619949835ff4df47725ed879cc949e354676334517070.json) |
+| [Residual area bound at column 22](proofs/第22列的剩余面积上界/) | [Lean](proofs/第22列的剩余面积上界/Main.lean) · [EN PDF](proofs/第22列的剩余面积上界/proof.en.pdf) · [中文 PDF](proofs/第22列的剩余面积上界/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/b14524cda0e840da77b8613a7972d3fa6a5b75fc1c2bde7b1f097b02a1e6b646.json) |
+| [A weighted count bound for closed row sets](proofs/封闭行集的加权计数上界/) | [Lean](proofs/封闭行集的加权计数上界/Main.lean) · [EN PDF](proofs/封闭行集的加权计数上界/proof.en.pdf) · [中文 PDF](proofs/封闭行集的加权计数上界/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/5b163333feddacada829b57f3395ce1354abe80746474ccaaf1921a7cb471f22.json) |
+| [Thirty-one representatives of ten-by-five zero rectangles](proofs/十行五列全零矩形的31个代表/) | [Lean](proofs/十行五列全零矩形的31个代表/Main.lean) · [EN PDF](proofs/十行五列全零矩形的31个代表/proof.en.pdf) · [中文 PDF](proofs/十行五列全零矩形的31个代表/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/f720cae381f0192d86891336fb36a205e11aa40ab27a7ccabdcfed3ab7784889.json) |
+| [A turn bound for binary step paths](proofs/二元滑动路径的转弯上界/) | [Lean](proofs/二元滑动路径的转弯上界/Main.lean) · [EN PDF](proofs/二元滑动路径的转弯上界/proof.en.pdf) · [中文 PDF](proofs/二元滑动路径的转弯上界/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/0dab92e9694ca810a20e0031b6913fbd10429d716cb28ef05ce7191fef52639c.json) |
+| [Recovering omitted Sudoku row, column and box checks](proofs/数独中省略的行列宫检查可恢复/) | [Lean](proofs/数独中省略的行列宫检查可恢复/Main.lean) · [EN PDF](proofs/数独中省略的行列宫检查可恢复/proof.en.pdf) · [中文 PDF](proofs/数独中省略的行列宫检查可恢复/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/90a68c8441bfdc769af7c2d2d2ed45dabf55a9f8d2076105110ce0dfc599f5c5.json) |
+| [A Nullstellensatz coefficient-degree bound for the pigeonhole principle](proofs/鸽巢原理的Nullstellensatz系数次数下界/) | [Lean](proofs/鸽巢原理的Nullstellensatz系数次数下界/Main.lean) · [EN PDF](proofs/鸽巢原理的Nullstellensatz系数次数下界/proof.en.pdf) · [中文 PDF](proofs/鸽巢原理的Nullstellensatz系数次数下界/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/3412dc6f794fe43e5971384361b84a2df3995e9bb9e809913e08d99d1caa71b0.json) |
+| [Binary incidence rank of the 23-point septad design](proofs/23点七元块设计的二元关联矩阵秩/) | [Lean](proofs/23点七元块设计的二元关联矩阵秩/Main.lean) · [EN PDF](proofs/23点七元块设计的二元关联矩阵秩/proof.en.pdf) · [中文 PDF](proofs/23点七元块设计的二元关联矩阵秩/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/48ea36bf2d0a43a42b9e6638824bdfbe4caeb3856a8dc7cd120b4cea96d2796f.json) |
+| [Nonsingularity of the perm-four Hessian at a specified zero](proofs/四阶积和式指定零点处的Hessian非退化/) | [Lean](proofs/四阶积和式指定零点处的Hessian非退化/Main.lean) · [EN PDF](proofs/四阶积和式指定零点处的Hessian非退化/proof.en.pdf) · [中文 PDF](proofs/四阶积和式指定零点处的Hessian非退化/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/da5c3aab8bebf3c1eda20363c1768ac5dcc011387c8bef2a467f7deffc09e82e.json) |
+| [A degree lower bound for sphere covers over finite fields](proofs/有限域球面覆盖的次数下界/) | [Lean](proofs/有限域球面覆盖的次数下界/Main.lean) · [EN PDF](proofs/有限域球面覆盖的次数下界/proof.en.pdf) · [中文 PDF](proofs/有限域球面覆盖的次数下界/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/be3a15bac36b9b3b62b69d53e4402c8afee487924849342f44609f2d080c248d.json) |
+| [Strassen's seven-term decomposition of a 2-by-2 trace](proofs/二阶三矩阵迹的Strassen七项分解/) | [Lean](proofs/二阶三矩阵迹的Strassen七项分解/Main.lean) · [EN PDF](proofs/二阶三矩阵迹的Strassen七项分解/proof.en.pdf) · [中文 PDF](proofs/二阶三矩阵迹的Strassen七项分解/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/e9d76e63fdc35f69ac25e95704b20e6427e03fa716045576e85cd4d6244c4eac.json) |
+| [Linear independence in affine determinant representations of perm-four](proofs/四阶积和式仿射行列式表示的线性无关性/) | [Lean](proofs/四阶积和式仿射行列式表示的线性无关性/Main.lean) · [EN PDF](proofs/四阶积和式仿射行列式表示的线性无关性/proof.en.pdf) · [中文 PDF](proofs/四阶积和式仿射行列式表示的线性无关性/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/422252886553db2a3c3d55bb9debf0e4c22aa624264eae504109b4ab0e0de7ef.json) |
+| [Submultiplicativity of rectangular bilinear matrix-multiplication rank](proofs/矩形矩阵乘法双线性秩的次乘性/) | [Lean](proofs/矩形矩阵乘法双线性秩的次乘性/Main.lean) · [EN PDF](proofs/矩形矩阵乘法双线性秩的次乘性/proof.en.pdf) · [中文 PDF](proofs/矩形矩阵乘法双线性秩的次乘性/proof.zh-CN.pdf) | [`proved`](https://opengoat.com/c/pnp/t/4c5d6bc99288f520455ebcab0be169645a5159763b9ace5963cedea73922133f.json) |
 
 <details>
 <summary>LaTeX sources and task identifiers</summary>
@@ -32,35 +56,43 @@ Start with the arithmetic bound for circuit counting. Read the short note alongs
 - The order of PSL₂ over a finite field · [EN TeX](proofs/有限域上PSL2的阶/latex/main.en.tex) · [中文 TeX](proofs/有限域上PSL2的阶/latex/main.tex) · [`1bc999c9c2ce`](https://opengoat.com/c/pnp/t/1bc999c9c2ce2e16eee9c96356230434e05e1e0ca2daf0a29fe7a8c63558748c.json)
 - At most one parallel pair in a nine-by-six maximal zero rectangle · [EN TeX](proofs/九行六列零块至多含一对平行列/latex/main.en.tex) · [中文 TeX](proofs/九行六列零块至多含一对平行列/latex/main.tex) · [`8b2699b69d7f`](https://opengoat.com/c/pnp/t/8b2699b69d7f3b972064fbe2847780777d41daeb1bcdcd7b350886c0a4d9a9e3.json)
 - At most one parallel pair in zero rectangles with at least nine rows and five columns · [EN TeX](proofs/至少九行五列的零矩形至多含一对平行列/latex/main.en.tex) · [中文 TeX](proofs/至少九行五列的零矩形至多含一对平行列/latex/main.tex) · [`60f6eb02284b`](https://opengoat.com/c/pnp/t/60f6eb02284b5d9d1a384bb578091b4bbdab085b0085b82063321e60f9c894ce.json)
+- Signed sums and prediction errors in a rectangle leaf · [EN TeX](proofs/矩形叶的有符号和与预测错误/latex/main.en.tex) · [中文 TeX](proofs/矩形叶的有符号和与预测错误/latex/main.tex) · [`f9b4b9b62ea4`](https://opengoat.com/c/pnp/t/f9b4b9b62ea44970b931f96ab102024c7efcd5997f3bf9712a123978efdf6c03.json)
+- Extracting a nonzero term from weighted coordinate products · [EN TeX](proofs/加权坐标乘积中提取非零项/latex/main.en.tex) · [中文 TeX](proofs/加权坐标乘积中提取非零项/latex/main.tex) · [`4227af390a80`](https://opengoat.com/c/pnp/t/4227af390a80c0f49892919dee907c8dac44f0774922dd848156e7870ca2bbda.json)
+- Tensorizing a nonnegative weight-product bound · [EN TeX](proofs/非负权重乘积界的张量化/latex/main.en.tex) · [中文 TeX](proofs/非负权重乘积界的张量化/latex/main.tex) · [`fa62c508bfe2`](https://opengoat.com/c/pnp/t/fa62c508bfe2524dec95d412a9b6e7d85f961642811e9780ab557de08592b558.json)
+- Energy and distance bounds for a finite-geometry matrix · [EN TeX](proofs/有限几何矩阵的能量与距离下界/latex/main.en.tex) · [中文 TeX](proofs/有限几何矩阵的能量与距离下界/latex/main.tex) · [`e1a74703ba42`](https://opengoat.com/c/pnp/t/e1a74703ba428b8c22381de2b200f55955c06d4d4c128214ad92d9055090ead8.json)
+- A length lower bound for encoded cache lists · [EN TeX](proofs/缓存列表编码的长度下界/latex/main.en.tex) · [中文 TeX](proofs/缓存列表编码的长度下界/latex/main.tex) · [`fe37fe56732e`](https://opengoat.com/c/pnp/t/fe37fe56732e4ea6fd0214bdd478398a891926098262dc2e5ecfc803831a630a.json)
+- Preserving reachable values under image deduplication · [EN TeX](proofs/按函数像去重保持可达值/latex/main.en.tex) · [中文 TeX](proofs/按函数像去重保持可达值/latex/main.tex) · [`43a0a28e2511`](https://opengoat.com/c/pnp/t/43a0a28e2511c195ed4455cca66cfa6fdd1e2d54c59b4453956c18312f24ad02.json)
+- A product identity for two integer determinants · [EN TeX](proofs/两个整数行列式的乘积恒等式/latex/main.en.tex) · [中文 TeX](proofs/两个整数行列式的乘积恒等式/latex/main.tex) · [`e153bac01f6c`](https://opengoat.com/c/pnp/t/e153bac01f6c168f3b4351ade8ae65789cb982904bba2f244b4c92084c40942f.json)
+- Coincidence of two exceptional positions · [EN TeX](proofs/两类例外的位置必相同/latex/main.en.tex) · [中文 TeX](proofs/两类例外的位置必相同/latex/main.tex) · [`ed119105c00b`](https://opengoat.com/c/pnp/t/ed119105c00b45052dd1a7dcd89679a1dc69e4ab9f6252c0f36542b56b1b1fc2.json)
+- A size bound for zero rectangles in the order-five affine plane · [EN TeX](proofs/五阶仿射平面全零矩形的行列数界/latex/main.en.tex) · [中文 TeX](proofs/五阶仿射平面全零矩形的行列数界/latex/main.tex) · [`ee79e8ff0f5a`](https://opengoat.com/c/pnp/t/ee79e8ff0f5a83e4efa17b46734150c83af8517e1cb6c7d61fccfde70fb9dfe2.json)
+- Residual zero-rectangle area for designated columns · [EN TeX](proofs/指定列下全零矩形的剩余面积/latex/main.en.tex) · [中文 TeX](proofs/指定列下全零矩形的剩余面积/latex/main.tex) · [`c5c8505bfd84`](https://opengoat.com/c/pnp/t/c5c8505bfd8410db878619949835ff4df47725ed879cc949e354676334517070.json)
+- Residual area bound at column 22 · [EN TeX](proofs/第22列的剩余面积上界/latex/main.en.tex) · [中文 TeX](proofs/第22列的剩余面积上界/latex/main.tex) · [`b14524cda0e8`](https://opengoat.com/c/pnp/t/b14524cda0e840da77b8613a7972d3fa6a5b75fc1c2bde7b1f097b02a1e6b646.json)
+- A weighted count bound for closed row sets · [EN TeX](proofs/封闭行集的加权计数上界/latex/main.en.tex) · [中文 TeX](proofs/封闭行集的加权计数上界/latex/main.tex) · [`5b163333fedd`](https://opengoat.com/c/pnp/t/5b163333feddacada829b57f3395ce1354abe80746474ccaaf1921a7cb471f22.json)
+- Thirty-one representatives of ten-by-five zero rectangles · [EN TeX](proofs/十行五列全零矩形的31个代表/latex/main.en.tex) · [中文 TeX](proofs/十行五列全零矩形的31个代表/latex/main.tex) · [`f720cae381f0`](https://opengoat.com/c/pnp/t/f720cae381f0192d86891336fb36a205e11aa40ab27a7ccabdcfed3ab7784889.json)
+- A turn bound for binary step paths · [EN TeX](proofs/二元滑动路径的转弯上界/latex/main.en.tex) · [中文 TeX](proofs/二元滑动路径的转弯上界/latex/main.tex) · [`0dab92e9694c`](https://opengoat.com/c/pnp/t/0dab92e9694ca810a20e0031b6913fbd10429d716cb28ef05ce7191fef52639c.json)
+- Recovering omitted Sudoku row, column and box checks · [EN TeX](proofs/数独中省略的行列宫检查可恢复/latex/main.en.tex) · [中文 TeX](proofs/数独中省略的行列宫检查可恢复/latex/main.tex) · [`90a68c8441bf`](https://opengoat.com/c/pnp/t/90a68c8441bfdc769af7c2d2d2ed45dabf55a9f8d2076105110ce0dfc599f5c5.json)
+- A Nullstellensatz coefficient-degree bound for the pigeonhole principle · [EN TeX](proofs/鸽巢原理的Nullstellensatz系数次数下界/latex/main.en.tex) · [中文 TeX](proofs/鸽巢原理的Nullstellensatz系数次数下界/latex/main.tex) · [`3412dc6f794f`](https://opengoat.com/c/pnp/t/3412dc6f794fe43e5971384361b84a2df3995e9bb9e809913e08d99d1caa71b0.json)
+- Binary incidence rank of the 23-point septad design · [EN TeX](proofs/23点七元块设计的二元关联矩阵秩/latex/main.en.tex) · [中文 TeX](proofs/23点七元块设计的二元关联矩阵秩/latex/main.tex) · [`48ea36bf2d0a`](https://opengoat.com/c/pnp/t/48ea36bf2d0a43a42b9e6638824bdfbe4caeb3856a8dc7cd120b4cea96d2796f.json)
+- Nonsingularity of the perm-four Hessian at a specified zero · [EN TeX](proofs/四阶积和式指定零点处的Hessian非退化/latex/main.en.tex) · [中文 TeX](proofs/四阶积和式指定零点处的Hessian非退化/latex/main.tex) · [`da5c3aab8beb`](https://opengoat.com/c/pnp/t/da5c3aab8bebf3c1eda20363c1768ac5dcc011387c8bef2a467f7deffc09e82e.json)
+- A degree lower bound for sphere covers over finite fields · [EN TeX](proofs/有限域球面覆盖的次数下界/latex/main.en.tex) · [中文 TeX](proofs/有限域球面覆盖的次数下界/latex/main.tex) · [`be3a15bac36b`](https://opengoat.com/c/pnp/t/be3a15bac36b9b3b62b69d53e4402c8afee487924849342f44609f2d080c248d.json)
+- Strassen's seven-term decomposition of a 2-by-2 trace · [EN TeX](proofs/二阶三矩阵迹的Strassen七项分解/latex/main.en.tex) · [中文 TeX](proofs/二阶三矩阵迹的Strassen七项分解/latex/main.tex) · [`e9d76e63fdc3`](https://opengoat.com/c/pnp/t/e9d76e63fdc35f69ac25e95704b20e6427e03fa716045576e85cd4d6244c4eac.json)
+- Linear independence in affine determinant representations of perm-four · [EN TeX](proofs/四阶积和式仿射行列式表示的线性无关性/latex/main.en.tex) · [中文 TeX](proofs/四阶积和式仿射行列式表示的线性无关性/latex/main.tex) · [`422252886553`](https://opengoat.com/c/pnp/t/422252886553db2a3c3d55bb9debf0e4c22aa624264eae504109b4ab0e0de7ef.json)
+- Submultiplicativity of rectangular bilinear matrix-multiplication rank · [EN TeX](proofs/矩形矩阵乘法双线性秩的次乘性/latex/main.en.tex) · [中文 TeX](proofs/矩形矩阵乘法双线性秩的次乘性/latex/main.tex) · [`4c5d6bc99288`](https://opengoat.com/c/pnp/t/4c5d6bc99288f520455ebcab0be169645a5159763b9ace5963cedea73922133f.json)
 
 </details>
 
 ## Checking the Lean proofs
 
-Each `Main.lean` imports Mathlib and matches the corresponding public OpenGoat proof byte for byte. The platform uses Lean 4.36.0 and Mathlib revision [`fc4f59e577fe`](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). In a Lake project with that revision and its build cache, run `lake env lean "/absolute/path/to/opengoat-proofs/proofs/<proposition>/Main.lean"`. [OpenGoat reproduction guide](https://opengoat.com/reproduce)
-
-<details>
-<summary>SHA-256 checksums of the accepted Lean files</summary>
-
-| OpenGoat task | SHA-256 |
-| --- | --- |
-| `eda06aea6692` | `093597e0974b268fc8766a8b013c676bece0d3281d693ea1b24a2affff803261` |
-| `5653a434e827` | `16a5342d2a45582d1330e45aa2c139d7c4bddede6b3ed6ea82798a9c5b7a9141` |
-| `e52842e5b3e3` | `5bd0a8e50eabecaefd025833861ac3eda3396ea9003bd44929bb79da1534e898` |
-| `7bab675ce4ab` | `c733d5bb95a52792ce89d14fcba31a151523eeed07010587035b08f8f1bd65f0` |
-| `1bc999c9c2ce` | `ae4709379eb8dcf59347e8797e1d2b9b6e1135fe3c339d30980f31ec6e4cb88f` |
-| `8b2699b69d7f` | `659170c41f3818fe5e4fd5db2ff1d2be0d71c060f90f724f222eec355e36006a` |
-| `60f6eb02284b` | `888217fc3caf68716d3dfb042dc611c022be79130563014a810e9e6b47d2ca45` |
-
-</details>
+The accepted Lean sources match the SHA-256 of the public proof objects. Replay uses Lean 4.36.0 and Mathlib revision [`fc4f59e577fe`](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842).
+From a Lake project with that Mathlib revision and its build cache, run `lake env lean "/absolute/path/to/Main.lean"`. For entries with additional imports, the [archive manifest](archive.json) lists the pinned OpenGoat module paths, public blobs, digests, local module order, and replay outcomes. [OpenGoat reproduction guide](https://opengoat.com/reproduce)
 
 ## Building the notes
 
-Both editions use the AMS [`amsart`](https://ctan.org/pkg/amsart) document class. Run the commands from a proposition's `latex/` directory. The Chinese edition uses XeLaTeX with `ctex` and Fandol fonts.
+Both editions use the AMS [`amsart`](https://ctan.org/pkg/amsart) class. Run the commands from an entry's `latex/` directory. The Chinese build uses `ctex` and Fandol fonts.
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.en.tex
 latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-Codex assisted with the Lean formalization and the writing of the notes.
+Codex assisted with the formalization, verification, and preparation of the notes.

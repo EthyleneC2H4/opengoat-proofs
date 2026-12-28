@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A lower bound after subtracting bad events from a union}
+\hypersetup{pdftitle={A lower bound after subtracting bad events from a union},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Under the task's cardinality, overlap and parameter assumptions, the union of the good sets minus the union of the bad sets has size at least $N^3w/32$. Lean expresses this as $N^3w\le32|\cdot|$ over natural numbers.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{pjscruggs}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Retain the points private to each good set}
+\nolinkurl{privatePart} removes the union of the other $G_j$ from $G_i$. The removed overlap has size at most $|s|hw$. Since $2|s|\le N$, twice each private part's size is at least $hNw$.
+
+\subsection{Add the disjoint private contributions}
+The private parts are pairwise disjoint, so their cardinalities add. Their union lies inside the good union, yielding $|s|hNw\le2|\bigcup G_i|$. The bad union has size at most $|s|bNw$ by the union bound.
+
+\subsection{Use the constants to retain the desired margin}
+From $16b\le N$ and $3N\le8h$ obtain $2N+16b\le8h$. Together with $N\le4|s|$, this bounds the target plus thirty-two times the bad-union size by thirty-two times the good-union size. A difference-cardinality inequality gives the result.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S3193d79938e5d620a8d346b41da44e7d} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S3193d79938e5d620a8d346b41da44e7d :
+    forall  (I Omega : Type) [DecidableEq I] [DecidableEq Omega] (s : Finset I)
+      (G B : I  ->  Finset Omega) (N h b w : Nat),
+      N  <=  4*s.card  ->  2*s.card  <=  N  ->  3*N  <=  8*h  ->  16*b  <=  N  ->
+      (forall  i  in  s, h*N*w  <=  (G i).card)  ->
+      (forall  i  in  s, (B i).card  <=  b*N*w)  ->
+      (forall  i  in  s, forall  j  in  s, i  !=  j  ->  (G i  inter  G j).card  <=  h*w)  ->
+      N^3*w  <=  32 * ((s.biUnion G) \ (s.biUnion B)).card
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{88492e0815a638102f02018b4e8ebf46e66e387c5b345c396ed471e4f794d0a4}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/dbc2fffa215181ea33d159128a9c564dbfbf616d4975bee9cf5f4fc6bea58b80.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{布尔输入二项式系数矩阵的精确秩}
+\hypersetup{pdftitle={布尔输入二项式系数矩阵的精确秩},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+对任意素数 $p$，令 $M_{xy}=\binom{|x|+|y|}{k}\bmod p$，$x,y$ 的长度为 $a,b$。则秩等于满足 $0\le j\le k,\ j\le a,\ k-j\le b$ 的整数 $j$ 的个数。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{TheLarkInn}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{用Vandermonde恒等式给秩上界}
+将可行指标记为 $J$。\nolinkurl{Nat.add_choose_eq} 将条目拆成 $\sum_{j\in J}\binom{|x|}{j}\binom{|y|}{k-j}$。被删去的指标因一侧次数超过重量而贡献零。于是 $M=LR$，中间尺寸为 $|J|$。
+
+\subsection{选择重量得到三角子矩阵}
+对 $i,j\in J$ 选重量分别为 $i$ 与 $k-j$ 的输入，\nolinkurl{CubeRank.realize} 用指定大小的有限子集构造。子矩阵条目为 $\binom{i+k-j}{k}$，当 $i<j$ 时为零，对角为一。
+
+\subsection{将三角子块升到秩下界}
+\nolinkurl{Matrix.det_of_isLowerTriangular} 给子矩阵行列式为一，在任意素数域仍非零。用 \nolinkurl{Matrix.rank_submatrix_le}，子矩阵秩 $|J|$ 不超过 $M$ 的秩。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S71d88e7570ebc75789030f7e3a081e5c}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S71d88e7570ebc75789030f7e3a081e5c :
+    forall  (p : Nat) [Fact (Nat.Prime p)] (a b k : Nat), (Matrix.of (fun (x : Fin a  ->  Bool) (y : Fin b  ->  Bool) => ((Nat.choose ((Finset.univ.filter (fun i => x i = true)).card + (Finset.univ.filter (fun i => y i = true)).card) k : Nat) : ZMod p))).rank = ((Finset.range (k + 1)).filter (fun j => j  <=  a  /\  k - j  <=  b)).card
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{a1b6231c615143b5abcfc7208948ac7a061843cfd76a32c37fffc43040884184}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/1c05e23165de8f19577a8128099c73499c24acc39a5314bda552627115e9b2ed.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

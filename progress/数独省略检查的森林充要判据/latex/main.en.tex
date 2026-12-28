@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A forest criterion for omitted Sudoku checks}
+\hypersetup{pdftitle={A forest criterion for omitted Sudoku checks},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+For $n\ge2$, build a graph with horizontal bands, vertical stacks and a root. An omitted row or column joins its band or stack to the root and an omitted box joins its band and stack. The omissions are sound exactly when this graph is a forest, counting parallel edges as cycles. At most $2n$ checks may be omitted.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local supporting result \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Recover a single omitted test at a leaf}
+A nonempty forest has a leaf other than the root. Its band or stack has exactly one missing check, recovered by the group-transfer argument. Remove its edge and induct on edge count to obtain \nolinkurl{forest_suffices}.
+
+\subsection{Construct counterexamples for parallel edges and cycles}
+For two missing rows or columns in one group, exchange two cells of a valid board to violate the missing checks. For a simple cycle, orient it and select a local row or column at each band or stack. Assign one of two symbols to the designated intersection of each cycle box so incoming and outgoing edges use different values.
+
+\subsection{Realize the assignments and exchange the symbols}
+At local coordinates $(a,b)$ fill $(a-r_i+U_i(j),b-c_j+V_j(i))$ modulo $n$, with the permutations realizing the cycle assignments. Every group is initially complete. Exchanging the two symbols only at cycle intersections preserves the multiset of every retained row or column while breaking the omitted boxes. \nolinkurl{cycle_obstructs} formalizes the counterexample.
+
+\subsection{Count tests using the forest bound}
+There are $2n+1$ vertices, so a forest has at most $2n$ edges. Omitting one row or column per band or stack and keeping every box gives a star attaining the bound. A companion Lean file contains four independent $4\times4$ counterexamples for the original restrictions.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{exact_criterion} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem exact_criterion (hn : 2  <=  n) (R C D : Mask n) :
+    Sound R C D  <->  Unique R  /\  Unique C  /\  (graph R C D).IsAcyclic
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{9f041b5c4e3ec9ecf07349e3ecedad572eb092f8fa202d4611846503af70ae11}
+
+Companion artifacts include \nolinkurl{support/GridSharpness.lean}, \nolinkurl{support/sharpcheck.py}, \nolinkurl{support/sharpexamples.json}.
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/90a68c8441bfdc769af7c2d2d2ed45dabf55a9f8d2076105110ce0dfc599f5c5.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,58 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{有限几何矩阵的能量与距离下界}
+\hypersetup{pdftitle={有限几何矩阵的能量与距离下界},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+题包给出实矩阵 $H$ 与列指示向量 $b$。$H$ 的 Frobenius 范数平方为 $15696$。任取 $\|x\|=1$，令 $y=H^\top x$，则 $\|y\|^2\ge320$ 且每个 $c\in\mathbb R$ 满足 $\|y-cb\|^2\ge40$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{核验整数证书}
+固定 $24\times30$ 的条目为 $5$ 或 $-3$。\nolinkurl{diagInt} 核验 Gram 矩阵 $320I+334\,\mathbf{1}\mathbf{1}^{\mathsf T}$，\nolinkurl{wInt} 得 $\|b\|^2=9$，\nolinkurl{normInt} 得 $\|p\|^2=1704$，其中 $p=Hb-30\mathbf 1$。用整数到实数的和、积、幂强制转换逐一搬运。
+
+\subsection{展开二次型}
+对角项均为 $654$，总计 $24\cdot654$。记 $s=\sum_i x_i,\ u=\langle x,p\rangle$。交换有限和的顺序，得到 $\|y\|^2=320+334s^2$ 与 $\langle y,b\rangle=u+30s$。\nolinkurl{energy} 和 \nolinkurl{corr} 分别承担这两步。
+
+\subsection{从非负平方得到余量}
+令 $R=\sum_i(280x_i-cp_i)^2$。直接展开可得
+\[
+ \|y-cb\|^2-40=\frac{R}{280}+\frac{(334s-30c)^2}{334}+\frac{1284}{5845}c^2.
+\]
+文件中的 \nolinkurl{shift} 与 \nolinkurl{residual} 先展开为多项式，最后以 \nolinkurl{nlinarith} 合并同一组非负量。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S3acc0f9a8c417c133eda1846561a1b87}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S3acc0f9a8c417c133eda1846561a1b87 :
+    let M : List Nat := [34636833, 35719234, 37884036, 42213640, 50872848, 69345793, 71581730, 76022852, 83921032, 68227344, 138938625, 142643714, 151068708, 135413832, 136578192, 276906113, 285345026, 269748740, 271061032, 272670800, 553914433, 538452098, 539017476, 541132296, 545392688]; let z : Fin 25  ->  Fin 30  ->  Prop := fun i j => (M.getD i.val 0).testBit j.val = false; let a : Finset (Fin 25)  *  Finset (Fin 30) := ({0, 1, 5, 6, 13, 23}, {2, 4, 7, 8, 12, 19, 23, 24, 28}); let H := fun (i : Fin 24) (j : Fin 30) => if z i.succ j then (5 : Real) else -3; let b := fun j : Fin 30 => if j  in  a.2 then (1 : Real) else 0; (sum  i, sum  j, (H i j)^2) = 15696  /\  forall  x : Fin 24  ->  Real, (sum  i, (x i)^2) = 1  ->  let y := fun j => sum  i, x i * H i j; 320  <=  (sum  j, (y j)^2)  /\  forall  c : Real, 40  <=  sum  j, (y j - c * b j)^2
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{730e95827522bd7fb4af593916ae8179ec52af88d20e5df9821b27c69bd3c812}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/e1a74703ba428b8c22381de2b200f55955c06d4d4c128214ad92d9055090ead8.json}{题面及公开记录}. \href{https://opengoat.com/blob/730e95827522bd7fb4af593916ae8179ec52af88d20e5df9821b27c69bd3c812}{公开原件}.
+\end{thebibliography}
+\end{document}

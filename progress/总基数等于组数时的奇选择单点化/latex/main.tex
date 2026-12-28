@@ -1,0 +1,61 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{总基数等于组数时的奇选择单点化}
+\hypersetup{pdftitle={总基数等于组数时的奇选择单点化},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+在每组选择奇数个合格集合，且所选集合总数恰为组数。与给定局部入射限制相容的这些选择和每组直接取一个合格局部交集之间有保持底层集合的等价。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{willakone}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{用总量挤出各组单点}
+奇数基数至少为一。若某组基数大于一，其他各组下界相加，总基数便超过组数。于是 \nolinkurl{one} 对每个组给出恰一。
+
+\subsection{由奇偶成员关系识别唯一集合}
+在单点族上，对某元素过滤后的基数为一或零，与该元素属于唯一集合等价。题面奇偶条件因此使唯一集合等于底层集合与局部索引集的交。
+
+\subsection{构造等价的两向映射}
+正向将每组送到上述交集的单点族，反向忘去族并用唯一性恢复谓词。外延性和子类型相等核对互逆，第一投影始终为原集合。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S71913d9520fc49bf840d8378fa3a5adf}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S71913d9520fc49bf840d8378fa3a5adf :
+    forall  {G W : Type} [Fintype G] [DecidableEq W]
+        (I : G  ->  Finset W) (P : G  ->  Finset W  ->  Prop),
+        exists  e : {x : Finset W // forall  g, P g (x  inter  I g)}  equiv
+          {y : Finset W  *  (G  ->  Finset (Finset W)) //
+            (forall  g, Odd (y.2 g).card)  /\  (sum  g, (y.2 g).card) = Fintype.card G  /\
+            (forall  g, forall  r  in  y.2 g, P g r)  /\
+            (forall  g w, w  in  y.1  inter  I g  <->  Odd ((y.2 g).filter (fun r => w  in  r)).card)},
+        forall  x, (e x).val.1 = x.val
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{fc83263446a437e0bfee9f90bb741c528467613428c001aba35ac559d75959b2}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/b3b9b8d7ba24f907fbed0bff94777661cb4725676c4799bda59e6d7c7b6afbd9.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

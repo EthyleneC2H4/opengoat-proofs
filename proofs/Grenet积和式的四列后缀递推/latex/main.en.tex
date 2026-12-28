@@ -79,6 +79,14 @@ The declaration \nolinkurl{OG.S4fde1ab5d461ba590d54adc86db57fc4} appears in \tex
 OpenGoat recorded \texttt{proved} \cite{task}.
 Codex assisted with formalization and drafting.
 
+\section{Lean proof walkthrough}
+
+\subsection{Prove the four-position identity first}
+\nolinkurl{groupByFirstColumn} decomposes $\mathrm{Perm}(\mathrm{Fin}\,4)$ using \nolinkurl{Equiv.Perm.decomposeFin'}. The first component selects a column position. \nolinkurl{Fin.succAbove} embeds the other positions back into the original four slots. Simplify the zero and successor arguments term by term.
+
+\subsection{Reindex and instantiate the given columns}
+Reindex via \nolinkurl{Equiv.sum_comp} and write the product-index sum as a double sum with \nolinkurl{Fintype.sum_prod_type}. \nolinkurl{Finset.mul_sum} extracts the first-step weight. \nolinkurl{removeFirst} checks the four remaining column vectors on finite indices, and the last step expands the outer sum.
+
 \begin{thebibliography}{9}
 
 \bibitem{grenet}

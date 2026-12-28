@@ -1,0 +1,61 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A bound on single-entry repairs of a decision tree}
+\hypersetup{pdftitle={A bound on single-entry repairs of a decision tree},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+For an $n$-variable truth table rejected by the $s$-leaf budget, $1\le s\le n$, at most one single-entry change repairs it when $s<n$, and at most $n+1$ repair it when $s=n$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{MiguelTorresPerez}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Find unqueried coordinates from the leaf budget}
+A binary tree with $s$ leaves reads at most $s-1$ distinct coordinates. The repaired function at $x$ is invariant along any unread coordinate, so the original table exposes the flip on the incident edge through $x$ in that direction.
+
+\subsection{Use a Boolean square to exclude disjoint repair edges}
+For two repair points, compare a square formed by their unread directions. Disjoint witness edges would make the consistency equations equate a Boolean value with its negation. A pairwise-intersecting family of cube edges shares an endpoint because the cube has no triangles.
+
+\subsection{Apply the one- or two-direction conclusion}
+The common endpoint and its neighbors form $n+1$ points. When $s<n$, every repair tree has at least two unread directions. Choose a coordinate distinguishing two supposed repairs and pick unread directions avoiding it. The two incident edges would be disjoint.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.Sce51a777431b3a9e62979d909179c375} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sce51a777431b3a9e62979d909179c375 :
+    forall  n s : Nat, 1  <=  s  ->  s  <=  n  ->
+      let X := Fin n  ->  Bool
+      let T := X  ->  Bool
+      let flip := fun (f : T) (x : X) (y : X) => if y = x then !(f y) else f y
+      let P := fun f : T =>
+        forall  R : T  ->  Nat  ->  Prop, (forall  b, R (fun _ => b) 1)  ->
+          (forall  (i : Fin n) g h u v, R g u  ->  R h v  ->
+            R (fun x => if x i then g x else h x) (u+v))  ->
+          exists  l, l  <=  s  /\  R f l
+      let m := if s = n then n+1 else 1
+      (forall  f, not  P f  ->  forall  S : Finset X, (forall  x  in  S, P (flip f x))  ->  S.card  <=  m)  /\
+      exists  f, not  P f  /\  exists  S : Finset X, S.card = m  /\  forall  x  in  S, P (flip f x)
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{e1ea3fe5d02f6fce7584736e99ec461b0fc754978d12c5be5d3ba835a720eb98}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/0d5b112beba2ead202abd489910870d716b49f0ea1e500e8a02ff6456f4c189f.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

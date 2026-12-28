@@ -1,0 +1,47 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{三类集合避开条件的有限枚举探索}
+\hypersetup{pdftitle={三类集合避开条件的有限枚举探索},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+对题包的三种 $d(Z)$ 情形，保存了集合族、两两兼容性及行列分离条件的枚举程序和运行记录。三次日志均未输出反例见证，现有记录是计算探索。
+\end{abstract}
+\maketitle
+\section{归档状态}
+有限计算探索 \cite{task}。
+
+探索题已退回。配套档案提供 C++ 与 Python 实现及原始日志。
+
+\section{命题推导与形式化步骤}
+
+\subsection{在十二点全集中编码集合族}
+把十二元素集合编码成整数位掩码。题面分别固定 $d(X)$、$d(Y)$ 及三个可能的 $d(Z)$。\nolinkurl{filter.py} 与 \nolinkurl{explore.py} 生成满足补集与两两避开条件的有序族候选。
+
+\subsection{沿兼容关系枚举候选}
+\nolinkurl{enum.cpp} 对候选的行与列选择构造兼容掩码，并递归更新还可选的集合。位计数筛选与对称去重缩小待检查规模，完整叶结点再核对覆盖条件。
+
+\subsection{按日志的实际计数解释结论}
+三份日志都缺少 \nolinkurl{FOUND}。第三种的末层计数为十，它在检查完整覆盖之前递增，因而这十项代表进入检查的叶结点。现有证据支持这三次程序运行的观察。
+
+
+配套档案包括 \nolinkurl{support/statement.json}, \nolinkurl{support/filter.py}, \nolinkurl{support/explore.py}, \nolinkurl{support/enum.cpp}, \nolinkurl{support/run0.log}, \nolinkurl{support/run1.log}, \nolinkurl{support/run2.log}。
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/1338e2702d0550e390dda5d8e5f958b1e14266900d3b9416d94406767e8012ab.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

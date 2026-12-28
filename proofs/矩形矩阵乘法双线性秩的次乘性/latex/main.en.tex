@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Submultiplicativity of rectangular bilinear matrix-multiplication rank}
+\hypersetup{pdftitle={Submultiplicativity of rectangular bilinear matrix-multiplication rank},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Let $\mathrm{BR}(n,m,p,r)$ mean that rational matrix multiplication of shape $(n,m,p)$ has an $r$-term bilinear algorithm. Two algorithms of lengths $r,r'$ produce an $rr'$-term algorithm on shape $(nn',mm',pp')$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Reindex inputs along product indices}
+\nolinkurl{finProdFinEquiv} splits each large matrix index into a pair. For fixed second indices $(i',j')$, \nolinkurl{block} reads an $n\times m$ matrix. Evaluating the outer form $u_s$ on every block gives an $n'\times m'$ grid. \nolinkurl{grid} implements the linear map and verifies linearity entrywise.
+
+\subsection{Compose the linear forms and coefficients}
+For term pair $(s,t)$, use input forms $u'_t\circ\operatorname{grid}(u_s)$ and $v'_t\circ\operatorname{grid}(v_s)$. The output coefficient \nolinkurl{out} multiplies the corresponding entries of $w_s$ and $w'_t$. Reindex term pairs by $\mathrm{Fin}(rr')$.
+
+\subsection{Verify each output entry}
+Expand the large product sum. Apply the first algorithm on every outer block, then interchange the sum over $s$ with the inner multiplication index $j'$. Each $s$ now gives a product of two grids, to which the second algorithm applies. Normalize the scalar factors. The finite equivalences also handle zero dimensions.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.Scce617b87579554ea1de8d841f12e92c} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Scce617b87579554ea1de8d841f12e92c :
+    let BR : Nat  ->  Nat  ->  Nat  ->  Nat  ->  Prop := fun n m p r => exists  (u : Fin r  ->  Matrix (Fin n) (Fin m) Rat  -> l[Rat] Rat) (v : Fin r  ->  Matrix (Fin m) (Fin p) Rat  -> l[Rat] Rat) (w : Fin r  ->  Matrix (Fin n) (Fin p) Rat), forall  A B, A * B = sum  i, (u i A * v i B)  *  w i; forall  n m p r n' m' p' r' : Nat, BR n m p r  ->  BR n' m' p' r'  ->  BR (n * n') (m * m') (p * p') (r * r')
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{45b4afe58d556172d94771d727e4fd3ce8c066120e02cbfe1e695a4de00199cd}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/4c5d6bc99288f520455ebcab0be169645a5159763b9ace5963cedea73922133f.json}{Task statement and public record}. \href{https://opengoat.com/blob/45b4afe58d556172d94771d727e4fd3ce8c066120e02cbfe1e695a4de00199cd}{Public source artifact}.
+\end{thebibliography}
+\end{document}

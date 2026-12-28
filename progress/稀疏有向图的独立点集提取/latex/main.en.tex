@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Independent-set extraction in a sparse directed graph}
+\hypersetup{pdftitle={Independent-set extraction in a sparse directed graph},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+In a directed graph of maximum outdegree at most $d$, if $r(2d+1)\le n$, one can choose exactly $r$ pairwise nonadjacent vertices and inject $\mathrm{Fin}(r)$ into the vertex set with that image.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local supporting result \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{willakone}.
+
+This entry documents the general directed-graph lemma developed during the review. The task's public proof has separate attribution.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Find a vertex of small internal indegree}
+Count the directed edges internal to a nonempty remaining set in both directions. The total is at most $d$ times the number of vertices, hence some vertex has internal indegree at most $d$.
+
+\subsection{Delete neighbors and preserve the size budget}
+Keep that vertex and remove it together with its incoming and outgoing neighbors, at most $2d+1$ vertices. \nolinkurl{independentSet} inducts on the requested size and uses the budget to retain enough vertices.
+
+\subsection{Turn the finite set into an indexed injection}
+Adding the chosen vertex back preserves nonadjacency in both directions. Use the cardinality equality to identify the selected subtype with $\mathrm{Fin}(r)$, and compose with its inclusion, giving \nolinkurl{independentMap}.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{DirectedExtraction.independentMap} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem independentMap {n d r : Nat} (U : Fin n  ->  Finset (Fin n))
+    (bound : forall  i, (U i).card  <=  d) (room : r * (2*d+1)  <=  n) :
+    exists  e : Fin r  ->  Fin n, Function.Injective e  /\
+      forall  i j, i  !=  j  ->  e j  not-in  U (e i)
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{86a213b0e05a73017312355e54bea0510b0d56e99bf69ac18674193cbaa718fc}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/7711941ac707c1a8d690189be807ff5085f90641e3511dbcdf64790fc062b9d7.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

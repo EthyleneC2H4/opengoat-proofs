@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{四阶积和式仿射表示在指定点的余秩}
+\hypersetup{pdftitle={四阶积和式仿射表示在指定点的余秩},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+设对全部复输入有 $\operatorname{perm}_4(X)=\det(A+D(X))$。取 $M_0$ 为左上角 $-3$、其余全一的矩阵，则 $A+D(M_0)$ 的秩为 $n-1$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{DavidLamm42}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{显式求一个方向上的积和式}
+沿左上角单位方向扰动 $M_0+tE$。六个选中左上角的排列项各为 $-3+t$，另外十八项各为 $1$，故值恰为 $6t$。由原表示等式得到相同行列式曲线。
+
+\subsection{以一阶导数选可逆单列替换}
+\nolinkurl{SmoothDet.vary} 按行列式的排列积求导，得到每次替换一列的行列式之和。导数为六，至少一个单列替换矩阵可逆。原矩阵行列式在 $t=0$ 为零。
+
+\subsection{在核上投影到一个坐标}
+若原核向量在被替换列的坐标为零，它也被可逆替换矩阵消去，故为零。因此核到该坐标的一维映射单射。核非零且维数至多一，再用秩零度定理得到余秩一。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S8c8e09bdfe010a15c86f3b13e1d40c37}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S8c8e09bdfe010a15c86f3b13e1d40c37 :
+    forall  (n : Nat) (A : Matrix (Fin n) (Fin n) Complex) (B : Fin 4  ->  Fin 4  ->  Matrix (Fin n) (Fin n) Complex), (forall  X : Matrix (Fin 4) (Fin 4) Complex, (sum  sigma : Equiv.Perm (Fin 4), prod  i, X i (sigma i)) = (A + sum  i, sum  j, X i j  *  B i j).det)  ->  let M0 : Matrix (Fin 4) (Fin 4) Complex := fun i j => if i = 0  /\  j = 0 then -3 else 1; (A + sum  i, sum  j, M0 i j  *  B i j).rank = n - 1
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{fc49faea9ef3522ef9edaacfface85a1a2c6a7ab37e4c693dca841dd2c60a188}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/3942db51f107c1520e6eecb4d3a265374c0c9ce654da2737bf5c25e2476cb0f0.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

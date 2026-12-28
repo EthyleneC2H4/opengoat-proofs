@@ -85,6 +85,14 @@ The declaration \nolinkurl{OG.Sf88fd1cb75d3cf1e2954d5709bad39f2} appears in \tex
 OpenGoat recorded \texttt{proved} \cite{task}.
 Codex assisted with formalization and drafting.
 
+\section{Lean proof walkthrough}
+
+\subsection{Reuse the union bound}\mbox{}\par
+\nolinkurl{R6Review.atMostOneParallelPair} assumes at least nine zero rows. The union of these rows and any support union has at most twenty-five elements, so the support union still has at most sixteen.
+
+\subsection{Five columns suffice for a fresh choice}
+Two candidate pairs use at most four columns, leaving a fresh choice for \nolinkurl{addLine}. Treat $P,Q$ as unordered pairs and connect equality of sets with equality up to swapping. Splitting on disjointness gives upper bounds fifteen and fourteen, contradicting the corresponding support lower bounds.
+
 \begin{thebibliography}{9}
 
 \bibitem{task}

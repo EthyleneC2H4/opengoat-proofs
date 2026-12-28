@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{三个指定标记的最优零块反驳稿}
+\hypersetup{pdftitle={三个指定标记的最优零块反驳稿},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+对题设标记 $(2,18),(11,7),(17,27)$，归档 Lean 稿论证不存在三块各自最优且两两满足 \nolinkurl{Apart} 的零块。该文件有本地预检记录，平台对同一交卷报告 \nolinkurl{does-not-compile}。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地反驳稿，平台拒收 \cite{task}。 公开记录为 \nolinkurl{refuted}，归属 \nolinkurl{TheLarkInn}。
+
+进展记录保留了本地预检与平台拒收两条证据。公开裁决对应另一份源码。
+
+\section{命题推导与形式化步骤}
+
+\subsection{把最优性变成54的下界}
+为三个标记各给一个 \nolinkurl{eligible} 块，核验收益为 $54$。如果某块满足 \nolinkurl{best}，应用其极大性到相应见证即可得到收益至少 $54$。这一步避免把整个优化定义直接交给有限决策过程。
+
+\subsection{把搜索状态与零块联系起来}
+用有限入射事实约束高收益块的行列数。位掩码代码维护已选行、尚可保留的零列及分支限制。相应的完备性定理保证每个高收益候选都有分支。核验的候选表分别含 $14,9,14$ 块。
+
+\subsection{核验两两分离}\mbox{}\par
+\nolinkurl{memberFromBest} 将任意最优块送入相应候选表。\nolinkurl{obstruction} 在三表的积中核验不存在两两 \nolinkurl{Apart} 的组合。末尾的公开声明直接由 \nolinkurl{refutation} 送出。
+
+\clearpage
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.See4b7f8cb202848af7a6b2d2d2c74ea7}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.See4b7f8cb202848af7a6b2d2d2c74ea7 :
+    not  (let M : List Nat := [34636833, 35719234, 37884036, 42213640, 50872848, 69345793, 71581730, 76022852, 83921032, 68227344, 138938625, 142643714, 151068708, 135413832, 136578192, 276906113, 285345026, 269748740, 271061032, 272670800, 553914433, 538452098, 539017476, 541132296, 545392688]
+      let R := Finset (Fin 25)  *  Finset (Fin 30)
+      let zero := fun (i : Fin 25) (j : Fin 30) => (M.getD i.val 0).testBit j.val = false
+      let area := fun r : R => r.1.card * r.2.card
+      let block := fun r : R => (forall  i  in  r.1, forall  j  in  r.2, zero i j)  /\  r.1.Nonempty  /\  r.2.Nonempty  /\  (forall  i, (forall  j  in  r.2, zero i j)  ->  i  in  r.1)  /\  (forall  j, (forall  i  in  r.1, zero i j)  ->  j  in  r.2)
+      let A : R := ({0,1,5,6,13,23}, {2,4,7,8,12,19,23,24,28})
+      let gain := fun B : R => area B - (B.1  inter  A.1).card * (B.2  inter  A.2).card
+      let ok := fun (p : Fin 25  *  Fin 30) (B : R) => block B  /\  0  not-in  B.1  /\  p.1  in  B.1  /\  p.2  in  B.2
+      let p : Fin 6  ->  Fin 25  *  Fin 30 := ![(2,18),(11,7),(12,12),(14,24),(17,27),(20,9)]
+      let best := fun (i : Fin 6) (B : R) => ok (p i) B  /\  forall  C, ok (p i) C  ->  gain C  <=  gain B
+      let apart := fun B C : R => forall  r  in  B.1  inter  C.1, forall  c  in  B.2  inter  C.2, r  in  A.1  /\  c  in  A.2
+      exists  B C D : R, best 0 B  /\  best 1 C  /\  best 4 D  /\  apart B C  /\  apart B D  /\  apart C D)
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{022abf0694228fd3ae2691fbd89c02dd2a5f37ef859aab9c83201451a67b5a53}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/acc85ebd9ccf71c2d2b650cc438dfc3800fb5b174a3a4a89b60e32739d311df0.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

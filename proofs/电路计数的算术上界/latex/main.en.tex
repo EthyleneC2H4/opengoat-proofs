@@ -81,6 +81,17 @@ The declaration \nolinkurl{OG.S74dc9849a6d9ef36574064cf066405ef} appears in \tex
 OpenGoat recorded \texttt{proved} \cite{task}.
 Codex assisted with formalization and drafting.
 
+\section{Lean proof walkthrough}
+
+\subsection{Induct on the shifted square bound}
+\nolinkurl{square_le_power_of_two} uses the shifted variable $k+4$. The identity $2(k+4)^2=(k+5)^2+(k^2+6k+7)$ bounds the next square by twice the previous square, and \nolinkurl{pow_succ} identifies twice the previous power.
+
+\subsection{Use an ascending factorial for the combinatorial estimate}
+\nolinkurl{power_le_factorial_mul_four_power} bounds $(s+1)^s$ by an ascending factorial and rewrites it as $s!\binom{2s}{s}$ using \nolinkurl{Nat.ascFactorial_eq_factorial_mul_choose}. It increases the upper index once and applies the central-binomial bound.
+
+\subsection{Carry strictness through natural-number cancellation}
+The main proof takes $N=8c+4$ and uses \nolinkurl{Nat.sub_add_cancel} to restore $c$ from $(c-1)+1$. The scaled strict inequality is cancelled by monotonicity, giving $(n+8)s<2^n$. \nolinkurl{baseBound} absorbs the square terms and \nolinkurl{powerFour} absorbs the factor $4$ into the exponent. Factorial positivity preserves the strict final step.
+
 \begin{thebibliography}{9}
 
 \bibitem{task}

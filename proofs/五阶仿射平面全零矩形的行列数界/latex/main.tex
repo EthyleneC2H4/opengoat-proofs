@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{五阶仿射平面全零矩形的行列数界}
+\hypersetup{pdftitle={五阶仿射平面全零矩形的行列数界},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+对题包的 $25\times30$ 零一关联矩阵，任一全零矩形的行列数 $r,c$ 满足 $3rc+13r+10c\le330$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{有限入射事实}
+用行掩码定义入射指示 $b_{ij}$。\nolinkurl{rows} 与 \nolinkurl{cols} 核验每行有六条线、每列有五个点，\nolinkurl{pairs} 核验两点唯一共线，\nolinkurl{dual} 给出不同线至多一交点。\nolinkurl{decide +kernel} 只负责这些固定数据。
+
+\subsection{把矩形条件转成矩不等式}
+令 $t_j=\sum_{i\in S}b_{ij}$。交换有限和得到 $\sum_j t_j=6r$ 与 $\sum_j t_j^2=r^2+5r$。列集中的 $t_j$ 为零。对其余列用 $(t_j-a)(t_j-a-1)\ge0$，求和得到依赖整数 $a$ 的约束。行方向用 $u_i=\sum_{j\in T}b_{ij}$ 作一次相应估计。
+
+\subsection{用关联奇偶性处理边界}
+取 $O=\{j:t_j\text{ 为奇数}\}$。对点 $i$，与 $O$ 中的线的关联数模二等于 $r+5\mathbf1_{i\in S}$。由 \nolinkurl{par}、\nolinkurl{sectionSum} 将奇偶限制送入两侧矩估计。$r$ 为奇数时得到附加不等式，$r=8$ 时用更细的逐点约束推出 $c<7$。
+
+\subsection{核内检查剩余整数范围}
+\nolinkurl{bound} 仅对 $0\le r\le25$、$0\le c\le30$ 及 $a=0,\ldots,5$ 检查上述约束的数值蕴含。\nolinkurl{main} 已对任意有限集推出其前提，故最终检查只遍历基数。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S34c1362c2a42bf1313c8839cacd0088a}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S34c1362c2a42bf1313c8839cacd0088a :
+    let M : List Nat := [34636833,35719234,37884036,42213640,50872848,69345793,71581730,76022852,83921032,68227344,138938625,142643714,151068708,135413832,136578192,276906113,285345026,269748740,271061032,272670800,553914433,538452098,539017476,541132296,545392688]
+    forall  r : Finset (Fin 25)  *  Finset (Fin 30),
+      (forall  i  in  r.1, forall  j  in  r.2, (M.getD i.val 0).testBit j.val = false)  ->
+      3*(r.1.card*r.2.card) + 13*r.1.card + 10*r.2.card  <=  330
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{a3e56e981bac8db8182611dfead787a3e190442d90bfcc344d3fe70f5ab4dc5a}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/ee79e8ff0f5a83e4efa17b46734150c83af8517e1cb6c7d61fccfde70fb9dfe2.json}{题面及公开记录}. \href{https://opengoat.com/blob/a3e56e981bac8db8182611dfead787a3e190442d90bfcc344d3fe70f5ab4dc5a}{公开原件}.
+\end{thebibliography}
+\end{document}

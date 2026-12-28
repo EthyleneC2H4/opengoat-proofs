@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A polynomial-degree lower bound for exact OR over the binary field}
+\hypersetup{pdftitle={A polynomial-degree lower bound for exact OR over the binary field},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+If $p\in\mathbb F_2[X_1,\ldots,X_n]$ agrees with OR on every Boolean input, then its total degree is at least $n$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{TheLarkInn}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Take the complement with singleton support}
+Put $F=1-p$. The evaluation hypothesis gives $F(0)=1$ and zero elsewhere. A finite-sum single-term identity reduces its full-domain sum to one.
+
+\subsection{Use vanishing of a low-degree sum}
+If $\deg p<n$, then $\deg F<n$. Over the field of size two the finite-field summation threshold is $n(2-1)=n$, so the domain sum of $F$ is zero, contradicting its computed value.
+
+\subsection{Account for the natural-number endpoint}
+At $n=0$ a total degree below $n$ is impossible. The theorem therefore includes dimension zero under the same quantifier.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S4212640e1ed1aad261f35c6d0aa6a16f} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S4212640e1ed1aad261f35c6d0aa6a16f :
+    forall  (n : Nat) (p : MvPolynomial (Fin n) (ZMod 2)), (forall  x : Fin n  ->  ZMod 2, MvPolynomial.eval x p = if x = 0 then 0 else 1)  ->  n  <=  p.totalDegree
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{69bc6ade3fba7b8eeee26cb8b6801dec754fe420ef0880115cb1c47a1abb1e00}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/dff50e355eb5181a7a146d3492c2a83e68c1c8e60e87369c51bb2c12a717da23.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

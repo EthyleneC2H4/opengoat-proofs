@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A counting criterion for translate covers of the Boolean cube}
+\hypersetup{pdftitle={A counting criterion for translate covers of the Boolean cube},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Let $I$ be finite and $D\subseteq\mathcal P(I)$, with $Q=2^{|I|}$. If $Q(Q-|D|)^n<Q^n$, there are $n$ sets $m_j$ such that every $x$ satisfies $x\triangle m_j\in D$ for some $j$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{pjscruggs}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Choose a missed point for each menu}
+Assuming every menu fails, choose a missed point $x(m)$ for each $m$. Encode $m$ as $(x(m),(x(m)\triangle m_j)_j)$, whose second component lies in the complement of $D$ coordinatewise.
+
+\subsection{Cancel symmetric differences to prove injectivity}
+Equal encodings have the same missed point by the first projection. Taking symmetric difference with that common point again recovers each original menu component, proving \nolinkurl{Function.Injective}.
+
+\subsection{Count the domain and codomain}
+There are $Q^n$ menus and $Q(Q-|D|)^n$ encodings. Finite injectivity makes the former no larger than the latter, contradicting the strict premise.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.Sf8982c7c059ea252965e992972389c2a} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sf8982c7c059ea252965e992972389c2a :
+    forall  (I : Type) [Fintype I] [DecidableEq I] (D : Finset (Finset I)) (n : Nat),
+      2^Fintype.card I * (2^Fintype.card I - D.card)^n < (2^Fintype.card I)^n  ->
+      exists  menu : Fin n  ->  Finset I, forall  x : Finset I, exists  j, symmDiff x (menu j)  in  D
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{e6f1316d4397c6f81ea22848e040a38e3f814e82c482a84b28454321380f6b6d}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/26a9781efd601c78b2a45b7cb76710155165db942f1745e24e058c27874faefa.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

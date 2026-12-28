@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{切换引理的实数概率常数5}
+\hypersetup{pdftitle={切换引理的实数概率常数5},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+每变量以 $p\in[0,1]$ 保留自由，另外两种固定值各有 $(1-p)/2$。宽度至多 $w$ 的 DNF 受限后，决策树深度 $D$ 满足 $\Pr[D>t]\le(5pw)^t$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{按完整子句组记录深分支}
+选首个未被否定的项，按组查询其自由变量。若整组长度 $k$ 在剩余预算内，至少有一个回答保留所需深度。使该项满足的全组回答会令函数恒真，不能出现在深分支，因此至多记录 $2^k-1$ 种回答。最后一个截断组使用相应的不全满足标记。
+
+\subsection{用填充解码实现单射}
+编码将所问位填成使该项文字满足的值。已被否定的前项仍不能成立，故解码能定位当前项。按选择位置恢复分支回答，再把这些位置擦回自由，得到原限制。
+
+\subsection{用生成函数预算核算组标记}
+当 $m\le w$ 且 $z=2/(5w-1)$，一组记录的加权和为
+\[
+ \sum_{k=1}^m\binom{m}{k}(2^k-1)z^k=(1+2z)^m-(1+z)^m\le1.
+\]
+证明用幂差上界 $mz(1+2z)^{m-1}$，再以 $mz\le4/9$ 和 $\exp(4/5)\le9/4$ 乘回去。
+
+\subsection{换算为概率界}
+用单射按长度取概率质量，得 $((1-p)z)^t\Pr[D>t]\le(2p)^t$。若 $5pw\ge1$ 用概率上限，否则由 $(5w-1)/(1-p)\le5w$ 得所求，宽度零单独化为常值。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.Se033d2d1bfcc4acbf2feb63fa44bfbe9}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Se033d2d1bfcc4acbf2feb63fa44bfbe9 :
+    open Classical in
+forall  (n w t : Nat) (p : Real), 0  <=  p  ->  p  <=  1  ->  forall  F : Finset (Fin n  ->  Option Bool), (forall  T  in  F, (Finset.univ.filter (fun i => T i  !=  none)).card  <=  w)  ->  sum  rho : Fin n  ->  Option Bool, (if PEqualNP.Library.DecisionTreeDepthAtMost n (fun x => decide (exists  T  in  F, forall  i, T i = none  \/  T i = some ((rho i).getD (x i)))) t then 0 else prod  i, (rho i).elim p (fun _ => (1 - p) / 2))  <=  (5 * p * w) ^ t
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}, \nolinkurl{PEqualNP.Defs.BooleanMeasuresDecisionTree}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{cc7abec94299387d084dfa7bc9b362b50310b4625b8f7787c13d08414ef7384c}
+
+配套档案包括 \nolinkurl{support/check_switch.py}, \nolinkurl{support/switch.json}。
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/9049508793c52f7fa8fdd71e5dab33de9e7c5c075116be496f28e4b496fecec1.json}{题面及公开记录}.
+\bibitem{ref0} \href{https://cics.umass.edu/~immerman/cs601/HastadSwitchingLemma.pdf}{Hastad 切换引理讲义}.
+\end{thebibliography}
+\end{document}

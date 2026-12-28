@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A half-volume isoperimetric bound on the three-dimensional torus}
+\hypersetup{pdftitle={A half-volume isoperimetric bound on the three-dimensional torus},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+For even $m\ge2$, let $S$ contain half the points of $(\mathbb Z/m\mathbb Z)^3$. The number of crossing edges counted by the task's coordinate shifts is at least $2m^2$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{TheLarkInn}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Express the boundary by translation differences}
+Let $D(t)$ count membership changes under translation by $t$. The symmetric-difference triangle inequality gives $D(t+u)\le D(t)+D(u)$ and reversing a translation preserves its value. A shortest coordinate path bounds any $D(t)$ by the unit-direction changes.
+
+\subsection{Pair shifts separated by half a turn}
+Pair $t$ with $t+(m/2,m/2,m/2)$. The two shortest distances sum to $m/2$ in each coordinate. Thus the two change counts together are bounded by $m/2$ times the total boundary.
+
+\subsection{Average over translations and cancel}
+For any fixed point, half of all uniform translations change its membership. Hence $D$ averages $m^3/2$, and paired changes average $m^3$. Combine with the paired upper bound and cancel the positive factor to obtain $2m^2$.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S49d704acc154eee6b8a625dca1c466f7} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S49d704acc154eee6b8a625dca1c466f7 :
+    forall  (m : Nat) [NeZero m], 2  <=  m  ->  Even m  ->  forall  S : Finset (ZMod m  *  ZMod m  *  ZMod m), 2 * S.card = m ^ 3  ->
+      let e : Fin 3  ->  ZMod m  *  ZMod m  *  ZMod m := ![(1, 0, 0), (0, 1, 0), (0, 0, 1)]
+      2 * m ^ 2  <=  ((Finset.univ : Finset ((ZMod m  *  ZMod m  *  ZMod m)  *  Fin 3)).filter
+          (fun q => not  ((q.1  in  S)  <->  (q.1 + e q.2  in  S)))).card
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{b6e9166446b76fa861a4f28c7f48796146999f45f95f875643bbe5d2e59fb99b}
+
+Companion artifacts include \nolinkurl{support/check_torus.py}, \nolinkurl{support/torus_checks.json}.
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/8bedbcb181b7fd4b7f04e8edab25d92319a231cc6577c56c7bf34b2e4d06edf0.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

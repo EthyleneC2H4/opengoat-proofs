@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Incompatibility of pairwise-separated maximizers at three marks}
+\hypersetup{pdftitle={Incompatibility of pairwise-separated maximizers at three marks},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+For the local review model with marks $(14,24),(17,27),(20,9)$, no triple of individually optimal zero blocks is pairwise \nolinkurl{Apart}.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{refuted} verdict credits \nolinkurl{koolkao}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Give an explicit score witness per mark}
+Witnesses give lower bounds of $54$ on the three optimal gains. Incidence constraints on the common zero columns and a six-line union bound restrict high-gain rectangles to at least seven columns and at most eight rows.
+
+\subsection{Verify completeness of the pruned candidates}
+\nolinkurl{candidateBits_eq} relates the bitmask enumeration to the mathematical candidates. The recursion preserves the row choices and available columns, and the branch certificates cover all possible optima in tables of sizes $9,14,25$.
+
+\subsection{Check the three tables and discharge the quantifiers}
+\nolinkurl{memberFromBest} uses the witness and completeness to put an arbitrary optimum into its table. The finite check \nolinkurl{knownNoTriple} excludes pairwise separation. Earlier local checks accompany the main formalization.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{R8Three.noSimultaneousMaximizers} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem noSimultaneousMaximizers :
+    not  exists  B C D : Block, best (14,24) B  /\  best (17,27) C  /\  best (20,9) D  /\
+      Apart B C  /\  Apart B D  /\  Apart C D
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{15ae0a37673594c42a8eaa68da6cb45702e9fd07b719f4016df7127b8fc44a15}
+
+Companion artifacts include \nolinkurl{support/TripleConflict.lean}, \nolinkurl{support/ThreeMarks.lean}, \nolinkurl{support/check_three_marks.py}.
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/28525ee51cf8c4c3e5ba2a6db4338d432dd92d09535e0af29e4b47d9484261bd.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

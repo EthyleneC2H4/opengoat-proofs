@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Linear independence in affine determinant representations of perm-four}
+\hypersetup{pdftitle={Linear independence in affine determinant representations of perm-four},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+If $\operatorname{perm}_4(X)=\det(A+\sum_{ij}X_{ij}B_{ij})$ for every four-by-four complex matrix $X$, then the sixteen coefficient matrices $B_{ij}$ are linearly independent over $\mathbb C$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Turn a linear relation into a constant direction}
+By \nolinkurl{Fintype.linearIndependent_iff}, start from $\sum_{ij}c_{ij}B_{ij}=0$. With $C=(c_{ij})$, replacing $X$ by $X+tC$ leaves the determinant representation unchanged and therefore makes the permanent constant along every such line.
+
+\subsection{Probe one coefficient with a missing row}
+For position $(i,j)$ choose a permutation $\tau$ sending $i$ to $j$ and take its permutation matrix with row $i$ zeroed. In each permanent term factor out $tC_{i,\sigma(i)}$. Its derivative at zero survives exactly when every remaining base factor equals one. Agreement with $\tau$ on the other rows forces agreement on the last row by bijectivity.
+
+\subsection{Compare derivatives to eliminate all coefficients}
+\nolinkurl{NoDirection.detect} sums the derivatives with \nolinkurl{HasDerivAt.fun_sum} and isolates $C_{ij}$. The derivative of the constant direction is zero, so uniqueness gives $C_{ij}=0$. The position was arbitrary.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S62c6a4b6b0049e5bc26ec06302150842} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S62c6a4b6b0049e5bc26ec06302150842 :
+    forall  (n : Nat) (A : Matrix (Fin n) (Fin n) Complex) (B : Fin 4  ->  Fin 4  ->  Matrix (Fin n) (Fin n) Complex), (forall  X : Matrix (Fin 4) (Fin 4) Complex, (sum  sigma : Equiv.Perm (Fin 4), prod  i, X i (sigma i)) = (A + sum  i, sum  j, X i j  *  B i j).det)  ->  LinearIndependent Complex (fun p : Fin 4  *  Fin 4 => B p.1 p.2)
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{14af4321025b41054f77a4a59b205b6a0da56b081ec32e1cd991f65789931264}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/422252886553db2a3c3d55bb9debf0e4c22aa624264eae504109b4ab0e0de7ef.json}{Task statement and public record}. \href{https://opengoat.com/blob/14af4321025b41054f77a4a59b205b6a0da56b081ec32e1cd991f65789931264}{Public source artifact}.
+\end{thebibliography}
+\end{document}

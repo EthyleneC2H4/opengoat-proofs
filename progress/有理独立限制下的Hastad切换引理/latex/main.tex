@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{有理独立限制下的Hastad切换引理}
+\hypersetup{pdftitle={有理独立限制下的Hastad切换引理},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+宽度至多 $w$ 的 DNF 中，每个变量以概率 $p$ 自由，其余各半固定。最小决策树深度超过 $s$ 的概率至多 $(10pw)^{s+1}$。配套证明给出以 $(8w+1)p$ 为底的界。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{MiguelTorresPerez}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{沿深分支选择查询}
+设 $d=s+1$。取第一项未被否定的子句，按顺序查询其中的自由变量。若剩余深度至少为 $d$，至少一个查询回答使余深度至少为 $d-1$，否则可拼成更浅的树。重复直至记录 $d$ 个变量。
+
+\subsection{构造能反演的填值和标记}
+把所问变量固定成满足当时子句的值，标记记录项中位置、分支回答及是否留在当前项，每步至多 $4w$ 种。解码从第一项未被否定的子句重新定位，先恢复回答，回溯时再恢复自由位，从而得到单射。
+
+\subsection{比较限制的概率质量}
+每填一位，把因子 $p$ 换成 $(1-p)/2$。利用单射和标签数得 $(1-p)^d\Pr(B_d)\le(8pw)^d$。将该式与概率上限一合并。配套 \nolinkurl{SwSharper.lean} 保存更细的常数整理。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S4628db3ae4ce64b87595261ba4237b01}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S4628db3ae4ce64b87595261ba4237b01 :
+    forall  (n w s : Nat) (p : Rat) (F : List (List (Fin n  *  Bool))), 0  <=  p  ->  p  <=  1  ->  (forall  T  in  F, T.length  <=  w)  ->  (sum  rho  in  @Finset.filter (Fin n  ->  Option Bool) (fun rho => not  PEqualNP.Library.DTreeDepthLE n s (fun x => F.any (fun T => T.all (fun l => (rho l.1).getD (x l.1) == l.2)))) (Classical.decPred _) Finset.univ, prod  i, Option.elim (rho i) p (fun _ => (1 - p) / 2))  <=  (10 * p * w) ^ (s + 1)
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}, \nolinkurl{PEqualNP.Defs.BooleanMeasuresDecisionTree}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{5c446adf2dd5a98a590ff7db39ef8a88f2a435737ad54306967887d56afccbab}
+
+配套档案包括 \nolinkurl{support/SwSharper.lean}, \nolinkurl{support/check_switch.py}, \nolinkurl{support/switch_checks.json}。
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/8e25fc9095156f99a14627eb9862de949a41a06f11550b3ab9c51b421964be4a.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

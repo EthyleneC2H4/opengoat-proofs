@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Tensorizing a nonnegative weight-product bound}
+\hypersetup{pdftitle={Tensorizing a nonnegative weight-product bound},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Let $D$ be nonnegative and $M\ge0$. Assume all nonnegative $a,b,s$ satisfying $a_i b_j\le sD_{ij}$ obey $(\sum_i a_i)(\sum_j b_j)\le sM$. For $D^{\otimes n}$ the corresponding bound is $tM^n$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Length zero and the head-tail equivalence}
+At length zero each input is the empty function and the coordinate product is $1$. For the successor, \nolinkurl{Fin.consEquiv} writes an input as $(i,z)$ with head $i$ and tail $z$ of length $n$. Use the same equivalence for the second input.
+
+\subsection{Apply induction at fixed heads}
+Set $A_i=\sum_z u(i,z)$ and $B_j=\sum_w v(j,w)$. \nolinkurl{Fin.prod_univ_succ} extracts $D_{ij}$ from the coordinate product. Apply induction to the tails with scale $tD_{ij}\ge0$ to obtain $A_iB_j\le tD_{ij}M^n$.
+
+\subsection{Use the one-coordinate hypothesis}
+The tail sums are nonnegative. Apply the one-coordinate bound to $A,B$ at scale $tM^n$ to get $tM^{n+1}$. \nolinkurl{Fintype.sum_prod_type} identifies the nested sums with the original totals.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S155bd1a218644998b8942f8e192800bd} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S155bd1a218644998b8942f8e192800bd :
+    forall  (X : Type) [Fintype X] (D : X  ->  X  ->  Real) (M : Real),
+      (forall  i j, 0  <=  D i j)  ->  0  <=  M  ->
+      (forall  (s : Real) (a b : X  ->  Real), 0  <=  s  ->  (forall  i, 0  <=  a i)  ->  (forall  j, 0  <=  b j)  ->
+        (forall  i j, a i * b j  <=  s * D i j)  ->  (sum  i, a i) * (sum  j, b j)  <=  s * M)  ->
+      forall  (n : Nat) (t : Real) (u v : (Fin n  ->  X)  ->  Real), 0  <=  t  ->
+      (forall  i, 0  <=  u i)  ->  (forall  j, 0  <=  v j)  ->
+      (forall  i j, u i * v j  <=  t * prod  k, D (i k) (j k))  ->
+      (sum  i, u i) * (sum  j, v j)  <=  t * M ^ n
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{444718bf3e9fc2fa83cc9462827d0dea0616cdceae119de00c5a6544250341f4}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/fa62c508bfe2524dec95d412a9b6e7d85f961642811e9780ab557de08592b558.json}{Task statement and public record}. \href{https://opengoat.com/blob/444718bf3e9fc2fa83cc9462827d0dea0616cdceae119de00c5a6544250341f4}{Public source artifact}.
+\end{thebibliography}
+\end{document}

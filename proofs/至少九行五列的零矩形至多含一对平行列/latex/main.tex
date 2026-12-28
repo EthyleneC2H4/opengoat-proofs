@@ -93,6 +93,14 @@
 Lean 声明 \nolinkurl{OG.Sf88fd1cb75d3cf1e2954d5709bad39f2} 位于 \texttt{Main.lean}。\par
 平台裁决为 \texttt{proved} \cite{task}。Lean 形式化和本文撰写使用了 Codex 辅助。
 
+\section{Lean 证明过程详解}
+
+\subsection{在较弱基数条件下重用并集论证}
+\nolinkurl{R6Review.atMostOneParallelPair} 只使用零行数至少九。把零行与任一支持并集合并，得到至多二十五的基数，故支持并集仍至多十六。
+
+\subsection{五列已经足够选取补列}
+两个至多用四列的候选无序对留下一个新列供 \nolinkurl{addLine} 使用。定义 $P,Q$ 为两个点对集合，将集合相等与顺序交换的析取联系。以后对 $P\cap Q$ 是否为空分类，分别得上限十五和十四，与支撑下界冲突。
+
 \begin{thebibliography}{9}
 
 \bibitem{previous}

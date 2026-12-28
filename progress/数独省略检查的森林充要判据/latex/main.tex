@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{数独省略检查的森林充要判据}
+\hypersetup{pdftitle={数独省略检查的森林充要判据},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+对 $n\ge2$，用横带、竖带与一个公共顶点构图。每个漏行、漏列连带到公共顶点，每个漏宫连横带和竖带。省略方案对所有填法安全当且仅当无环，平行边也算作环。最多可省 $2n$ 项。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地补证 \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{逐个恢复叶所代表的检查}
+非空森林存在一个不为公共点的叶。该叶对应的横带或竖带只缺一项检查，沿正式题的组间唯一性引理恢复之。删去对应边对边数归纳，得到 \nolinkurl{forest_suffices}。
+
+\subsection{为平行边和一般环构造反例}
+同一带漏两行或两列时，从合法表中交换两个格使恰当的检查失败。对其余环定向，为每个带选一条局部行或列。在环上每个宫的指定交点设置两个符号之一，使定向的入出边取不同值。
+
+\subsection{用局部置换实现并对调两个符号}
+局部坐标 $(a,b)$ 填 $(a-r_i+U_i(j),b-c_j+V_j(i))$ 模 $n$，其中两个置换指定环上位置。各行列宫完整。只在环上交点对调两个符号后，仍须检查的行列各保持原多重集，环上漏宫则坏。\nolinkurl{cycle_obstructs} 形式化该反例。
+
+\subsection{从森林边数导出最少检查量}
+共有 $2n+1$ 顶点，因此森林至多含 $2n$ 条边。每个带各去一行或一列且保留所有宫得到星形森林，达到上界。另附 $4\times4$ 的四条限制独立性的 Lean 反例。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{exact_criterion}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem exact_criterion (hn : 2  <=  n) (R C D : Mask n) :
+    Sound R C D  <->  Unique R  /\  Unique C  /\  (graph R C D).IsAcyclic
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{9f041b5c4e3ec9ecf07349e3ecedad572eb092f8fa202d4611846503af70ae11}
+
+\noindent 配套档案。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines]
+support/GridSharpness.lean
+support/sharpcheck.py
+support/sharpexamples.json
+\end{Verbatim}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/90a68c8441bfdc769af7c2d2d2ed45dabf55a9f8d2076105110ce0dfc599f5c5.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

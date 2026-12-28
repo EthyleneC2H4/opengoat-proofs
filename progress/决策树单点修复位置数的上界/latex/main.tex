@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{决策树单点修复位置数的上界}
+\hypersetup{pdftitle={决策树单点修复位置数的上界},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+设拒绝的 $n$ 变量真值表用至多 $s$ 个叶子无法表示，其中 $1\le s\le n$。若 $s<n$，能用翻转一项使其可表示的位置至多一处。若 $s=n$，至多 $n+1$ 处。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{MiguelTorresPerez}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{从叶子数得到未查询坐标}
+二叉树最多询问 $s-1$ 个不同坐标。对一个修复位置 $x$，修复后的函数沿任何未查询方向不变，故在原表上只有含 $x$ 的该方向边能体现翻转。
+
+\subsection{用布尔方格排除互不相交的修复边}
+若两个修复位置各取一条未查询边，沿它们的方向比较同一个方格的四个顶点。边不相交时，只有一次异常翻转会使同一布尔值等于其否定。两两相交的立方体边必有公共端点，因为立方体无三角形。
+
+\subsection{分别使用一个或两个未查询方向}
+公共端点及其邻居共 $n+1$ 个点，给 $s=n$ 的界。若 $s<n$，每个修复树至少有两个未查询坐标。选一个区分两个修复点的坐标，再为两者分别选择不同于它的未查询方向，所得两边不可能相交。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.Sce51a777431b3a9e62979d909179c375}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sce51a777431b3a9e62979d909179c375 :
+    forall  n s : Nat, 1  <=  s  ->  s  <=  n  ->
+      let X := Fin n  ->  Bool
+      let T := X  ->  Bool
+      let flip := fun (f : T) (x : X) (y : X) => if y = x then !(f y) else f y
+      let P := fun f : T =>
+        forall  R : T  ->  Nat  ->  Prop, (forall  b, R (fun _ => b) 1)  ->
+          (forall  (i : Fin n) g h u v, R g u  ->  R h v  ->
+            R (fun x => if x i then g x else h x) (u+v))  ->
+          exists  l, l  <=  s  /\  R f l
+      let m := if s = n then n+1 else 1
+      (forall  f, not  P f  ->  forall  S : Finset X, (forall  x  in  S, P (flip f x))  ->  S.card  <=  m)  /\
+      exists  f, not  P f  /\  exists  S : Finset X, S.card = m  /\  forall  x  in  S, P (flip f x)
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{e1ea3fe5d02f6fce7584736e99ec461b0fc754978d12c5be5d3ba835a720eb98}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/0d5b112beba2ead202abd489910870d716b49f0ea1e500e8a02ff6456f4c189f.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

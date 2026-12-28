@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{五阶仿射平面六条直线的并集与八行极值}
+\hypersetup{pdftitle={五阶仿射平面六条直线的并集与八行极值},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+五阶仿射平面的任意六条不同直线覆盖至少十七点。对题包关联矩阵，含至少六列的全零矩形至多有八行，恰好六列时存在取等例。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地补证 \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{排除只覆盖十六点的取等情形}
+据每线五点和不同线至多一交点作计数。若六线并集太小，则交数及同点的重数被迫落在极窄的等号情形。\nolinkurl{SixLineBound.seventeen} 用每个点的直线个数与奇偶计数排除该情形。
+
+\subsection{在给定矩阵上搬运结论}
+\nolinkurl{AG25.atMostEight} 从全零矩形的列中抽取六条线。所选行与它们的并集不交，故行数至多 $25-17=8$。
+
+\subsection{核验可取等的极大实例}
+\nolinkurl{AG25.sharpExample} 在固定掩码上核验一个八行六列的极大零块。\nolinkurl{AG25.exactHeight} 将上界与见证组合成精确最大高度定理。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{AG25.exactHeight}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem exactHeight :
+    IsGreatest {h : Nat | exists  rows : Finset (Fin 25), exists  cols : Finset (Fin 30),
+      rows.card = h  /\  cols.card = 6  /\  forall  i  in  rows, forall  j  in  cols, zeroAt i j} 8
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{38b93d9f38ade4e35a2987f1c81fb1c013f24ae24f6665b4d6b5b7054b476e15}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/28525ee51cf8c4c3e5ba2a6db4338d432dd92d09535e0af29e4b47d9484261bd.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

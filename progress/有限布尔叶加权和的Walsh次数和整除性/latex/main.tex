@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{有限布尔叶加权和的Walsh次数和整除性}
+\hypersetup{pdftitle={有限布尔叶加权和的Walsh次数和整除性},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+每一叶 $l$ 固定至多 $d$ 个坐标并带整数权 $w_l$。将叶的指示函数加权求和为 $F$。阶数 $|S|>d$ 的未归一化 Walsh 系数为零，且所有系数被 $2^{n-d}$ 整除。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{willakone}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{改写为逐叶的Walsh贡献}
+在线性展开中交换所有输入与叶的求和。每个叶项为权重乘面上的 Walsh 和。\nolinkurl{walshFace} 给出其精确值 $c_l$：$S\subseteq J_l$ 时为 $2^{n-|J_l|}\chi_S(a_l)$，否则为零。
+
+\subsection{从包含关系得到次数消失}
+若 $|S|>d$，则 $S$ 不可能包含于任何 $J_l$，因为 $|J_l|\le d$。于是每个贡献均为零。
+
+\subsection{对所有贡献提出公因子}
+若某项非零，其幂指数 $n-|J_l|$ 至少为 $n-d$，通过自然数幂的相加公式提出 $2^{n-d}$。乘上整数 $w_l$ 后仍整除，有限和保留整除性。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.Sa10ea43d25d58ac76ddfc3c6d7508e87}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sa10ea43d25d58ac76ddfc3c6d7508e87 :
+    forall  (n d L : Nat) (J : Fin L  ->  Finset (Fin n)) (a : Fin L  ->  Fin n  ->  Bool) (w : Fin L  ->  Int), d  <=  n  ->  (forall  l, (J l).card  <=  d)  ->  let F := fun x : Fin n  ->  Bool => sum  l : Fin L, if forall  i  in  J l, x i = a l i then w l else 0; forall  S : Finset (Fin n), let H := sum  x : Fin n  ->  Bool, F x * (prod  i  in  S, if x i then (-1 : Int) else 1); (d < S.card  ->  H = 0)  /\  ((2 : Int) ^ (n - d) [U+2223] H)
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{ea9c391aed35b1d1c23a92a431f8e4aa4662163fe6dfabcaa44810a72713579d}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/64d6990bf8e7393fd59423d607a44eb261007ff8c86deacce4357100a5fc318f.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

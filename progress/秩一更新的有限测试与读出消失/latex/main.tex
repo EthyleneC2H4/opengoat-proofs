@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{秩一更新的有限测试与读出消失}
+\hypersetup{pdftitle={秩一更新的有限测试与读出消失},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+在 $n$ 维有理向量空间，设 $Kz=Dz-p(z)b$，$G_i=D^{a+hi}$ 且 $h\mid a+1$。若长度一与长度二的读出在所有指标小于 $n$ 时为零，则每个非空词的所有读出均为零。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{willakone}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{从有限指标延拓到所有幂}
+令 $T=D^h$。其特征多项式次数为 $n$，\nolinkurl{T.aeval_self_charpoly} 给出最高幂与较低幂的线性关系。对任意线性读出 $q$，若 $q(G_i z)$ 在 $i<n$ 时为零，强归纳把零延拓到所有 $i$。对一次、二次测试分别逐指标应用该步骤。
+
+\subsection{写成一个平移加低秩修正}
+写 $a+1=hr$。\nolinkurl{evolve} 证明 $q(G_jKG_i z)=q(G_{j+r+i}z)-p(G_i z)q(G_jb)$。等式把原问题化成读出是否能看见更新方向 $b$。
+
+\subsection{保持双重不变量}
+状态满足全体 $t(G_jz)=0$，且若某个 $t(G_jb)\ne0$，还满足全体 $p(G_i z)=0$。一次、二次测试用来初始化，随后 \nolinkurl{advance} 对 $t$ 与 $p$ 都应用演化式。最后对 \nolinkurl{List.foldl} 做词长归纳。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S31cc32b18c90d0590037fcd49ce8910e}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S31cc32b18c90d0590037fcd49ce8910e :
+    forall  n : Nat, let V := Fin n  ->  Rat; forall  (D K : Module.End Rat V) (x b : V) (p t : V  -> l[Rat] Rat) (a h : Nat), h [U+2223] a + 1  ->  (forall  z : V, K z = D z - p z  *  b)  ->  let G := fun i : Nat => D ^ (a + h*i); let step := fun (z : V) (i : Nat) => K (G i z); let read := fun (z : V) (j : Nat) => t (G j z); (forall  i < n, forall  j < n, read (step x i) j = 0)  ->  (forall  i < n, forall  k < n, forall  j < n, read (step (step x i) k) j = 0)  ->  forall  w : List Nat, w  !=  []  ->  forall  j, read (w.foldl step x) j = 0
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{e8ef983acfad18316512fe57c9fc011aeed07071391e4bcac9efba8a15c34321}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/0176f1c2b8a139fef1386e79a863a827bf74e42966694fe88b1623e3c9343990.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

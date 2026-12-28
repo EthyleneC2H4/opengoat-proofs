@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{九行五列平行列对上界的取等证书}
+\hypersetup{pdftitle={九行五列平行列对上界的取等证书},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+对固定关联矩阵，在 $I=\{2,3,7,9,13,14,19,22,23\}$、$J=\{0,1,5,11,24\}$ 上有极大全零矩形，且 $J$ 恰含一对平行列。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地补证 \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{从固定表核验极大性}
+逐项核验九行五列全为零。对矩形之外每行，测试是否有一列命中。对矩形之外每列，测试是否有一行命中。这样得到两侧均不可加入新点的极大性。
+
+\subsection{读出平行方向编号}
+按零基列号除以五得到平行方向。列零和一同向，另外三列分属不同方向。\nolinkurl{sharpExample} 用 \nolinkurl{decide} 精确验证见证以及题面基数。
+
+\subsection{与一般上界组合}
+同一文件中的 \nolinkurl{atMostOneParallelPair} 用六线内的并集与额外列约束得一般上界。结合上述实例，至少九行五列的条件确实允许达到一对。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{R6Review.sharpExample}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem sharpExample :
+    let rows : Finset (Fin 25) := {2, 3, 7, 9, 13, 14, 19, 22, 23}
+    let cols : Finset (Fin 30) := {0, 1, 5, 11, 24}
+    let z := fun (i : Fin 25) (j : Fin 30) => (masks.getD i.val 0).testBit j.val = false
+    rows.card = 9  /\  cols.card = 5  /\  (forall  i  in  rows, forall  j  in  cols, z i j)  /\
+      (forall  i, (forall  j  in  cols, z i j)  ->  i  in  rows)  /\
+      (forall  j, (forall  i  in  rows, z i j)  ->  j  in  cols)  /\
+      (exists  a  in  cols, exists  b  in  cols, a  !=  b  /\  a.val / 5 = b.val / 5)
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{8e175cf2a1d6a362b9caa14deee892639f6e1223da41f9fc28c00add1dda6149}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/60f6eb02284b5d9d1a384bb578091b4bbdab085b0085b82063321e60f9c894ce.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

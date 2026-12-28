@@ -78,6 +78,15 @@ The declaration \nolinkurl{OG.Sf8e171ca9974620f12d52aa0c6c34279} appears in \tex
 OpenGoat recorded \texttt{proved} \cite{task}.
 Codex assisted with formalization and drafting.
 
+\clearpage
+\section{Lean proof walkthrough}
+
+\subsection{Witness both elements in the center calculation}
+\nolinkurl{rootsCard} first applies the root count bound. Map the two Booleans to $1$ and $-1$. The condition $2\ne0$ distinguishes them and yields injection, and \nolinkurl{center_equiv_rootsOfUnity'} transfers the cardinality to the center.
+
+\subsection{Cancel the factor in natural-number arithmetic}
+\nolinkurl{specialCard} writes $q=k+1$ with $k>0$ and factors the two numerator terms as $k(k+2)$ and $k(k+1)$. \nolinkurl{Nat.mul_div_cancel_left} cancels the positive $k$. The final step converts quotient cardinality to subgroup index and divides by the center's order.
+
 \begin{thebibliography}{9}
 
 \bibitem{task}

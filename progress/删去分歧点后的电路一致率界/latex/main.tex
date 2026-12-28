@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{删去分歧点后的电路一致率界}
+\hypersetup{pdftitle={删去分歧点后的电路一致率界},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+设 $f,g$ 在有限集 $H$ 的分歧点数为 $b$。若 $(t+2)b\le|H|$ 且题面所有有界电路满足对 $f$ 的一致率不等式，删去分歧点得 $K$，有 $|K|+b=|H|$，且对 $g$ 的一致数 $a$ 满足 $2ta\le(t+2)|K|$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{xx-luozi-xx}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{构造互补过滤}
+定义 $K=\{x\in H:f(x)=g(x)\}$，$B$ 为另一个过滤。\nolinkurl{Finset.card_filter_add_card_filter_not} 给 $|K|+|B|=|H|$，而成员引理给 $K$ 上的点值相等。
+
+\subsection{通过包含比较命中数}
+电路 $C$ 在 $K$ 上命中 $g$ 的每点也在 $H$ 上命中 $f$。用过滤成员条件和 \nolinkurl{Finset.card_le_card} 将任意允许电路的已知上界传到 $K$。
+
+\subsection{在自然数上整理缩放}
+由 $(t+2)b\le|H|=|K|+b$ 得 $(t+1)b\le|K|$，从而 $(t+1)|H|\le (t+2)|K|$。这样包括 $t=0$ 与空集合，无需另加正性假设。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S50aa765d42286de9d1bc99aaac2d6731}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S50aa765d42286de9d1bc99aaac2d6731 :
+    open PEqualNP.Library in
+    forall  (n : Nat) (f g : (Fin n  ->  Bool)  ->  Bool) (H : Finset (Fin n  ->  Bool)) (s t : Nat), (t + 2) * (H.filter (fun x => f x  !=  g x)).card  <=  H.card  ->  (forall  C, PEqualNP.MetaComplexity.HasCircuitSize n C s  ->  2 * t * (H.filter (fun x => C x = f x)).card  <=  (t + 1) * H.card)  ->  exists  K : Finset (Fin n  ->  Bool), K.card + (H.filter (fun x => f x  !=  g x)).card = H.card  /\  (forall  x  in  K, f x = g x)  /\  forall  C, PEqualNP.MetaComplexity.HasCircuitSize n C s  ->  2 * t * (K.filter (fun x => C x = g x)).card  <=  (t + 2) * K.card
+\end{Verbatim}
+
+\noindent 源码模块。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines]
+import Mathlib
+import PEqualNP.Defs.CircuitLowerBounds
+import PEqualNP.Defs.MetaComplexity
+\end{Verbatim}
+
+源码 SHA-256。\par
+\noindent\nolinkurl{1eea348ca1fd54b22b7f5ec1dcff66ff88eb0702931f54eee7da30c76859b8ba}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/b114f2dd4bd2edf018a1fae065df06fb5a57f6bd4e423d7686fac4df18622928.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

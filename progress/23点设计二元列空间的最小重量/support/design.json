@@ -1,0 +1,60 @@
+{
+  "subsets_covered": 8388608,
+  "max_disjoint_by_set_size": [
+    253,
+    176,
+    120,
+    80,
+    52,
+    33,
+    21,
+    15,
+    15,
+    8,
+    4,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "maximizers_by_size": {
+    "2": 253,
+    "3": 1771
+  },
+  "points": 23,
+  "blocks": 253,
+  "block_size": 7,
+  "covered_quadruples": 8855,
+  "multiplicities": {
+    "1": 77,
+    "2": 21,
+    "3": 5,
+    "4": 1
+  },
+  "distinct_unordered_pairs_by_intersection": {
+    "1": 14168,
+    "3": 17710
+  },
+  "column_span_size": 4096,
+  "binary_rank": 12,
+  "column_weights": {
+    "0": 1,
+    "7": 253,
+    "8": 506,
+    "11": 1288,
+    "12": 1288,
+    "15": 506,
+    "16": 253,
+    "23": 1
+  },
+  "distinct_signatures": 3080
+}

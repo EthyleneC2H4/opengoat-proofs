@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{鸽巢证书次数的精确阈值}
+\hypersetup{pdftitle={鸽巢证书次数的精确阈值},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+在任意交换环 $K$ 中，若 $n!$ 的像非零，则 $n+1$ 对 $n$ 的鸽巢原理存在次数上限为 $d$ 的系数证书，当且仅当 $n\le d$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地补证 \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{保留未归一化的部分匹配泛函}
+与有理数下界一样，对部分匹配支撑赋值 $(n-k)!$，从而 $L(1)=n!$。定义和行递推都没有除以阶乘，所以可在交换环中原样验证。依次消去布尔、碰撞和低次数行约束的贡献。
+
+\subsection{展开行和乘积的差}
+令 $R_i=\sum_jX_{ij}$。\nolinkurl{telescope} 写出 $1-\prod_iR_i$ 为行约束的带系数组合，各系数为至多 $n$ 个一次行和的乘积。这给出所需的上界部分。
+
+\subsection{将剩余乘积归到碰撞项}
+展开 $\prod_iR_i$ 后，每个单项式对应把 $n+1$ 只鸽子送进 $n$ 个巢的函数，必有同巢对。\nolinkurl{certified} 选其中一对并提出两个变量，剩余系数次数至多 $n-1$。\nolinkurl{threshold} 合并上界与下界。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{threshold}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem threshold (n d : Nat) (hfac : (Nat.factorial n : K)  !=  0) :
+    certificate K n d  <->  n  <=  d
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{5e2266f7d62e42c71c88b0572e1440f79c76745838f84d126eedd88928dae033}
+
+配套档案包括 \nolinkurl{support/termcheck.py}, \nolinkurl{support/small.json}, \nolinkurl{support/upper_check.py}, \nolinkurl{support/upper_checks.json}。
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/3412dc6f794fe43e5971384361b84a2df3995e9bb9e809913e08d99d1caa71b0.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Walsh-character sums on Boolean faces}
+\hypersetup{pdftitle={Walsh-character sums on Boolean faces},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+On the face $x|_J=a|_J$, the sum of the integer Walsh character of frequency $S$ is $2^{n-|J|}\chi_S(a)$ when $S\subseteq J$ and zero when a frequency coordinate is free.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{willakone}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Factor the face indicator by coordinate}
+Multiply two factors per coordinate, the indicator that enforces a fixed bit and the sign contributed by the frequency. \nolinkurl{Finset.prod_boole} identifies the conjunction of the fixed-bit conditions. The product is the face indicator times $\chi_S(x)$.
+
+\subsection{Separate the two possible values at each coordinate}
+Use \nolinkurl{Fintype.prod_sum} to turn the sum over Boolean inputs into the product of the two-value sums. Fixed coordinates contribute only the assignment $a_i$. A free frequency coordinate contributes $1+(-1)=0$, and all other free coordinates contribute two.
+
+\subsection{Collect signs and the number of free coordinates}
+If $S\subseteq J$, the fixed-coordinate signs multiply to $\chi_S(a)$ and there are $n-|J|$ free choices. Otherwise choose a zero factor from $S\setminus J$. The sum is unnormalized and takes values in the integers.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.Sc2446e23a9061d5b36490269a33f1f1d} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Sc2446e23a9061d5b36490269a33f1f1d :
+    forall  (n : Nat) (S J : Finset (Fin n)) (a : Fin n  ->  Bool), let chi := fun x : Fin n  ->  Bool => prod  i  in  S, if x i then (-1 : Int) else 1; (sum  x  in  Finset.univ.filter (fun x : Fin n  ->  Bool => forall  j  in  J, x j = a j), chi x) = if S  subset  J then (2 : Int) ^ (n - J.card) * chi a else 0
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{e41d796fbc591e5c5adb98cb361cef127a8c62ae5c078f30d8961328ff740b95}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/3d108c9f86063d89df0cfc50383d176b7e39c0cc9ed3c16c5acde64600c174e6.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

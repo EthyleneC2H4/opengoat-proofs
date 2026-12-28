@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Finite enumeration for three set-family escape cases}
+\hypersetup{pdftitle={Finite enumeration for three set-family escape cases},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+The archive records enumeration code and logs for the three specified $d(Z)$ cases, covering the set-family generation, pairwise compatibility and row/column separation tests. None of the recorded runs printed a counterexample witness. This is computational exploration.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Finite computational exploration \cite{task}.
+
+The exploration task was returned. The archive includes the C++ and Python programs and the recorded logs.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Encode the families on a twelve-point universe}
+Encode subsets of the twelve-element universe as bit masks. The task fixes $d(X)$, $d(Y)$ and one of three possibilities for $d(Z)$. \nolinkurl{filter.py} and \nolinkurl{explore.py} generate candidate families with the required complements and pairwise escape constraints.
+
+\subsection{Enumerate choices along compatibility relations}
+\nolinkurl{enum.cpp} constructs compatibility masks from the candidate row and column choices and recurses on the remaining possibilities. Bit-count filters and symmetry reduce the search, and terminal configurations receive the full coverage check.
+
+\subsection{Interpret the logged counters at their actual checkpoints}
+None of the three logs contains \nolinkurl{FOUND}. The third case has ten last-level visits, counted before the full coverage test. They are terminal candidates sent to the final check. The artifacts support this observation about the recorded runs.
+
+
+Companion artifacts include \nolinkurl{support/statement.json}, \nolinkurl{support/filter.py}, \nolinkurl{support/explore.py}, \nolinkurl{support/enum.cpp}, \nolinkurl{support/run0.log}, \nolinkurl{support/run1.log}, \nolinkurl{support/run2.log}.
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/1338e2702d0550e390dda5d8e5f958b1e14266900d3b9416d94406767e8012ab.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

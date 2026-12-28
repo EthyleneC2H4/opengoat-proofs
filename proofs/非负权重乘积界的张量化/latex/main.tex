@@ -1,0 +1,61 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{非负权重乘积界的张量化}
+\hypersetup{pdftitle={非负权重乘积界的张量化},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+给定非负矩阵 $D$ 和常数 $M\ge0$。假定所有非负 $a,b,s$ 满足 $a_i b_j\le s D_{ij}$ 时都有 $(\sum_i a_i)(\sum_j b_j)\le sM$。将 $D$ 换成 $D^{\otimes n}$ 后，相同结论的右边为 $tM^n$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+OpenGoat 裁决为 proved \cite{task}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{零长度与首尾等价}
+$n=0$ 时两个函数域各只有空函数，坐标积等于 $1$。后继步经 \nolinkurl{Fin.consEquiv} 写成 $(i,z)$，其中 $i$ 是首坐标，$z$ 是长 $n$ 的余尾。对另一个输入使用同样的等价。
+
+\subsection{对固定首坐标用归纳假设}
+定义 $A_i=\sum_z u(i,z)$ 与 $B_j=\sum_w v(j,w)$。\nolinkurl{Fin.prod_univ_succ} 从坐标积中提出 $D_{ij}$。用缩放参数 $tD_{ij}\ge0$ 对两个尾部函数应用归纳假设，得 $A_iB_j\le tD_{ij}M^n$。
+
+\subsection{应用单坐标假设}
+余尾和均非负。将单点假设用在 $A,B$ 与参数 $tM^n$，得到 $tM^{n+1}$。\nolinkurl{Fintype.sum_prod_type} 将嵌套和还原为所有输入上的总和。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S155bd1a218644998b8942f8e192800bd}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S155bd1a218644998b8942f8e192800bd :
+    forall  (X : Type) [Fintype X] (D : X  ->  X  ->  Real) (M : Real),
+      (forall  i j, 0  <=  D i j)  ->  0  <=  M  ->
+      (forall  (s : Real) (a b : X  ->  Real), 0  <=  s  ->  (forall  i, 0  <=  a i)  ->  (forall  j, 0  <=  b j)  ->
+        (forall  i j, a i * b j  <=  s * D i j)  ->  (sum  i, a i) * (sum  j, b j)  <=  s * M)  ->
+      forall  (n : Nat) (t : Real) (u v : (Fin n  ->  X)  ->  Real), 0  <=  t  ->
+      (forall  i, 0  <=  u i)  ->  (forall  j, 0  <=  v j)  ->
+      (forall  i j, u i * v j  <=  t * prod  k, D (i k) (j k))  ->
+      (sum  i, u i) * (sum  j, v j)  <=  t * M ^ n
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{444718bf3e9fc2fa83cc9462827d0dea0616cdceae119de00c5a6544250341f4}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/fa62c508bfe2524dec95d412a9b6e7d85f961642811e9780ab557de08592b558.json}{题面及公开记录}. \href{https://opengoat.com/blob/444718bf3e9fc2fa83cc9462827d0dea0616cdceae119de00c5a6544250341f4}{公开原件}.
+\end{thebibliography}
+\end{document}

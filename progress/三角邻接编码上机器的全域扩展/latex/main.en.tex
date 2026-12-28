@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Extending a machine from triangular adjacency encodings}
+\hypersetup{pdftitle={Extending a machine from triangular adjacency encodings},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+A supplied machine with a polynomial time bound on valid triangular adjacency encodings extends to all Boolean strings paired with budgets. The extension agrees on valid inputs and sends invalid inputs to a fixed two-false-bit, zero-budget output.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{TheLarkInn}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Track the header and adjacency representation}
+Read the budget encoding and then groups of adjacency bits of lengths $1,2,3,\ldots$. A valid length is triangular, and the state records whether the scan is within a group or between groups. The representation lemmas handle the empty adjacency string.
+
+\subsection{Build the full function from legal and default branches}
+On end-of-input between groups, restore the encoded input for the supplied machine and simulate it. On a mid-group end, output the fixed default pair. The representation and uniqueness facts make the lifted function agree on valid inputs.
+
+\subsection{Combine the preprocessing and simulation bounds}
+Bound the grouping scan, saving and restoration, then absorb preprocessing and postprocessing together with the supplied machine's bound into $e(\ell+1)^e$. The theorem produces the function, exponent, valid-input agreement, and invalid-input equation.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S862de04ea9082e749c4475bf2ae80367} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S862de04ea9082e749c4475bf2ae80367 :
+let enc := fun p : List Bool  *  Nat => PEqualNP.CircuitLowerBounds.encodeNat p.2 ++ p.1;
+let Graph := [U+03A3] n : Nat, (Fin ((n + 1) * n / 2)  ->  Bool);
+let pack := fun d : Graph  *  Nat => (List.ofFn d.1.2, d.2);
+let code := fun d : Graph  *  Nat => enc (pack d);
+forall  (g : Graph  *  Nat  ->  Graph  *  Nat) (c : Nat),
+  PEqualNP.CircuitLowerBounds.ComputableWithin code code g (fun d => c * ((code d).length + 1)^c)  ->
+  exists  (h : List Bool  *  Nat  ->  List Bool  *  Nat) (e : Nat),
+    PEqualNP.CircuitLowerBounds.ComputableWithin enc enc h (fun p => e * ((enc p).length + 1)^e)  /\
+    (forall  d, h (pack d) = pack (g d))  /\
+    forall  p, (not  exists  d, pack d = p)  ->  h p = ([false, false], 0)
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}, \nolinkurl{PEqualNP.Defs.CircuitLowerBounds}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{ffc5d29c95d9dc927fa62a79e3e120178cd796999c3e2324ed291b10a25b599d}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/1f1350981252b2624979d83f24a8812e48de13ed5f1275096eb3f2c4142f994b.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

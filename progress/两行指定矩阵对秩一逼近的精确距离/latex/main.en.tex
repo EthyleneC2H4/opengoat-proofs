@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Exact rank-one distance of a two-row prescription}
+\hypersetup{pdftitle={Exact rank-one distance of a two-row prescription},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Prescribe two rows on a column set $T$, with every corresponding two-by-two minor nonzero. Every completion differs from every outer product at more than $s$ entries exactly when $|T|\ge s+2$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{NathanNT}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Project mismatches to columns}
+For any completion and outer product, let $E$ be the mismatch cells and project it to the columns $B$. On $T\setminus B$ both rows match the outer product. Two such columns would have zero minor, so $|E|\ge|B|\ge|T|-1$.
+
+\subsection{Use a pivot column to build a matching completion}
+If all prescribed entries vanish, the zero completion contradicts the universal lower bound. Otherwise use a nonzero prescribed entry as pivot. Set $u$ from that column's two entries and obtain $v$ by dividing the pivot row by the pivot value. Fill the other entries with zero.
+
+\subsection{Locate all possible errors}
+The pivot row and column match completely. Any mismatch lies in the other prescribed row and in $T$ with the pivot column removed. \nolinkurl{pivot} uses finite-set inclusion to bound the mismatch count by $|T|-1$, matching the first argument.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S4c19fb6a0e73106a5ba7cf6244adceda} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S4c19fb6a0e73106a5ba7cf6244adceda :
+    forall  (F : Type) [Field F] [DecidableEq F] (n : Nat) (A : Matrix (Fin n) (Fin n) F) (i k : Fin n) (T : Finset (Fin n)) (s : Nat), i  !=  k  ->  (forall  j  in  T, forall  l  in  T, j  !=  l  ->  A i j * A k l  !=  A k j * A i l)  ->  ((forall  (M : Matrix (Fin n) (Fin n) F), (forall  j  in  T, M i j = A i j  /\  M k j = A k j)  ->  forall  u v : Fin n  ->  F, s < (Finset.univ.filter (fun p : Fin n  *  Fin n => M p.1 p.2  !=  u p.1 * v p.2)).card)  <->  s + 2  <=  T.card)
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{17a8262439f435fdd5cb60b8e67f949968a4bafd22b99a78a829c45588a557a5}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/f158db437ceccc46e7ed03f564f8129a15d71ffaac1904db23bf6e9567720325.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

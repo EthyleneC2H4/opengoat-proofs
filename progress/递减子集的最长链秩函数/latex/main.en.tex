@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A longest-chain rank for decreasing subsequences}
+\hypersetup{pdftitle={A longest-chain rank for decreasing subsequences},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+If every index-increasing and rating-decreasing subset of $S$ has size at most $n$, then there are labels $u_i<n$ on $S$ increasing strictly along each ordered decreasing pair.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{b-chase}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Select a longest predecessor chain}
+For $i$, filter the powerset of $S$ to decreasing chains whose members precede $i$ and have ratings above $r_i$. The empty set gives a witness, and \nolinkurl{Finset.exists_max_image} selects a largest $T_i$.
+
+\subsection{Append the endpoint for the upper bound}
+For $i\in S$, adjoining $i$ gives a valid chain and adds a new element. The assumed bound gives $|T_i|+1\le n$. Set $u_i=|T_i|$.
+
+\subsection{Compare labels using transitivity}
+If $i<j$ and $r_j<r_i$, the appended chain belongs to the predecessor family of $j$ by transitivity. Its maximal size gives $|T_i|+1\le|T_j|$, establishing strict increase.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S0bc38decc796f8d37750f30c7ac34d84} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S0bc38decc796f8d37750f30c7ac34d84 :
+    forall  (m : Nat) (S : Finset (Fin m)) (r : Fin m  ->  Nat), forall  n : Nat, (forall  T : Finset (Fin m), (forall  i  in  T, i  in  S)  ->  (forall  i  in  T, forall  j  in  T, i < j  ->  r j < r i)  ->  T.card  <=  n)  ->  exists  u : Fin m  ->  Nat, (forall  i  in  S, u i < n)  /\  (forall  i  in  S, forall  j  in  S, i < j  ->  r j < r i  ->  u i < u j)
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{b6199da685af204a7c01ef443b16f36837086431ae4dac1464f06300f31b022c}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/8310e04bed1018e0ec12416620177a0df4e660321c56c6dca496a0bbee412b5d.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,49 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A seven-to-the-power term count for power-of-two matrix multiplication}
+\hypersetup{pdftitle={A seven-to-the-power term count for power-of-two matrix multiplication},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+For each $d\in\mathbb N$, multiplying two rational $2^d\times2^d$ matrices has a bilinear decomposition with $7^d$ terms.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local supporting result \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Recover ordered factors from the trace decomposition}
+Read the seven explicit coefficient triples. The first two forms involve separate input matrices. The coefficient of $Z_{ji}$ in the third form gives the output entry $(i,j)$ because $\operatorname{tr}(WZ)=\sum_{i,j}W_{ij}Z_{ji}$. The two-by-two verification checks these entries explicitly.
+
+\subsection{Induct by tensor products from size one}
+At $d=0$, size one needs one term. Apply rectangular submultiplicativity to the current decomposition and the two-by-two seven-term one. Each dimension doubles and the number of terms is multiplied by seven.
+
+\subsection{Normalize powers and the conclusion}
+The successor power formulas normalize the recursive output to the stated dimensions and term count. The quantified conclusion counts the rank-one terms of the bilinear decomposition.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{Consequence.powers} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem powers (d : Nat) : BR (2^d) (2^d) (2^d) (7^d)
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{8dc1790cf8e473dc4c880203ff4de57f808541383aa3e74c2a1bdc8b055d4998}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/4c5d6bc99288f520455ebcab0be169645a5159763b9ace5963cedea73922133f.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

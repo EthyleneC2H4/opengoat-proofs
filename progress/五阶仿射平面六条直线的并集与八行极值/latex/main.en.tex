@@ -1,0 +1,51 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Six-line unions and the eight-row extremum}
+\hypersetup{pdftitle={Six-line unions and the eight-row extremum},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Six distinct lines in the order-five affine plane cover at least seventeen points. In the task's incidence matrix, a zero rectangle with at least six columns has at most eight rows, and this is attained at six columns.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local supporting result \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Exclude the sixteen-point equality case}
+Count with five points per line and at most one point in a pairwise intersection. A union that is too small forces a narrow equality case for the intersection counts and point multiplicities. \nolinkurl{SixLineBound.seventeen} rules it out using the number of selected lines through each point and a parity argument.
+
+\subsection{Transport the bound to the specified matrix}
+\nolinkurl{AG25.atMostEight} selects six of the columns of a zero rectangle. The selected rows avoid the union of those lines and consequently number at most $25-17=8$.
+
+\subsection{Check a maximal witness attaining the bound}
+\nolinkurl{AG25.sharpExample} checks an eight-by-six maximal zero block against the fixed masks. \nolinkurl{AG25.exactHeight} combines the upper bound and the witness into the exact maximum height.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{AG25.exactHeight} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem exactHeight :
+    IsGreatest {h : Nat | exists  rows : Finset (Fin 25), exists  cols : Finset (Fin 30),
+      rows.card = h  /\  cols.card = 6  /\  forall  i  in  rows, forall  j  in  cols, zeroAt i j} 8
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{38b93d9f38ade4e35a2987f1c81fb1c013f24ae24f6665b4d6b5b7054b476e15}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/28525ee51cf8c4c3e5ba2a6db4338d432dd92d09535e0af29e4b47d9484261bd.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

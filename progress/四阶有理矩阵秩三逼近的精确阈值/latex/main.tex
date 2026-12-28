@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{amsart}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{etoolbox}
+\patchcmd{\section}{\scshape}{\bfseries}{}{}
+\renewcommand{\abstractname}{\normalfont\bfseries 摘要}
+\renewcommand{\refname}{参考资料}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{四阶有理矩阵秩三逼近的精确阈值}
+\hypersetup{pdftitle={四阶有理矩阵秩三逼近的精确阈值},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+对题面指定的 $4\times4$ 矩阵 $D$，存在三个外积之和在每个条目上以误差 $e$ 逼近 $D$，当且仅当 $e\ge1/6$。
+\end{abstract}
+\maketitle
+\section{归档状态}
+本地形式化 \cite{task}。 公开记录为 \nolinkurl{proved}，归属 \nolinkurl{koolkao}。
+
+\section{命题推导与形式化步骤}
+
+\subsection{取共同零向量并归一化估计}
+把三个右因子组成 $3\times4$ 矩阵。由维数差取非零核向量 $z$，则逼近矩阵 $A$ 消去 $z$。记 $N=\sum_j|z_j|>0$，每行满足 $|(Dz)_i|=|((D-A)z)_i|\le eN$。
+
+\subsection{利用指定行的差分}
+展开 $D$ 的四个行和得到 $z_0,z_0+z_1,z_2,z_0+z_1+z_3$。由三角不等式，$|z_0|,|z_2|\le eN$ 且 $|z_1|,|z_3|\le2eN$。求和并约去 $N$ 得所需下界。
+
+\subsection{提供达到下界的三个外积}
+取 $s=(1,-1,1,1)$ 与 $A=D-ss^{\mathsf T}/6$，逐条目误差为 $1/6$。使用 $A$ 的后三列作为左因子，右因子分别为 $(2,1,0,0),(-1,0,1,0),(-2,0,0,1)$。\nolinkurl{fin_cases} 和 \nolinkurl{norm_num} 验证重构。
+
+\section{形式声明与复验}
+\texttt{Main.lean} 中的声明为 \nolinkurl{OG.S07e244eda121bed6eeda220dd498e68e}。下列片段采用 ASCII 阅读记法。
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S07e244eda121bed6eeda220dd498e68e :
+    let D := (fun i j : Fin 4 => if i = j  \/  (i = 1  /\  j = 0)  \/  (i = 3  /\  (j = 0  \/  j = 1)) then (1 : Rat) else 0); forall  e : Rat, (exists  A : Fin 4  ->  Fin 4  ->  Rat, (forall  i j, |A i j - D i j|  <=  e)  /\  (exists  u v w f g h : Fin 4  ->  Rat, forall  i j, A i j = u i*f j + v i*g j + w i*h j))  <->  1/6  <=  e
+\end{Verbatim}
+
+源码导入 \nolinkurl{Mathlib}。
+
+源码 SHA-256。\par
+\noindent\nolinkurl{ec642b22dc5c9f30ae17157cb6544c2ffa4603d88e888642a9ddfcb549715585}
+
+证明记录与本文整理使用了 Codex 辅助。
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/1de899a47f89f8045622b7aaf0faa5ba4c5b309a8c0f4cf6600aac6658f87caf.json}{题面及公开记录}.
+\end{thebibliography}
+\end{document}

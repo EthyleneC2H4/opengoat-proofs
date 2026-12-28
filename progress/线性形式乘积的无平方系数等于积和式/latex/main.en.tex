@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A square-free coefficient equals a permanent}
+\hypersetup{pdftitle={A square-free coefficient equals a permanent},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Let the columns of $M$ be indexed by $\iota$ and let $r:\iota\to\kappa$ be injective. In $\prod_j\sum_i M_{ij}X_i$, the coefficient of $\prod_jX_{r(j)}$ equals the permanent of $M[r,\mathrm{id}]$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{willakone}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Expand over row selections}
+Distribute the product over functions $f:\iota\to\kappa$. For each $f$, \nolinkurl{mono} inducts over the column set and identifies its term as the monomial with exponent $\sum_j\delta_{f(j)}$ and coefficient $\prod_jM_{f(j),j}$.
+
+\subsection{Characterize the matching exponent}
+The target has exponent one on the range of $r$. Matching that exponent forces every chosen row into the range with no repetition. Taking preimages under $r$ gives a finite self-injection and hence a permutation. Conversely a permutation only reorders the target factors.
+
+\subsection{Reindex the coefficient by permutations}
+Reindex the coefficient sum by this bijection. The inverse permutation converts the column-indexed product into the row-indexed product of the submatrix, giving \nolinkurl{Matrix.permanent}. The argument works over a commutative semiring.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S5869780465887fae6cd50e7eb394dce6} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S5869780465887fae6cd50e7eb394dce6 :
+    forall  (iota kappa K : Type) [Fintype iota] [DecidableEq iota] [Fintype kappa] [DecidableEq kappa] [CommSemiring K]
+     (M : Matrix kappa iota K) (r : iota  ->  kappa), Function.Injective r  ->
+     let P : MvPolynomial kappa K := prod  j, sum  i, MvPolynomial.C (M i j) * MvPolynomial.X i
+     (M.submatrix r id).permanent = P.coeff (sum  j, Finsupp.single (r j) 1)
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{0b5831a2f4e4560cfe930f6a50b05b7655de09cd9caa327ebeafb8891fe4e18a}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/66d6f99bdc4345581bd91324e2521e982ef93ed64161e2c56dd801a8a4fa593c.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

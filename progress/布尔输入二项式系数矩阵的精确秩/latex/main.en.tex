@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Exact rank of a binomial-coefficient matrix on Boolean cubes}
+\hypersetup{pdftitle={Exact rank of a binomial-coefficient matrix on Boolean cubes},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Over the prime field $\mathbb F_p$, let $M_{xy}=\binom{|x|+|y|}{k}$ with Boolean input lengths $a,b$. Its rank equals the number of integers $0\le j\le k$ satisfying $j\le a$ and $k-j\le b$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{TheLarkInn}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Obtain an upper bound by Vandermonde factorization}
+Let $J$ be the feasible set. \nolinkurl{Nat.add_choose_eq} expands the entry as $\sum_{j\in J}\binom{|x|}{j}\binom{|y|}{k-j}$. Each excluded index exceeds the weight in one factor. Thus $M=LR$ with inner dimension $|J|$.
+
+\subsection{Choose weights forming a triangular submatrix}
+For $i,j\in J$, choose inputs of weights $i$ and $k-j$ via the fixed-size subsets in \nolinkurl{CubeRank.realize}. The resulting entry is $\binom{i+k-j}{k}$, zero when $i<j$ and one on the diagonal.
+
+\subsection{Turn the triangular block into a lower bound}
+\nolinkurl{Matrix.det_of_isLowerTriangular} gives determinant one, nonzero in every prime field. \nolinkurl{Matrix.rank_submatrix_le} transfers the submatrix rank $|J|$ to the required lower bound.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S71d88e7570ebc75789030f7e3a081e5c} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S71d88e7570ebc75789030f7e3a081e5c :
+    forall  (p : Nat) [Fact (Nat.Prime p)] (a b k : Nat), (Matrix.of (fun (x : Fin a  ->  Bool) (y : Fin b  ->  Bool) => ((Nat.choose ((Finset.univ.filter (fun i => x i = true)).card + (Finset.univ.filter (fun i => y i = true)).card) k : Nat) : ZMod p))).rank = ((Finset.range (k + 1)).filter (fun j => j  <=  a  /\  k - j  <=  b)).card
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{a1b6231c615143b5abcfc7208948ac7a061843cfd76a32c37fffc43040884184}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/1c05e23165de8f19577a8128099c73499c24acc39a5314bda552627115e9b2ed.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

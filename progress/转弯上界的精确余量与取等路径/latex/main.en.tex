@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{Exact slack and sharp paths for the turn bound}
+\hypersetup{pdftitle={Exact slack and sharp paths for the turn bound},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+For a zero-one direction sequence, $2v_n=t_n+b_n+b_0+2\sum_{i<n}b_ib_{i+1}$. Alternation starting horizontally supplies equality in the original bound.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local supporting result \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Check the four consecutive-bit cases}
+Each neighboring pair satisfies $\mathbf1_{b_i\ne b_{i+1}}+2b_ib_{i+1}=b_i+b_{i+1}$. \nolinkurl{turn_identity} splits each natural-number bit into zero or one and simplifies all four cases.
+
+\subsection{Preserve the exact prefix identity}
+Use \nolinkurl{Finset.sum_range_succ} to expose the final adjacent product and substitute the updates of $v,t$. The adjacent-pair identity matches the increments exactly. At initialization the two endpoint terms give $2b_0=2v_0$.
+
+\subsection{Read equality and construct sharp sequences}
+The slack vanishes when $b_0=0$ and there are no adjacent ones. \nolinkurl{sharp} defines an alternating path by parity and \nolinkurl{sharpAll} extends the construction to every length.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{R12.turn_identity} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem turn_identity (n : Nat) (v t b : Nat  ->  Nat) (hv : v 0 = b 0) (ht : t 0 = 0)
+    (bit : forall  i, i  <=  n  ->  b i  <=  1)
+    (step : forall  i, i < n  ->  v (i+1) = v i + b (i+1)  /\
+      t (i+1) = t i + (if b i = b (i+1) then 0 else 1)) :
+    t n + b n + b 0 + 2 * (sum  i  in  Finset.range n, b i * b (i+1)) = 2 * v n
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{cde36d2ffc37c47f144e5552b9c7bdaf6b781323c1d45c6e3a2c5c39e1997cf8}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/0dab92e9694ca810a20e0031b6913fbd10429d716cb28ef05ce7191fef52639c.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

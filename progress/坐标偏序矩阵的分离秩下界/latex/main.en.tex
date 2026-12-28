@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A separation-rank lower bound from the coordinate order}
+\hypersetup{pdftitle={A separation-rank lower bound from the coordinate order},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Let $X=[k]^m$. An integer matrix $T$ has nonzero diagonal and vanishes at $(x,y)$ whenever $y_i<x_i$ for some coordinate. Every separated representation $T_{xy}=\sum_{j<n}A_j(x)B_j(y)$ has $n\ge k^m$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}. The public \nolinkurl{proved} verdict credits \nolinkurl{despotak}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{View the right factors as a linear map}
+Put the $B_j$ in the rows of a matrix and coerce to $\mathbb Q$. If $Bz=0$, substitute the separated representation into $Tz$ and exchange the sums to deduce $Tz=0$.
+
+\subsection{Choose a maximal support element}
+If $z\ne0$, \nolinkurl{Finset.exists_maximal} picks a maximal element $x$ of its support in the coordinate order. A different supported $y$ cannot dominate $x$, so $T_{xy}=0$. The $x$ row sum reduces to $T_{xx}z_x\ne0$, a contradiction.
+
+\subsection{Read off the dimensions}
+The trivial kernel makes \nolinkurl{Matrix.mulVecLin} injective. Comparing finite dimensions gives $|X|\le n$, and $|X|=k^m$. The proof operates directly with the coordinate partial order.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S1b76e89ed38c54bdba336abf813ba611} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S1b76e89ed38c54bdba336abf813ba611 :
+    forall  (k m : Nat) (T : (Fin m  ->  Fin k)  ->  (Fin m  ->  Fin k)  ->  Int), (forall  x, T x x  !=  0)  ->  (forall  x y, (exists  i, y i < x i)  ->  T x y = 0)  ->  forall  (n : Nat) (A B : Fin n  ->  (Fin m  ->  Fin k)  ->  Int), (forall  x y, T x y = sum  j : Fin n, A j x * B j y)  ->  k ^ m  <=  n
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{5e92840de6c69bae6d4b1db0d07336762707574cf76f3c720f9a1ca9ac8e8399}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/5cf9e920525b8bf561090f56eac523d930df8f0813d5f405416aaa6e5979cd6a.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

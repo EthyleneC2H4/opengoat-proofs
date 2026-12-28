@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A real-probability switching bound with constant five}
+\hypersetup{pdftitle={A real-probability switching bound with constant five},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Leave each variable free with real probability $p\in[0,1]$ and give each fixed value probability $(1-p)/2$. For a width-$w$ DNF, the depth $D$ of the restricted function satisfies $\Pr[D>t]\le(5pw)^t$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local formalization \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Record a deep branch in term-sized groups}
+Take the first surviving term and query its unset variables as a group. A group of length $k$ within the remaining budget has some answer retaining sufficient depth. The answer satisfying the whole term makes the function true, so at most $2^k-1$ answers need tags. The final truncated group uses the corresponding nonsatisfying tag.
+
+\subsection{Decode the filled restriction injectively}
+Fill queried bits to satisfy their term while previously falsified terms stay falsified. The decoder locates the term, restores the answer at the selected positions, and then unsets those positions to recover the original restriction.
+
+\subsection{Bound the grouped tags by a generating function}
+For $m\le w$ and $z=2/(5w-1)$, the weighted tag count for a group is
+\[
+ \sum_{k=1}^m\binom{m}{k}(2^k-1)z^k=(1+2z)^m-(1+z)^m\le1.
+\]
+Bound the difference by $mz(1+2z)^{m-1}$ and, for $m\ge2$, use $mz\le4/9$ and $\exp(4/5)\le9/4$.
+
+\subsection{Convert tag mass into the probability bound}
+Comparing mass at the tagged length gives $((1-p)z)^t\Pr[D>t]\le(2p)^t$. When $5pw\ge1$, use probability at most one. Otherwise $(5w-1)/(1-p)\le5w$ gives the claim, and width zero is handled as a constant.
+
+\clearpage
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.Se033d2d1bfcc4acbf2feb63fa44bfbe9} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.Se033d2d1bfcc4acbf2feb63fa44bfbe9 :
+    open Classical in
+forall  (n w t : Nat) (p : Real), 0  <=  p  ->  p  <=  1  ->  forall  F : Finset (Fin n  ->  Option Bool), (forall  T  in  F, (Finset.univ.filter (fun i => T i  !=  none)).card  <=  w)  ->  sum  rho : Fin n  ->  Option Bool, (if PEqualNP.Library.DecisionTreeDepthAtMost n (fun x => decide (exists  T  in  F, forall  i, T i = none  \/  T i = some ((rho i).getD (x i)))) t then 0 else prod  i, (rho i).elim p (fun _ => (1 - p) / 2))  <=  (5 * p * w) ^ t
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}, \nolinkurl{PEqualNP.Defs.BooleanMeasuresDecisionTree}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{cc7abec94299387d084dfa7bc9b362b50310b4625b8f7787c13d08414ef7384c}
+
+Companion artifacts include \nolinkurl{support/check_switch.py}, \nolinkurl{support/switch.json}.
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/9049508793c52f7fa8fdd71e5dab33de9e7c5c075116be496f28e4b496fecec1.json}{Task statement and public record}.
+\bibitem{ref0} \href{https://cics.umass.edu/~immerman/cs601/HastadSwitchingLemma.pdf}{Switching lemma lecture notes}.
+\end{thebibliography}
+\end{document}

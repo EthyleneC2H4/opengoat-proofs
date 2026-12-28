@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A refutation draft for optimal blocks at three marks}
+\hypersetup{pdftitle={A refutation draft for optimal blocks at three marks},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+The archived Lean draft argues that the marks $(2,18),(11,7),(17,27)$ admit no triple of individually optimal zero blocks satisfying \nolinkurl{Apart} pairwise. The file has a local precheck record, and OpenGoat reported \nolinkurl{does-not-compile} for the submission.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local refutation, rejected submission \cite{task}. The public \nolinkurl{refuted} verdict credits \nolinkurl{TheLarkInn}.
+
+The archive records both the local precheck and the platform rejection of this submission. The public verdict identifies a different artifact.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Convert optimality to a score floor of 54}
+For each mark give an \nolinkurl{eligible} witness block and check that its gain is $54$. If a block satisfies \nolinkurl{best}, compare it with that witness to obtain gain at least $54$. The finite check can then use the score floor.
+
+\subsection{Relate search states to zero blocks}
+Use the incidence bounds to constrain the shape of a high-gain block. The bitmask code tracks chosen rows, available zero columns, and branch restrictions. The completeness lemmas cover every admissible high-gain candidate. The checked tables have $14,9,14$ blocks respectively.
+
+\subsection{Check pairwise separation on the complete tables}
+\nolinkurl{memberFromBest} places any optimal block in its table. \nolinkurl{obstruction} checks that the product of these tables contains no pairwise \nolinkurl{Apart} triple. The final declaration is discharged by \nolinkurl{refutation}.
+
+\clearpage
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.See4b7f8cb202848af7a6b2d2d2c74ea7} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.See4b7f8cb202848af7a6b2d2d2c74ea7 :
+    not  (let M : List Nat := [34636833, 35719234, 37884036, 42213640, 50872848, 69345793, 71581730, 76022852, 83921032, 68227344, 138938625, 142643714, 151068708, 135413832, 136578192, 276906113, 285345026, 269748740, 271061032, 272670800, 553914433, 538452098, 539017476, 541132296, 545392688]
+      let R := Finset (Fin 25)  *  Finset (Fin 30)
+      let zero := fun (i : Fin 25) (j : Fin 30) => (M.getD i.val 0).testBit j.val = false
+      let area := fun r : R => r.1.card * r.2.card
+      let block := fun r : R => (forall  i  in  r.1, forall  j  in  r.2, zero i j)  /\  r.1.Nonempty  /\  r.2.Nonempty  /\  (forall  i, (forall  j  in  r.2, zero i j)  ->  i  in  r.1)  /\  (forall  j, (forall  i  in  r.1, zero i j)  ->  j  in  r.2)
+      let A : R := ({0,1,5,6,13,23}, {2,4,7,8,12,19,23,24,28})
+      let gain := fun B : R => area B - (B.1  inter  A.1).card * (B.2  inter  A.2).card
+      let ok := fun (p : Fin 25  *  Fin 30) (B : R) => block B  /\  0  not-in  B.1  /\  p.1  in  B.1  /\  p.2  in  B.2
+      let p : Fin 6  ->  Fin 25  *  Fin 30 := ![(2,18),(11,7),(12,12),(14,24),(17,27),(20,9)]
+      let best := fun (i : Fin 6) (B : R) => ok (p i) B  /\  forall  C, ok (p i) C  ->  gain C  <=  gain B
+      let apart := fun B C : R => forall  r  in  B.1  inter  C.1, forall  c  in  B.2  inter  C.2, r  in  A.1  /\  c  in  A.2
+      exists  B C D : R, best 0 B  /\  best 1 C  /\  best 4 D  /\  apart B C  /\  apart B D  /\  apart C D)
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{022abf0694228fd3ae2691fbd89c02dd2a5f37ef859aab9c83201451a67b5a53}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/acc85ebd9ccf71c2d2b650cc438dfc3800fb5b174a3a4a89b60e32739d311df0.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

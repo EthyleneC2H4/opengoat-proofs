@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{A weighted count bound for closed row sets}
+\hypersetup{pdftitle={A weighted count bound for closed row sets},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Let $S$ be a closed set of five to nine rows and let $T$ be its common zero columns. For $j\in T$, let $n_j$ count columns other than $j$ whose incident points outside $j$ all lie in $S$. Then $8|S|+6|T|+\sum_{j\in T}(n_j+\min(n_j,1))\le102$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+OpenGoat recorded a proved verdict \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Relate charges to lines with many hits}
+\nolinkurl{charges} implements the set counted by $n_j$. Two distinct lines share at most one point, so each charged line hits $S$ at least four times and belongs to \nolinkurl{heavy}. If $h$ counts heavy lines, \nolinkurl{fee} is at most $h+1$ per column and vanishes when $h=0$.
+
+\subsection{Convert the second moment into constraints}
+For a line with $t_j$ hits, checking zero, one to three, and at least four hits gives $3t_j+2\mathbf1_{t_j=0}+6\mathbf1_{t_j\ge4}\le t_j^2+2$. \nolinkurl{moment} sums over thirty lines using $\sum t_j=6r$ and $\sum t_j^2=r^2+5r$.
+
+\subsection{Use closure to recover geometric structure}
+Given a heavy line, \nolinkurl{project} groups lines by parallel class or by passage through the missing point. Counting intersections and using closure yields either $r+5c\le25$ or $r=4+mn,\ c+m+n=9$. Here $m,n\le4$ and the exceptional case is $r=8,c=5,h=1$.
+
+\subsection{Resolve the exceptional triple}
+\nolinkurl{budget} obtains a zero-fee column in the exceptional case, so the total fee is at most $2c-2$. The other positive-$h$ cases use $c(h+1)$, and \nolinkurl{calcBound} finishes the finite numeric check.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{OG.S5c0b2ad18b0eb193ecdfb14b9a38de22} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem OG.S5c0b2ad18b0eb193ecdfb14b9a38de22 :
+    let M : List Nat := [34636833,35719234,37884036,42213640,50872848,69345793,71581730,76022852,83921032,68227344,138938625,142643714,151068708,135413832,136578192,276906113,285345026,269748740,271061032,272670800,553914433,538452098,539017476,541132296,545392688]; let z : Fin 25  ->  Fin 30  ->  Prop := fun i j => (M.getD i.val 0).testBit j.val = false; let P:=Fin 25; let J:=Fin 30; let B:=Finset P; let H:=Finset B; let col:=fun S:B => Finset.univ.filter (fun j:J => forall  i in S,z i j); let ok:=fun S:B => 5 <= S.card  /\  S.card <= 9  /\  forall  i,(forall  j in col S,z i j)  ->  i in S; let cost:=fun S:B => 8*S.card+6*(col S).card+sum  j in col S, let n:=(Finset.univ.filter (fun k:J => k != j  /\  forall  i:P,z i j  ->  not  z i k  ->  i in S)).card; n+min n 1; forall  S,ok S  ->  cost S <= 102
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{b4d57b604c72140ff9d5c99157c29cd826df2591615a6cd42597e7e0da238e03}
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/5b163333feddacada829b57f3395ce1354abe80746474ccaaf1921a7cb471f22.json}{Task statement and public record}. \href{https://opengoat.com/blob/b4d57b604c72140ff9d5c99157c29cd826df2591615a6cd42597e7e0da238e03}{Public source artifact}.
+\end{thebibliography}
+\end{document}

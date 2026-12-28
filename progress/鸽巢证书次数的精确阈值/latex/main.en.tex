@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fvextra}
+\usepackage[unicode,hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\title{The exact multiplier-degree threshold for pigeonhole certificates}
+\hypersetup{pdftitle={The exact multiplier-degree threshold for pigeonhole certificates},pdfauthor={EthyleneC2H4}}
+\author{EthyleneC2H4}
+\begin{document}
+\begin{abstract}
+Over a commutative ring $K$ where $n!$ remains nonzero, the pigeonhole principle for $n+1$ into $n$ has a multiplier-degree-$d$ certificate exactly when $n\le d$.
+\end{abstract}
+\maketitle
+\section{Archive status}
+Local supporting result \cite{task}.
+
+\section{Derivation and formal proof steps}
+
+\subsection{Keep the partial-matching functional unnormalized}
+Use the same partial-matching functional with value $(n-k)!$ and $L(1)=n!$. The definition and row recurrence avoid division, so they extend to the commutative ring. Annihilate Boolean, collision, and low-degree row terms as before.
+
+\subsection{Telescope the product of the row sums}
+Put $R_i=\sum_jX_{ij}$. \nolinkurl{telescope} expresses $1-\prod_iR_i$ as a linear combination of row constraints, with each multiplier a product of at most $n$ linear row sums.
+
+\subsection{Assign the remaining product to collision terms}
+Every monomial of $\prod_iR_i$ corresponds to a function from the $n+1$ pigeons to the $n$ holes and contains a collision. \nolinkurl{certified} selects one colliding pair and factors out its two variables, leaving degree at most $n-1$. \nolinkurl{threshold} combines the construction and lower bound.
+
+\section{Formal statement and replay}
+The declaration \nolinkurl{threshold} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
+\begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
+theorem threshold (n d : Nat) (hfac : (Nat.factorial n : K)  !=  0) :
+    certificate K n d  <->  n  <=  d
+\end{Verbatim}
+
+Source imports \nolinkurl{Mathlib}.
+
+Source SHA-256.\par
+\noindent\nolinkurl{5e2266f7d62e42c71c88b0572e1440f79c76745838f84d126eedd88928dae033}
+
+Companion artifacts include \nolinkurl{support/termcheck.py}, \nolinkurl{support/small.json}, \nolinkurl{support/upper_check.py}, \nolinkurl{support/upper_checks.json}.
+
+Codex assisted with formalization and preparation of this note.
+
+\begin{thebibliography}{9}
+\bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/3412dc6f794fe43e5971384361b84a2df3995e9bb9e809913e08d99d1caa71b0.json}{Task statement and public record}.
+\end{thebibliography}
+\end{document}

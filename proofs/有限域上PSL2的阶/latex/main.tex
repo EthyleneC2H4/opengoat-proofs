@@ -79,6 +79,14 @@ Lean 令 \(q=k+1\) 且 \(k>0\)，把分子写成含因子 \(k\) 的乘积后做�
 Lean 声明 \nolinkurl{OG.Sf8e171ca9974620f12d52aa0c6c34279} 位于 \texttt{Main.lean}。\par
 平台裁决为 \texttt{proved} \cite{task}。Lean 形式化和本文撰写使用了 Codex 辅助。
 
+\section{Lean 证明过程详解}
+
+\subsection{用二点单射验证中心的下界}
+\nolinkurl{rootsCard} 以单位根个数上界得到至多两个元素。把布尔值映为 $1$ 和 $-1$，用 $2\ne0$ 区分它们并证明单射。再经 \nolinkurl{center_equiv_rootsOfUnity'} 把单位根基数搬回中心。
+
+\subsection{在自然数上消去分母}
+\nolinkurl{specialCard} 令 $q=k+1$ 且 $k>0$，把两个因子写成 $k(k+2)$ 与 $k(k+1)$。用 \nolinkurl{Nat.mul_div_cancel_left} 消去正因子 $k$。末步将商群基数转成子群指数，再用中心阶二作除法。
+
 \begin{thebibliography}{9}
 
 \bibitem{task}
