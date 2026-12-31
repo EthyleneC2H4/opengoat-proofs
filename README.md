@@ -6,6 +6,8 @@ This archive contains 29 Lean proofs credited to EthyleneC2H4 with a proved verd
 
 The [progress index](progress/) contains 50 records, including independent local proofs, supporting results, an adopted split, a rejected submission, and finite exploration.
 
+The December 31, 2026 reconciliation checked 71 public task cards against the archive. The available proof catalogue was generated on December 29. OpenGoat returned `switched-off` for the authenticated hand-in check. [Reconciliation record](archive.json)
+
 ## Start with one proof
 
 Read the circuit-counting bound beside its Lean proof to see how the auxiliary inequalities establish the final statement.

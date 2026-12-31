@@ -32,6 +32,20 @@
       "blob": "https://opengoat.com/blob/863a9682c4e45a88aa71112f51d40cd2e308d2790acbcbcc4cf388cc8e8ce303"
     }
   },
+  "last_reconciliation": {
+    "checked_at": "2026-12-31T13:01:53+08:00",
+    "public_task_cards_checked": 71,
+    "proof_catalog": {
+      "url": "https://opengoat.com/c/pnp/proved.json",
+      "generated_at": "2026-12-29T18:57:42+08:00",
+      "matched_archive_proofs": 29
+    },
+    "authenticated_handins": {
+      "status": "switched-off",
+      "detail": "The hub refused the authenticated status request during its rebuild."
+    },
+    "archived_unique_lean_sources": 95
+  },
   "entries": [
     {
       "key": "eda06aea6692",
@@ -2006,7 +2020,12 @@
           "sha256": "38b93d9f38ade4e35a2987f1c81fb1c013f24ae24f6665b4d6b5b7054b476e15",
           "archive_replay": "passed"
         }
-      }
+      },
+      "platform_state": "accepted",
+      "platform_result": "refuted",
+      "platform_account": "koolkao",
+      "platform_sha256": "314ee147ccf72cad528f1552869c2e37fd9dd296af97e27779c7178547d67a27",
+      "verdict": "4268b6d3daf4f3ea2784dc65a22464caca588e2a3ccf827de9536345cde2631a"
     },
     {
       "key": "7711941ac707",
@@ -2173,12 +2192,12 @@
         "en": {
           "tex": "latex/main.en.tex",
           "pdf": "proof.en.pdf",
-          "sha256": "3b0ed68a41e7d00ce093cece1418dfccae5870c5c6fdebe535798bf1335ee31d"
+          "sha256": "0d298a806a4572933df5ab1753f4ee9a7f06e4eb20ed1ff1d819194b5c7861fc"
         },
         "zh-CN": {
           "tex": "latex/main.tex",
           "pdf": "proof.zh-CN.pdf",
-          "sha256": "4d102c1dc5735082b488fe96c3fc31d6e627e377fdfd946928c9555f1c912d70"
+          "sha256": "93e95c96cef2b7571d9de10eb575c025a702a47365a9742f943e2301f21418af"
         }
       },
       "lean_sources": {
@@ -2215,6 +2234,22 @@
         "support/Combined.lean",
         "support/KernelReduction.lean",
         "support/FromAlgorithms.lean"
+      ],
+      "public_children": [
+        {
+          "task": "a8671ee244d5963a12d1ba0d8f874ab466f8038de3c26f2f68963b2212667d48",
+          "url": "https://opengoat.com/c/pnp/t/a8671ee244d5963a12d1ba0d8f874ab466f8038de3c26f2f68963b2212667d48.json",
+          "state": "open",
+          "snapshot_at": "2026-12-29T14:56:10+08:00"
+        },
+        {
+          "task": "1f1350981252b2624979d83f24a8812e48de13ed5f1275096eb3f2c4142f994b",
+          "url": "https://opengoat.com/c/pnp/t/1f1350981252b2624979d83f24a8812e48de13ed5f1275096eb3f2c4142f994b.json",
+          "state": "verified",
+          "snapshot_at": "2026-12-21T05:35:41+08:00",
+          "result": "proved",
+          "platform_account": "TheLarkInn"
+        }
       ]
     },
     {
@@ -2370,7 +2405,12 @@
           "sha256": "cde36d2ffc37c47f144e5552b9c7bdaf6b781323c1d45c6e3a2c5c39e1997cf8",
           "archive_replay": "passed"
         }
-      }
+      },
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "4f262128c2117980b13111ac99f8f1e9d03815d903d82e3d5b310ddc90060279",
+      "verdict": "4c408938e97dfefefdb94d4a30c1f89833edff1b126f28da0e5c319c6ffd77c5"
     },
     {
       "key": "sudoku-forest",
@@ -2420,7 +2460,12 @@
           "sha256": "2636a5bc220f6b90b463736355f9e28b1fe78a9e7358909f6f55a1053d951e4c",
           "archive_replay": "passed"
         }
-      }
+      },
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "59a2f3736855e98bfd29abd82fc5d92e0a6c22b1d7ff0b20534cff21c557d6a1",
+      "verdict": "cc857003109c5d1f081c98e157586b9aef9c48ef1ae5c968d3d134cd9e3b10b2"
     },
     {
       "key": "0d5b112beba2",
@@ -2609,7 +2654,12 @@
           "sha256": "5e2266f7d62e42c71c88b0572e1440f79c76745838f84d126eedd88928dae033",
           "archive_replay": "passed"
         }
-      }
+      },
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "1e10506ca745d64e8a6368a0cd400f53e0e78b39e94eff6b069ea3364cf43fac",
+      "verdict": "593b4f5e005c441008cb98bd93842a34490270547a438b63dfdef8b1874199cf"
     },
     {
       "key": "8e25fc909515",
@@ -2750,7 +2800,12 @@
           "sha256": "b1d88475c0fbe8a6552c2957b136ead7f8ee7ac1c5a667bfa226d57a70d559cc",
           "archive_replay": "passed"
         }
-      }
+      },
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "381799bf8d2aff254dcc013a973ccd07e623c2e484589a01011e1f3b2d1018ea",
+      "verdict": "4b3f55960d128c6ec94bdcbd1581e0f434e470d2e5710c17ae7fea4584b35548"
     },
     {
       "key": "50703bac7f0c",
@@ -2875,12 +2930,12 @@
         "en": {
           "tex": "latex/main.en.tex",
           "pdf": "proof.en.pdf",
-          "sha256": "ec2b9e1f92c80b362ad499704ea4238c1555996ed8f66cb3935752a83a3ed488"
+          "sha256": "2c6a28ffe938525575149ecbe946b19965840b5a354564537bbaaad6ebce3b63"
         },
         "zh-CN": {
           "tex": "latex/main.tex",
           "pdf": "proof.zh-CN.pdf",
-          "sha256": "5a40546c1f267e37e65af2e04c080eb89636f2c32d7306bf572d8c72cf44a7bf"
+          "sha256": "176b8321998d3c2e910b9bf8646f00fd182873c77723993202ceeb8ccb2515ad"
         }
       },
       "lean_sources": {
@@ -2896,7 +2951,21 @@
           "sha256": "f3aaba316ceffc89d9c4f2b25122e22573dcf45db4e0abd35fb276a7c95fb399",
           "archive_replay": "passed"
         }
-      }
+      },
+      "public_children": [
+        {
+          "task": "7cffe4c887a2459800b688decd42ca77dce783f306ec210951288f73d8a1b1f6",
+          "url": "https://opengoat.com/c/pnp/t/7cffe4c887a2459800b688decd42ca77dce783f306ec210951288f73d8a1b1f6.json",
+          "state": "answered",
+          "snapshot_at": "2026-12-27T02:34:22+08:00"
+        },
+        {
+          "task": "717abe53d36574707729637dfadc931e170e4b1fc4da5793e0c14cb83de3f702",
+          "url": "https://opengoat.com/c/pnp/t/717abe53d36574707729637dfadc931e170e4b1fc4da5793e0c14cb83de3f702.json",
+          "state": "answered",
+          "snapshot_at": "2026-12-27T02:34:22+08:00"
+        }
+      ]
     },
     {
       "key": "3942db51f107",
@@ -3113,7 +3182,12 @@
           "sha256": "8dc1790cf8e473dc4c880203ff4de57f808541383aa3e74c2a1bdc8b055d4998",
           "archive_replay": "passed"
         }
-      }
+      },
+      "platform_state": "verified",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "45b4afe58d556172d94771d727e4fd3ce8c066120e02cbfe1e695a4de00199cd",
+      "verdict": "3ab044a5c442b377b56c919e35d0b9c953c8c186752e2bf71e79d77f1e93c84f"
     },
     {
       "key": "1338e2702d05",
@@ -3198,7 +3272,12 @@
           "sha256": "8e175cf2a1d6a362b9caa14deee892639f6e1223da41f9fc28c00add1dda6149",
           "archive_replay": "passed"
         }
-      }
+      },
+      "platform_state": "accepted",
+      "platform_result": "proved",
+      "platform_account": "EthyleneC2H4",
+      "platform_sha256": "888217fc3caf68716d3dfb042dc611c022be79130563014a810e9e6b47d2ca45",
+      "verdict": "84691a12428f673e5e81662e18a56ee8e8830ee822dbd8c648cf847bf65536b4"
     },
     {
       "key": "history",

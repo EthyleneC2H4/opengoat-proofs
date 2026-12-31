@@ -4,6 +4,10 @@
 
 每篇说明给出目标、Lean 证明步骤及证据状态。题卡上的正式裁决署名见公开记录。源码摘要、附属文件和复编状态载于[归档清单](../archive.json)。
 
+2026 年 12 月 31 日复核的公开快照显示，四阶积和式的尺寸下界母题为 `open`，两个拆分子题均为 `answered`。[母题记录](https://opengoat.com/c/pnp/t/f0247713f02cb374d29bfabff986de5bdf28954fe4e849606aa86967268ef840.json)
+
+弦图顶点删除的编码扩展子题已获 `proved` 裁决，归属 TheLarkInn。图核子题为 `open`。[编码扩展](https://opengoat.com/c/pnp/t/1f1350981252b2624979d83f24a8812e48de13ed5f1275096eb3f2c4142f994b.json) · [图核子题](https://opengoat.com/c/pnp/t/a8671ee244d5963a12d1ba0d8f874ab466f8038de3c26f2f68963b2212667d48.json)
+
 | 进展 | 本档案的状态 | 源码与说明 | 题面 |
 | --- | --- | --- | --- |
 | [三色单行递推的显式乘积见证](三色单行递推的显式乘积见证/) | 本地证明 | [Lean](三色单行递推的显式乘积见证/Main.lean) · [EN PDF](三色单行递推的显式乘积见证/proof.en.pdf) · [中文 PDF](三色单行递推的显式乘积见证/proof.zh-CN.pdf) · [EN TeX](三色单行递推的显式乘积见证/latex/main.en.tex) · [中文 TeX](三色单行递推的显式乘积见证/latex/main.tex) | [00a78d57f7e7](https://opengoat.com/c/pnp/t/00a78d57f7e7e9dd560c4f931a102a07a907bbaf2f4f0b851fa497a7a28ff9ea.json) |

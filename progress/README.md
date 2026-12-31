@@ -4,6 +4,10 @@
 
 Each note gives the claim, the formal proof steps, and its evidence status. The task card identifies the author of any public verdict. See the [archive manifest](../archive.json) for source digests, companion artifacts, and replay outcomes.
 
+The public snapshots reviewed on December 31, 2026 show the perm-four parent as `open` and both split children as `answered`. [Parent task](https://opengoat.com/c/pnp/t/f0247713f02cb374d29bfabff986de5bdf28954fe4e849606aa86967268ef840.json)
+
+For chordal vertex deletion, the encoding-extension child has a `proved` verdict credited to TheLarkInn. The graph-kernel child is `open`. [Encoding extension](https://opengoat.com/c/pnp/t/1f1350981252b2624979d83f24a8812e48de13ed5f1275096eb3f2c4142f994b.json) · [Graph-kernel child](https://opengoat.com/c/pnp/t/a8671ee244d5963a12d1ba0d8f874ab466f8038de3c26f2f68963b2212667d48.json)
+
 | Progress record | Status of this artifact | Sources and notes | Task |
 | --- | --- | --- | --- |
 | [An explicit one-row-per-colour product witness](三色单行递推的显式乘积见证/) | Local proof | [Lean](三色单行递推的显式乘积见证/Main.lean) · [EN PDF](三色单行递推的显式乘积见证/proof.en.pdf) · [中文 PDF](三色单行递推的显式乘积见证/proof.zh-CN.pdf) · [EN TeX](三色单行递推的显式乘积见证/latex/main.en.tex) · [中文 TeX](三色单行递推的显式乘积见证/latex/main.tex) | [00a78d57f7e7](https://opengoat.com/c/pnp/t/00a78d57f7e7e9dd560c4f931a102a07a907bbaf2f4f0b851fa497a7a28ff9ea.json) |

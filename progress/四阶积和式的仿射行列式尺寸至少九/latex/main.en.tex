@@ -19,6 +19,8 @@ If $\operatorname{perm}_4(X)=\det(A+D(X))$ for all complex $X$ with $D$ complex-
 \section{Archive status}
 Local formalization \cite{task}.
 
+The public cards reviewed on December 31, 2026 show the parent task as \texttt{open} and both split children as \texttt{answered} \cite{childa,childb}.
+
 \section{Derivation and formal proof steps}
 
 \subsection{Use the nonsingular Hessian to force size at least eight}
@@ -33,6 +35,7 @@ Let $E$ be the top-left unit direction and adjust $Z(t)=M+tX+g(t)E$ to stay on t
 \subsection{Use rank-nullity and homogeneity to exclude size eight}
 Surjectivity of $F_v$ makes $(u,c)\mapsto Lu+cF_v(E)$ onto the eight-dimensional target from $\ker A\times\mathbb C$, and its kernel contains nonzero $(v,0)$. Rank-nullity forces $A=0$. Scaling an input with nonzero permanent by two gives factors $2^4$ and $2^8$ on the two sides, a contradiction.
 
+\clearpage
 \section{Formal statement and replay}
 The declaration \nolinkurl{OG.S48d1f4f184cb29ab9024f1eab07a5154} is in \texttt{Main.lean}. The excerpt uses ASCII notation.
 \begin{Verbatim}[fontsize=\footnotesize,breaklines,breakanywhere,breaksymbolleft={},breaksymbolright={}]
@@ -52,5 +55,7 @@ Codex assisted with formalization and preparation of this note.
 \begin{thebibliography}{9}
 \bibitem{task} OpenGoat, \href{https://opengoat.com/c/pnp/t/f0247713f02cb374d29bfabff986de5bdf28954fe4e849606aa86967268ef840.json}{Task statement and public record}.
 \bibitem{ref0} \href{https://opengoat.com/c/pnp/t/da5c3aab8bebf3c1eda20363c1768ac5dcc011387c8bef2a467f7deffc09e82e.json}{Rational Hessian certificate at the specified point}.
+\bibitem{childa} OpenGoat, \href{https://opengoat.com/c/pnp/t/7cffe4c887a2459800b688decd42ca77dce783f306ec210951288f73d8a1b1f6.json}{Child task 7cffe4c887a2}.
+\bibitem{childb} OpenGoat, \href{https://opengoat.com/c/pnp/t/717abe53d36574707729637dfadc931e170e4b1fc4da5793e0c14cb83de3f702.json}{Child task 717abe53d365}.
 \end{thebibliography}
 \end{document}
